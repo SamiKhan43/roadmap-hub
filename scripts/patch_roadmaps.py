@@ -101,7 +101,8 @@ def main(paths):
             s = rep(s, '<div class="mb-8"><div class="eyebrow', '<div id="how-it-works" class="mb-8"><div class="eyebrow', 1)
             s = rep(s, '<h2 class="text-4xl sm:text-5xl', '<h1 class="text-4xl sm:text-5xl', 1)
             s = rx(s, r"(<h1 class=\"text-4xl[\s\S]*?)</h2>", lambda m: m.group(1) + "</h1>")
-            s = rep(s, '<div id="road"></div>', '<div id="progress"><div id="road"></div></div>', 1)
+            if '<div id="progress">' not in s:  # the current template already wraps #road in #progress
+                s = rep(s, '<div id="road"></div>', '<div id="progress"><div id="road"></div></div>', 1)
             s = rep(s, '<div id="legend"', '<div id="roadmaps" class="sr-only"></div><div id="legend"', 1)
             style = re.search(r"<style>([\s\S]*?)</style>", ref).group(1)
             lines = "\n".join(re.findall(r"^(?:\.milestone-|\.nav-link|@media\(max-width:600px\)).*$", style, re.M))
@@ -113,9 +114,10 @@ def main(paths):
             navjs = re.findall(r"<script>\s*\(\(\) => \{[\s\S]*?\}\)\(\);\s*</script>", ref)[-1]
             s = rep(s, "</body>", navjs + "\n</body>", 1)
 
-        s = rep(s, '<script src="https://cdn.tailwindcss.com"></script>', '<script src="https://cdn.tailwindcss.com/3.4.17"></script>', 1)
-        s = rep(s, '<script src="https://unpkg.com/lucide@latest"></script>', '<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>', 1)
-        s = rep(s, '500:"#71717a"', '500:"#8a8a93"', 1)
+        if 'cdn.tailwindcss.com' in s:  # old-template pages only; the current template already ships static CSS + pinned Lucide
+            s = rep(s, '<script src="https://cdn.tailwindcss.com"></script>', '<script src="https://cdn.tailwindcss.com/3.4.17"></script>', 1)
+            s = rep(s, '<script src="https://unpkg.com/lucide@latest"></script>', '<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>', 1)
+            s = rep(s, '500:"#71717a"', '500:"#8a8a93"', 1)
         s = rep(s, ".cm{color:#71717a", ".cm{color:#9a9aa4", 1)
         s = rep(s, ".null{color:#71717a", ".null{color:#9a9aa4", 1)
         s = rep(s, '<body class="min-h-screen">', '<body class="min-h-screen">\n<a href="#roadmaps" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950">Skip to roadmap</a>', 1)

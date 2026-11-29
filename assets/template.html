@@ -3,11 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style id="rh-critical">html{background:#0d0f0e}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="stylesheet" href="../assets/loading.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<script src="../assets/loading.js"></script>
 <link rel="icon" type="image/svg+xml" href="../logos/favicon.svg">
 <title>__TITLE__</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{slate:{100:"#f4f4f5",200:"#e4e4e7",300:"#d4d4d8",400:"#a1a1aa",500:"#71717a",600:"#303036",700:"#232328",800:"#141417",900:"#0c0c0e",950:"#09090b"}}}}}</script>
-<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../assets/tailwind-hub.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onload="window.lucide&&lucide.createIcons&&lucide.createIcons()"></script>
 <style>
 :root{--c:__ACCENT__;--rgb:__RGB__;--bg:rgba(var(--rgb),.08);--line:#232328;--ease:cubic-bezier(.2,.8,.2,1);--t:160ms}
 *{-webkit-font-smoothing:antialiased}
@@ -77,6 +84,7 @@ input[type=checkbox]{accent-color:var(--c)}.bg-acc{background:var(--c)}.ms-item:
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="../assets/roadmap-hub-theme.css">
+<link rel="stylesheet" href="../assets/hub-nav.css">
 </head>
 <body class="min-h-screen">
 <script src="../assets/hub-nav.js"></script>
@@ -92,8 +100,8 @@ input[type=checkbox]{accent-color:var(--c)}.bg-acc{background:var(--c)}.ms-item:
 </header>
 <main class="max-w-4xl mx-auto px-4 py-10">
  <div class="mb-8"><div class="eyebrow mb-3">__EYEBROW__</div><h2 class="text-4xl sm:text-5xl font-semibold text-white mb-4" style="letter-spacing:-.03em;line-height:1.1">__HERO_TITLE__</h2><p class="text-slate-400 text-lg max-w-2xl" style="line-height:1.65">__HERO_TEXT__</p></div>
- <div id="legend" class="flex flex-wrap gap-2 mb-10"></div>
- <div id="road"></div>
+ <div id="legend" class="flex flex-wrap gap-2 mb-10" data-rh-region aria-busy="true"><div class="rh-skel-wrap" aria-hidden="true"><span class="rh-sk-chip" style="--w:96px;--h:27px"></span><span class="rh-sk-chip" style="--w:96px;--h:27px"></span><span class="rh-sk-chip" style="--w:96px;--h:27px"></span></div></div>
+ <div id="progress"><div id="road" data-rh-region aria-busy="true"><div class="rh-skel-wrap" aria-hidden="true"><div class="rh-sk-stack" style="--g:14px"><div class="rh-sk-row" style="--h:72px"><span class="rh-sk" style="--w:40px;--h:40px"></span><span class="rh-sk" style="--w:38%;--h:16px"></span></div><div class="rh-sk-row" style="--h:88px"><span class="rh-sk" style="--w:40px;--h:40px"></span><span class="rh-sk" style="--w:52%;--h:14px"></span><span class="rh-sk" style="--w:30%;--h:11px"></span></div><div class="rh-sk-row" style="--h:88px"><span class="rh-sk" style="--w:40px;--h:40px"></span><span class="rh-sk" style="--w:52%;--h:14px"></span><span class="rh-sk" style="--w:30%;--h:11px"></span></div><div class="rh-sk-row" style="--h:88px"><span class="rh-sk" style="--w:40px;--h:40px"></span><span class="rh-sk" style="--w:52%;--h:14px"></span><span class="rh-sk" style="--w:30%;--h:11px"></span></div><div class="rh-sk-row" style="--h:88px"><span class="rh-sk" style="--w:40px;--h:40px"></span><span class="rh-sk" style="--w:52%;--h:14px"></span><span class="rh-sk" style="--w:30%;--h:11px"></span></div></div></div></div></div>
  <div id="mile"></div>
  <p class="text-center text-slate-400 mt-12 text-sm">__FOOTNOTE__</p>
 </main>
