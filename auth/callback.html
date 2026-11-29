@@ -3,11 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Signing you in | Roadmap Hub</title>
+  <style id="rh-critical">html{background:#0d0f0e}</style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="../assets/loading.css">
+<script src="../assets/loading.js"></script>
+<title>Signing you in | Roadmap Hub</title>
   <link rel="icon" type="image/svg+xml" href="../logos/favicon.svg">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../assets/supabase-config.js"></script>
-  <script src="../assets/supabase-client.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="../assets/supabase-config.js"></script>
+  <script defer src="../assets/supabase-client.js"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -36,30 +40,18 @@
       border-radius: 18px;
       background: var(--surface);
     }
-    .spinner {
-      width: 34px;
-      height: 34px;
-      margin: 0 auto 18px;
-      border: 2px solid rgba(198, 243, 106, 0.22);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.9s linear infinite;
-    }
     h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.4rem); }
     p { margin: 0; color: var(--muted); line-height: 1.7; }
     .error { color: #fda4af; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
   </style>
 </head>
 <body>
   <main class="card" aria-live="polite">
-    <div id="spinner" class="spinner" aria-hidden="true"></div>
     <h1 id="status-title">Signing you in...</h1>
     <p id="status-message">Completing your secure sign-in and redirecting you to your dashboard.</p>
   </main>
   <script>
-    (async () => {
+    document.addEventListener("DOMContentLoaded", async () => {
       const base = (window.location.pathname || "/").includes("/roadmap-hub/")
         ? "/roadmap-hub"
         : "";
@@ -67,11 +59,9 @@
       const dashboardUrl = `${base}/dashboard.html` || "/dashboard.html";
       const title = document.getElementById("status-title");
       const message = document.getElementById("status-message");
-      const spinner = document.getElementById("spinner");
 
       const showError = (error) => {
         console.error("OAuth callback error", error);
-        spinner.hidden = true;
         title.textContent = "We couldn't sign you in";
         message.className = "error";
         message.textContent = "Please try signing in again.";
@@ -99,12 +89,11 @@
 
         title.textContent = "Welcome back";
         message.textContent = "Opening your dashboard...";
-        spinner.hidden = true;
         window.location.replace(dashboardUrl);
       } catch (error) {
         showError(error);
       }
-    })();
+    });
   </script>
 </body>
 </html>
