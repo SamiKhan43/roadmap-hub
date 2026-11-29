@@ -7,19 +7,28 @@
 <meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style id="rh-critical">html{background:#0d0f0e}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="assets/loading.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<script src="assets/loading.js"></script>
 <link rel="icon" type="image/svg+xml" href="logos/favicon.svg">
 
 <title>Roadmap Hub</title>
 
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+ 
+ 
+<link rel="stylesheet" href="assets/tailwind-hub.css">
 
-<script>tailwind.config={theme:{extend:{colors:{slate:{100:"#f4f4f5",200:"#e4e4e7",300:"#d4d4d8",400:"#a1a1aa",500:"#8a8a93",600:"#303036",700:"#232328",800:"#141417",900:"#0c0c0e",950:"#09090b"}}}}}</script>
-
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-<script src="assets/supabase-config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/supabase-client.js"></script>
-<script src="assets/supabase-app.js"></script>
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onload="window.lucide&&lucide.createIcons&&lucide.createIcons()"></script>
+<script defer src="assets/supabase-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="assets/supabase-client.js"></script>
+<script defer src="assets/supabase-app.js"></script>
 
 <style>
 
@@ -921,10 +930,12 @@ a.card:focus-visible { outline-offset: 4px; }
 
 </style>
 
+<link rel="stylesheet" href="assets/hub-nav.css">
 </head>
 
 <body class="min-h-screen">
-<script src="assets/hub-nav.js"></script>
+
+ <script src="assets/hub-nav.js"></script>
 
 <a href="#roadmaps" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950">Skip to roadmaps</a>
 
@@ -1048,13 +1059,13 @@ a.card:focus-visible { outline-offset: 4px; }
 
    </label>
 
-   <div id="filters" role="group" aria-label="Filter roadmaps" class="-mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0"></div>
+   <div id="filters" role="group" aria-label="Filter roadmaps" class="-mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0" data-rh-region aria-busy="true"><div class="rh-skel-wrap" aria-hidden="true"><span class="rh-sk-chip" style="--w:84px;--h:44px"></span><span class="rh-sk-chip" style="--w:84px;--h:44px"></span><span class="rh-sk-chip" style="--w:84px;--h:44px"></span><span class="rh-sk-chip" style="--w:84px;--h:44px"></span><span class="rh-sk-chip" style="--w:84px;--h:44px"></span><span class="rh-sk-chip" style="--w:84px;--h:44px"></span></div></div>
 
   </div>
 
   <div id="progress" role="region" aria-label="Roadmap results">
 
-   <div id="grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+   <div id="grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-rh-region aria-busy="true"><div class="rh-skel-wrap" aria-hidden="true"><div class="rh-sk-card" style="--h:317px;--hm:312px"><span class="rh-sk" style="--w:36px;--h:36px"></span><span class="rh-sk" style="--w:55%;--h:16px"></span><span class="rh-sk" style="--w:92%;--h:11px"></span><span class="rh-sk" style="--w:74%;--h:11px"></span></div><div class="rh-sk-card" style="--h:317px;--hm:312px"><span class="rh-sk" style="--w:36px;--h:36px"></span><span class="rh-sk" style="--w:55%;--h:16px"></span><span class="rh-sk" style="--w:92%;--h:11px"></span><span class="rh-sk" style="--w:74%;--h:11px"></span></div><div class="rh-sk-card" style="--h:317px;--hm:312px"><span class="rh-sk" style="--w:36px;--h:36px"></span><span class="rh-sk" style="--w:55%;--h:16px"></span><span class="rh-sk" style="--w:92%;--h:11px"></span><span class="rh-sk" style="--w:74%;--h:11px"></span></div><div class="rh-sk-card" style="--h:317px;--hm:312px"><span class="rh-sk" style="--w:36px;--h:36px"></span><span class="rh-sk" style="--w:55%;--h:16px"></span><span class="rh-sk" style="--w:92%;--h:11px"></span><span class="rh-sk" style="--w:74%;--h:11px"></span></div><div class="rh-sk-card" style="--h:317px;--hm:312px"><span class="rh-sk" style="--w:36px;--h:36px"></span><span class="rh-sk" style="--w:55%;--h:16px"></span><span class="rh-sk" style="--w:92%;--h:11px"></span><span class="rh-sk" style="--w:74%;--h:11px"></span></div><div class="rh-sk-card" style="--h:317px;--hm:312px"><span class="rh-sk" style="--w:36px;--h:36px"></span><span class="rh-sk" style="--w:55%;--h:16px"></span><span class="rh-sk" style="--w:92%;--h:11px"></span><span class="rh-sk" style="--w:74%;--h:11px"></span></div><div class="rh-sk-card" style="--h:317px;--hm:312px"><span class="rh-sk" style="--w:36px;--h:36px"></span><span class="rh-sk" style="--w:55%;--h:16px"></span><span class="rh-sk" style="--w:92%;--h:11px"></span><span class="rh-sk" style="--w:74%;--h:11px"></span></div><div class="rh-sk-card" style="--h:317px;--hm:312px"><span class="rh-sk" style="--w:36px;--h:36px"></span><span class="rh-sk" style="--w:55%;--h:16px"></span><span class="rh-sk" style="--w:92%;--h:11px"></span><span class="rh-sk" style="--w:74%;--h:11px"></span></div><div class="rh-sk-card" style="--h:317px;--hm:312px"><span class="rh-sk" style="--w:36px;--h:36px"></span><span class="rh-sk" style="--w:55%;--h:16px"></span><span class="rh-sk" style="--w:92%;--h:11px"></span><span class="rh-sk" style="--w:74%;--h:11px"></span></div></div></div>
 
   </div>
 
