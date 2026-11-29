@@ -3,11 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style id="rh-critical">html{background:#0d0f0e}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/loading.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<script src="../assets/loading.js"></script>
 <meta name="description" content="A practical setup guide for backend development tools.">
 <link rel="icon" type="image/svg+xml" href="../logos/favicon.svg">
 <title>Setup Guide | Roadmap Hub</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>tailwind.config={theme:{extend:{colors:{slate:{100:"#f4f4f5",200:"#e4e4e7",300:"#d4d4d8",400:"#a1a1aa",500:"#8a8a93",600:"#303036",700:"#232328",800:"#141417",900:"#0c0c0e",950:"#09090b"}}}}}</script>
+<link rel="stylesheet" href="../assets/tailwind-hub.css">
 <style>
 :root{--line:#27272c;--line-strong:#3f3f46;--accent:#67e8f9;--ease:cubic-bezier(.2,.8,.2,1)}
 *{-webkit-font-smoothing:antialiased}
@@ -61,6 +67,8 @@ body{background:#09090b;color:#e4e4e7;font-family:ui-sans-serif,system-ui,-apple
 @media(prefers-reduced-motion:reduce){*,*:before{scroll-behavior:auto!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="../assets/roadmap-hub-theme.css">
+<script src="guides.js?v=redis-20261121"></script>
+<link rel="stylesheet" href="../assets/hub-nav.css">
 </head>
 <body class="min-h-screen">
 <script src="../assets/hub-nav.js"></script>
@@ -80,16 +88,18 @@ body{background:#09090b;color:#e4e4e7;font-family:ui-sans-serif,system-ui,-apple
   <p class="eyebrow mb-2">Setup guide</p>
   <h1 id="page-title" class="mb-2 text-3xl font-semibold text-white sm:text-4xl" style="letter-spacing:-.03em">Loading guide…</h1>
   <p id="guide-description" class="max-w-3xl text-sm text-slate-400"></p>
+  <script>(function(){var g=(window.SETUP_GUIDES||[]).filter(function(x){return x.id===new URLSearchParams(location.search).get("id")})[0];if(!g)return;document.title=g.title+" | Roadmap Hub";document.getElementById("page-title").textContent=g.title;document.getElementById("guide-description").textContent=g.description})();</script>
  </section>
  <div id="guide-status" class="guide-status mb-6" role="status" aria-live="polite" hidden></div>
  <div class="guide-layout mb-16">
    <aside class="guide-toc" aria-label="On this page">
     <details id="toc-details" open>
      <summary class="cursor-pointer text-sm font-semibold text-white">On this page</summary>
-     <nav id="guide-toc" class="mt-2"></nav>
+     <nav id="guide-toc" class="mt-2" data-rh-region aria-busy="true"><div class="rh-skel-wrap" aria-hidden="true"><div class="rh-sk-stack" style="--g:14px"><span class="rh-sk" style="--w:80%;--h:13px"></span><span class="rh-sk" style="--w:64%;--h:13px"></span><span class="rh-sk" style="--w:72%;--h:13px"></span><span class="rh-sk" style="--w:58%;--h:13px"></span><span class="rh-sk" style="--w:68%;--h:13px"></span><span class="rh-sk" style="--w:52%;--h:13px"></span></div></div></nav>
     </details>
+<script data-rh-early-open>if(!matchMedia("(min-width: 1024px)").matches)document.getElementById("toc-details").open=false</script>
    </aside>
-   <article id="guide-content" class="markdown-body" aria-label="Setup guide content"></article>
+   <article id="guide-content" class="markdown-body" aria-label="Setup guide content" data-rh-region aria-busy="true"><div class="rh-skel-wrap" aria-hidden="true"><div class="rh-sk-stack" style="--g:14px"><span class="rh-sk" style="--w:46%;--h:26px"></span><span class="rh-sk" style="--w:96%;--h:12px"></span><span class="rh-sk" style="--w:92%;--h:12px"></span><span class="rh-sk" style="--w:84%;--h:12px"></span><span class="rh-sk" style="--w:60%;--h:12px"></span><span class="rh-sk" style="--w:96%;--h:12px"></span><span class="rh-sk" style="--w:92%;--h:12px"></span><span class="rh-sk" style="--w:84%;--h:12px"></span><span class="rh-sk" style="--w:60%;--h:12px"></span><span class="rh-sk" style="--w:100%;--h:120px"></span><span class="rh-sk" style="--w:96%;--h:12px"></span><span class="rh-sk" style="--w:92%;--h:12px"></span><span class="rh-sk" style="--w:84%;--h:12px"></span><span class="rh-sk" style="--w:60%;--h:12px"></span></div></div></article>
  </div>
 </main>
 <footer class="mx-auto max-w-6xl px-4 pb-10">
@@ -104,7 +114,6 @@ body{background:#09090b;color:#e4e4e7;font-family:ui-sans-serif,system-ui,-apple
   </div>
  </nav>
 </footer>
-<script src="guides.js?v=redis-20261121"></script>
 <script>
 const escapeHtml=value=>value.replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const guide=window.SETUP_GUIDES.find(item=>item.id===new URLSearchParams(location.search).get("id"));

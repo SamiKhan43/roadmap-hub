@@ -3,11 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style id="rh-critical">html{background:#0d0f0e}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="stylesheet" href="../assets/loading.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<script src="../assets/loading.js"></script>
 <meta name="description" content="Practical setup guides for databases and developer tools used in Roadmap Hub projects.">
 <link rel="icon" type="image/svg+xml" href="../logos/favicon.svg">
 <title>Setup Guides | Roadmap Hub</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>tailwind.config={theme:{extend:{colors:{slate:{100:"#f4f4f5",200:"#e4e4e7",300:"#d4d4d8",400:"#a1a1aa",500:"#8a8a93",600:"#303036",700:"#232328",800:"#141417",900:"#0c0c0e",950:"#09090b"}}}}}</script>
+<link rel="stylesheet" href="../assets/tailwind-hub.css">
 <style>
 :root{--line:#27272c;--line-strong:#3f3f46;--accent:#67e8f9;--ease:cubic-bezier(.2,.8,.2,1)}
 *{-webkit-font-smoothing:antialiased}
@@ -33,6 +40,7 @@ body{background:#09090b;color:#e4e4e7;font-family:ui-sans-serif,system-ui,-apple
 @media(prefers-reduced-motion:reduce){*,*:before{scroll-behavior:auto!important;transition:none!important}.guide-card:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="../assets/roadmap-hub-theme.css">
+<link rel="stylesheet" href="../assets/hub-nav.css">
 </head>
 <body class="min-h-screen">
 <script src="../assets/hub-nav.js"></script>
@@ -73,7 +81,7 @@ body{background:#09090b;color:#e4e4e7;font-family:ui-sans-serif,system-ui,-apple
    <h2 id="guides-title" class="mb-2 text-2xl font-semibold text-white" style="letter-spacing:-.02em">Get your development environment ready</h2>
    <p class="text-sm text-slate-400">Start with the guide that matches your current project. New guides can cover other databases, runtimes, editors or development tools.</p>
   </div>
-  <div id="guide-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+  <div id="guide-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-rh-region aria-busy="true"><div class="rh-skel-wrap" aria-hidden="true"><div class="rh-sk-card" style="--h:294px;--hm:280px"><span class="rh-sk" style="--w:36px;--h:36px"></span><span class="rh-sk" style="--w:50%;--h:16px"></span><span class="rh-sk" style="--w:96%;--h:12px"></span><span class="rh-sk" style="--w:92%;--h:12px"></span><span class="rh-sk" style="--w:84%;--h:12px"></span><span class="rh-sk" style="--w:60%;--h:12px"></span></div><div class="rh-sk-card" style="--h:294px;--hm:280px"><span class="rh-sk" style="--w:36px;--h:36px"></span><span class="rh-sk" style="--w:50%;--h:16px"></span><span class="rh-sk" style="--w:96%;--h:12px"></span><span class="rh-sk" style="--w:92%;--h:12px"></span><span class="rh-sk" style="--w:84%;--h:12px"></span><span class="rh-sk" style="--w:60%;--h:12px"></span></div><div class="rh-sk-card" style="--h:294px;--hm:280px"><span class="rh-sk" style="--w:36px;--h:36px"></span><span class="rh-sk" style="--w:50%;--h:16px"></span><span class="rh-sk" style="--w:96%;--h:12px"></span><span class="rh-sk" style="--w:92%;--h:12px"></span><span class="rh-sk" style="--w:84%;--h:12px"></span><span class="rh-sk" style="--w:60%;--h:12px"></span></div></div></div>
  </section>
 
  <section class="mb-16 border-t border-[#27272c] pt-6" aria-labelledby="add-guide-title">
@@ -97,7 +105,7 @@ body{background:#09090b;color:#e4e4e7;font-family:ui-sans-serif,system-ui,-apple
 </footer>
 
 <script src="guides.js?v=redis-20261121"></script>
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onload="window.lucide&&lucide.createIcons&&lucide.createIcons()"></script>
 <script>
 const guides=window.SETUP_GUIDES||[];
 document.getElementById("guide-list").innerHTML=guides.map(guide=>`

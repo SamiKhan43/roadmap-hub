@@ -48,7 +48,7 @@ if ("IntersectionObserver" in window) {
 
       const currentId = visible[0].target.id;
       for (const link of tocLinks) {
-        if (link.hash === \`#\${currentId}\`) {
+        if (link.hash === `#${currentId}`) {
           link.setAttribute("aria-current", "location");
         } else {
           link.removeAttribute("aria-current");
@@ -104,14 +104,14 @@ function selectNode(node) {
 
   diagramDetail.replaceChildren();
   diagramDetail.append(
-    document.createTextNode(descriptions[name] || \`\${name} is one component in this system.\`)
+    document.createTextNode(descriptions[name] || `${name} is one component in this system.`)
   );
 
   if (target) {
     const heading = target.querySelector("h2");
     const link = document.createElement("a");
-    link.href = \`#\${target.id}\`;
-    link.textContent = \` Read \${heading ? heading.textContent.trim() : "the related section"}\`;
+    link.href = `#${target.id}`;
+    link.textContent = ` Read ${heading ? heading.textContent.trim() : "the related section"}`;
     diagramDetail.append(link);
   }
 }
