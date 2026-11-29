@@ -3,18 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style id="rh-critical">html{background:#0d0f0e}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="../assets/loading.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<script src="../assets/loading.js"></script>
 <title>Backend Engineer Roadmap — from foundations to senior engineering</title>
 <meta name="description" content="An interactive backend engineering knowledge map: 12 stages, connected topics with prerequisites, projects, system design exercises and a tools map, with saved progress.">
 <meta name="theme-color" content="#0d0f0e">
 <link rel="icon" type="image/svg+xml" href="../logos/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="../assets/supabase-config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../assets/supabase-client.js"></script>
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-<script src="../assets/supabase-app.js"></script>
+<script defer src="../assets/supabase-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="../assets/supabase-client.js"></script>
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onload="window.lucide&&lucide.createIcons&&lucide.createIcons()"></script>
+<script defer src="../assets/supabase-app.js"></script>
 <style>
 /* ===== Design tokens ===== */
 :root {
@@ -440,6 +446,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 </style>
+<link rel="stylesheet" href="../assets/hub-nav.css">
 </head>
 <body>
 <script src="../assets/hub-nav.js"></script>
@@ -468,7 +475,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; }
 <div class="layout">
   <aside class="rail" aria-label="Stages">
     <h3>Stages</h3>
-    <div id="rail"></div>
+    <div id="rail" data-rh-region aria-busy="true"><div class="rh-skel-wrap" aria-hidden="true"><div class="rh-sk-row" style="--h:44px"><span class="rh-sk" style="--w:70%;--h:12px"></span></div><div class="rh-sk-row" style="--h:44px"><span class="rh-sk" style="--w:70%;--h:12px"></span></div><div class="rh-sk-row" style="--h:44px"><span class="rh-sk" style="--w:70%;--h:12px"></span></div><div class="rh-sk-row" style="--h:44px"><span class="rh-sk" style="--w:70%;--h:12px"></span></div><div class="rh-sk-row" style="--h:44px"><span class="rh-sk" style="--w:70%;--h:12px"></span></div><div class="rh-sk-row" style="--h:44px"><span class="rh-sk" style="--w:70%;--h:12px"></span></div><div class="rh-sk-row" style="--h:44px"><span class="rh-sk" style="--w:70%;--h:12px"></span></div><div class="rh-sk-row" style="--h:44px"><span class="rh-sk" style="--w:70%;--h:12px"></span></div></div></div>
   </aside>
 
   <main class="main">
@@ -534,7 +541,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; }
           </defs>
           <g id="edge-layer"></g>
         </svg>
-        <div id="stages"></div>
+        <div id="stages" data-rh-region aria-busy="true"><div class="rh-skel-wrap" aria-hidden="true"><div class="rh-sk-stack" style="--g:24px"><div class="rh-sk-card" style="--h:300px;--hm:300px"><span class="rh-sk" style="--w:30%;--h:16px"></span><span class="rh-sk" style="--w:96%;--h:12px"></span><span class="rh-sk" style="--w:92%;--h:12px"></span><span class="rh-sk" style="--w:84%;--h:12px"></span><span class="rh-sk" style="--w:60%;--h:12px"></span></div><div class="rh-sk-card" style="--h:300px;--hm:300px"><span class="rh-sk" style="--w:30%;--h:16px"></span><span class="rh-sk" style="--w:96%;--h:12px"></span><span class="rh-sk" style="--w:92%;--h:12px"></span><span class="rh-sk" style="--w:84%;--h:12px"></span><span class="rh-sk" style="--w:60%;--h:12px"></span></div></div></div></div>
         <p class="empty" id="empty" hidden>No topics match these filters. <button class="btn" id="clear-filters" type="button">Clear filters</button></p>
       </div>
     </section>
