@@ -78,11 +78,20 @@
   var isDash = rel.indexOf("dashboard") === 0;
 
   /* ---------- early CSS so there is no flash ---------- */
-  var css = document.createElement("link");
-  css.rel = "stylesheet"; css.href = u("assets/hub-nav.css");
-  document.head.appendChild(css);
+  /* Pages link assets/hub-nav.css directly in <head> so the browser fetches it early (no layout jump when the
+     nav is injected). Only inject it here as a fallback for pages that do not. */
+  if (!document.querySelector('link[href*="hub-nav.css"]')) {
+    var css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = u("assets/hub-nav.css");
+    document.head.appendChild(css);
+  }
   var early = document.createElement("style");
-  early.textContent = "body>header:not(.hn)" + (isStatic || isDash ? "{}" : "{display:none!important}") + ".hn{position:sticky;top:0;height:60px;background:#0d0f0e;z-index:1000}";
+  /* The old page header must be hidden from the first paint. It is often nested (e.g. inside a wrapper div), so
+     match it the same way hookup() does – any <header> outside main/article/section/aside – instead of body>header.
+     Waiting until DOMContentLoaded made the whole page jump when the header disappeared. */
+  var legacySel = "header:not(.hn):not(:is(main,article,section,aside,.hn) header)";
+  early.textContent = (isStatic || isDash ? legacySel + " :is(.brand,.crumbs,.topbar-profile){display:none!important}" : legacySel + "{display:none!important}") + ".hn{position:sticky;top:0;height:60px;background:#0d0f0e;z-index:1000}";
+  if (isDash) document.body.classList.add("hn-dashboard");
   document.head.appendChild(early);
 
   /* ---------- markup ---------- */
@@ -103,7 +112,7 @@
   var html =
     '<a class="hn-skip" href="#hn-main">Skip to content</a>' +
     '<div class="hn-bar"><div class="hn-left">' +
-    '<a class="hn-brand" href="' + u("index.html") + '" aria-label="Roadmap Hub home"><img class="hn-full" src="' + u("logos/logo-horizontal-dark.svg") + '" alt="Roadmap Hub"><img class="hn-mark" src="' + u("logos/mascot-dark.svg") + '" alt=""></a>' +
+    '<a class="hn-brand" href="' + u("index.html") + '" aria-label="Roadmap Hub home"><img class="hn-full" src="' + u("logos/logo-horizontal-dark.svg") + '" alt="Roadmap Hub" width="310" height="72" decoding="async" fetchpriority="high"><img class="hn-mark" src="' + u("logos/mascot-dark.svg") + '" alt="" width="128" height="128" decoding="async" loading="lazy"></a>' +
     crumb +
     '</div><ul class="hn-links" role="menubar" aria-label="Primary">' +
     '<li class="hn-item" role="none"><button class="hn-link" type="button" role="menuitem" data-hn-toggle="hn-m-roadmaps" aria-haspopup="true" aria-expanded="false"' + (section === "roadmaps" ? ' aria-current="page"' : "") + '>Roadmaps' + ico("chev", "hn-chev") + "</button>" +
@@ -289,5 +298,7 @@
   }
   var ready = function () { hookup(); };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", ready) : ready();
-  document.readyState === "complete" ? boot() : window.addEventListener("load", boot);
+  /* Auth is not needed for first paint: start it as soon as the document is parsed instead of waiting for
+     window.load (which waits for every image, font and third-party script). */
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
 })();

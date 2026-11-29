@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 /* Roadmap Hub – shared navigation. Everything is namespaced .hn- so it cannot clash with page styles. */
 :root{
   --hn-h:60px;
@@ -94,7 +93,8 @@ html{scroll-padding-top:calc(var(--hn-h) + 16px)}
 .hn-acct-row:hover{background:rgba(255,255,255,.06);color:var(--hn-text)}
 .hn-acct-row svg{color:var(--hn-quiet)}
 .hn-acct-row--out:hover{color:#ff8f8f}
-.hn-skel{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hn-skel{width:78px;height:36px;border-radius:9px;background:rgba(255,255,255,.06)}
+@media (max-width:520px){.hn-skel{width:30px;height:30px;border-radius:50%}}
 
 /* topic progress */
 .hn-prog{display:flex;align-items:center;gap:9px;margin-left:6px;padding:0 4px;color:var(--hn-muted);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
