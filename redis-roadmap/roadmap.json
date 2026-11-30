@@ -194,7 +194,8 @@
         "SET writes a value; GET reads it.",
         "SET app:status \"ready\"\nGET app:status"
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 0,
@@ -217,7 +218,8 @@
         "TYPE reports the stored value's Redis data type.",
         "TYPE user:42:theme"
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 0,
@@ -240,7 +242,8 @@
         "Use docker exec to run a program in an existing container.",
         "docker exec -it redis-lab redis-cli"
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 1,
@@ -264,7 +267,8 @@
         "Redis has a dedicated increment command.",
         "INCR metrics:views"
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 1,
@@ -288,7 +292,8 @@
         "Choose the structure whose members are unique.",
         "A Redis Set."
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 1,
@@ -311,7 +316,8 @@
         "The structure stores each member alongside a numeric score.",
         "A Sorted Set, using ZADD and ZREVRANGE."
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 2,
@@ -334,7 +340,8 @@
         "Use MATCH with a glob pattern.",
         "SCAN 0 MATCH product:* COUNT 50"
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 2,
@@ -358,7 +365,8 @@
         "Use SET with the EX option.",
         "SET temp:notice \"hello\" EX 30"
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 2,
@@ -382,7 +390,8 @@
         "NX means the key must not already exist.",
         "SET reservation:room-7 user:42 NX EX 300"
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 3,
@@ -405,7 +414,8 @@
         "Use Redis.from_url and pass decode_responses=True.",
         "client = redis.Redis.from_url(\"redis://localhost:6379/0\", decode_responses=True)"
       ],
-      "lang": "python"
+      "lang": "python",
+      "tb": []
     },
     {
       "l": 3,
@@ -429,7 +439,8 @@
         "It is the Python method corresponding to HGETALL.",
         "profile = client.hgetall(\"user:42\")"
       ],
-      "lang": "python"
+      "lang": "python",
+      "tb": []
     },
     {
       "l": 3,
@@ -453,13 +464,19 @@
         "Choose the client whose commands can be awaited.",
         "Use redis.asyncio.Redis and await its commands."
       ],
-      "lang": "python"
+      "lang": "python",
+      "tb": []
     },
     {
       "l": 4,
       "i": "book-open",
       "t": "Cache-Aside with FastAPI",
-      "c": "Load from the database, cache the result with a TTL, and return it.",
+      "c": [
+        "FastAPI",
+        "Cache-aside",
+        "TTL",
+        "Database"
+      ],
       "p": "Cache-aside checks Redis first. On a cache hit, return the cached value. On a miss, load the value from the database, store it in Redis with a TTL, and return it. The database remains the source of truth. Use a stable serialization format and handle cache failures according to your availability requirements.",
       "s": "cached = redis.get(key)\nif cached is None:\n    value = load_from_database()\n    redis.set(key, value, ex=300)",
       "sc": "A product API repeatedly reads the same product and wants to avoid unnecessary database reads.",
@@ -477,7 +494,8 @@
         "Cache hit",
         "Cache miss",
         "FastAPI"
-      ]
+      ],
+      "tb": []
     },
     {
       "l": 4,
@@ -501,7 +519,8 @@
         "Remove the cached value so the next read misses.",
         "client.delete(\"product:42\")"
       ],
-      "lang": "python"
+      "lang": "python",
+      "tb": []
     },
     {
       "l": 4,
@@ -525,7 +544,8 @@
         "The counter should reset when the time window ends.",
         "Set an expiry so the counter disappears after the window."
       ],
-      "lang": "python"
+      "lang": "python",
+      "tb": []
     },
     {
       "l": 5,
@@ -549,7 +569,8 @@
         "Use the reverse-range operation.",
         "client.zrevrange(\"game:season-1\", 0, 9, withscores=True)"
       ],
-      "lang": "python"
+      "lang": "python",
+      "tb": []
     },
     {
       "l": 5,
@@ -573,13 +594,19 @@
         "The command name begins with X and adds an entry.",
         "client.xadd(\"orders\", {\"type\": \"created\"})"
       ],
-      "lang": "python"
+      "lang": "python",
+      "tb": []
     },
     {
       "l": 5,
       "i": "code",
       "t": "Consumer Groups and Acknowledgements",
-      "c": "Acknowledge only after success so failed work remains recoverable.",
+      "c": [
+        "Streams",
+        "Consumer groups",
+        "XREADGROUP",
+        "XACK"
+      ],
       "p": "Consumer groups allow multiple workers to share a stream. XREADGROUP delivers entries and records them as pending until acknowledged with XACK. If a worker fails after reading an entry, it can be inspected and claimed by another worker. Make handlers idempotent because retries can occur.",
       "s": "XGROUP CREATE orders billing $ MKSTREAM\nXREADGROUP GROUP billing worker-1 STREAMS orders >\nXACK orders billing <id>",
       "sc": "A billing worker should acknowledge an order event only after processing succeeds.",
@@ -597,7 +624,8 @@
         "XACK",
         "Pending entries",
         "Idempotency"
-      ]
+      ],
+      "tb": []
     },
     {
       "l": 6,
@@ -621,7 +649,8 @@
         "It occupies time in the command execution path.",
         "A long command can delay later commands and increase latency."
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 6,
@@ -645,7 +674,8 @@
         "Its name describes the file format.",
         "AOF (Append Only File)."
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 6,
@@ -669,7 +699,8 @@
         "A replica may lag behind the primary.",
         "No. Replication is asynchronous and replicas can lag."
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 7,
@@ -693,7 +724,8 @@
         "This limits the impact of a leaked credential or compromised service.",
         "Apply least privilege to commands and key patterns."
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 7,
@@ -717,7 +749,8 @@
         "It is named after the log that records slow commands.",
         "SLOWLOG GET 10"
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     },
     {
       "l": 7,
@@ -741,7 +774,8 @@
         "Think about distributing the keyspace across multiple nodes.",
         "It partitions the keyspace across nodes for horizontal scaling."
       ],
-      "lang": "bash"
+      "lang": "bash",
+      "tb": []
     }
   ],
   "milestones": [
