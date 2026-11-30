@@ -237,9 +237,9 @@
       </header>
 
       <section class="panel summary-bar" aria-label="Roadmap library summary">
-        <span class="summary-count"><strong>9</strong> library entries</span>
-        <span class="summary-count"><strong>8</strong> full roadmaps</span>
-        <span class="summary-count"><strong>398</strong> topics</span>
+        <span class="summary-count"><strong>10</strong> library entries</span>
+        <span class="summary-count"><strong>9</strong> full roadmaps</span>
+        <span class="summary-count"><strong>422</strong> topics</span>
         <p class="summary-note" id="map-progress-note" role="status" aria-live="polite">Browsing as a guest. Sign in to sync progress across devices.</p>
       </section>
 
@@ -323,6 +323,11 @@
                     <div class="roadmap-meta"><span data-map-progress>Progress loading</span><span>39 topics</span></div><div class="progress-track"><span data-progress-bar></span></div>
                     <span class="branch-note"><i data-lucide="corner-down-right" aria-hidden="true"></i>Builds on SQL</span>
                   </a>
+                  <a class="roadmap-card" href="redis-roadmap/" data-roadmap-key="redis" data-search="redis cache in-memory database data structures python backend streams">
+                    <div class="roadmap-card-top"><span class="roadmap-card-title"><i data-lucide="database" aria-hidden="true"></i><strong>Redis</strong></span><span class="map-status" data-map-status>Loading</span></div>
+                    <p>Learn in-memory data structures, Python integration, caching, streams, and production operations.</p>
+                    <div class="roadmap-meta"><span data-map-progress>Progress loading</span><span>24 topics</span></div><div class="progress-track"><span data-progress-bar></span></div>
+                  </a>
                   <a class="roadmap-card" href="Auth-roadmap/" data-roadmap-key="auth" data-search="authentication authorization security identity sessions">
                     <div class="roadmap-card-top"><span class="roadmap-card-title"><i data-lucide="lock-keyhole" aria-hidden="true"></i><strong>Authentication &amp; Authorization</strong></span><span class="map-status" data-map-status>Loading</span></div>
                     <p>After HTTP and basic API building, learn identity, sessions, and permissions.</p>
@@ -369,7 +374,8 @@
       { key: "auth", total: 26 },
       { key: "http", total: 32 },
       { key: "protocols", total: 35 },
-      { key: "dsa", total: 139 }
+      { key: "dsa", total: 139 },
+      { key: "redis", total: 24 }
     ];
     const $ = (id) => document.getElementById(id);
     const icon = (name) => {
