@@ -40,11 +40,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .open .drawer{transform:none}
 .ov{opacity:0;pointer-events:none;transition:opacity 200ms ease-out;backdrop-filter:blur(4px)}
 .open .ov{opacity:1;pointer-events:auto}
-#dh{flex:none;min-width:0;}
+/* Keep the lesson drawer above the shared sticky navigation (z-index: 1000). */
+#root{z-index:1101!important;}
+#dr{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;min-height:0;}
+#dh{display:flex;align-items:flex-start;min-width:0;}
 #dh>div{flex:1;min-width:0;overflow-wrap:anywhere;}
-#dh h2{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal;line-height:1.25;}
+#dh h2{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;line-height:1.25;}
 #dh>button{flex:none;}
-#db{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+#db{min-height:0;min-width:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;}
 .code{background:#060608;border:1px solid var(--line);border-radius:.625rem;padding:1rem 1.125rem;overflow-x:auto;font-size:.8125rem;line-height:1.7;color:#e4e4e7;white-space:pre}
 textarea.code:focus{border-color:rgba(var(--rgb),.5)}
 .kw{color:var(--c);font-weight:600}.st{color:#e6c07b}.nm{color:#7dd3fc}.cm{color:#71717a;font-style:italic}
@@ -179,9 +182,9 @@ function openD(i){
  const d=done.has(i);
  document.getElementById("df").innerHTML=`<button onclick="nav(-1)" ${i==0?"disabled":""} class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 disabled:opacity-30" aria-label="Previous"><i data-lucide="arrow-left"></i></button><button onclick="toggle()" class="flex-1 py-2 rounded-lg font-semibold flex items-center justify-center gap-2 ${d?"bg-slate-700 text-slate-100":"text-slate-900"}" ${d?"":'style="background:var(--c)"'}><i data-lucide="${d?"rotate-ccw":"check-circle-2"}" class="w-4 h-4"></i>${d?"Mark as not done":"Mark complete"}</button><button onclick="nav(1)" ${i==TOPICS.length-1?"disabled":""} class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 disabled:opacity-30" aria-label="Next"><i data-lucide="arrow-right"></i></button>`;
  document.getElementById("db").scrollTop=0;
- const r=document.getElementById("root");r.style.pointerEvents="auto";r.classList.add("open");lucide.createIcons();
+ const r=document.getElementById("root");document.body.classList.add("hn-lock");r.style.pointerEvents="auto";r.classList.add("open");lucide.createIcons();
 }
-function closeD(){const r=document.getElementById("root");r.classList.remove("open");setTimeout(()=>{if(!r.classList.contains("open"))r.style.pointerEvents="none"},350)}
+function closeD(){const r=document.getElementById("root");r.classList.remove("open");document.body.classList.remove("hn-lock");setTimeout(()=>{if(!r.classList.contains("open"))r.style.pointerEvents="none"},350)}
 const nav=d=>{const n=cur+d;if(n>=0&&n<TOPICS.length)openD(n)};
 function toggle(){done.has(cur)?done.delete(cur):done.add(cur);save();renderRoad();openD(cur)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD();if(document.getElementById("root").classList.contains("open")){if(e.key==="ArrowRight")nav(1);if(e.key==="ArrowLeft")nav(-1)}});
@@ -194,7 +197,7 @@ function openP(li){
  const d=pj.has(li);
  document.getElementById("df").innerHTML=`<button onclick="tp(${li})" class="flex-1 py-2 rounded-lg font-semibold flex items-center justify-center gap-2 ${d?"bg-slate-700 text-slate-100":"text-slate-900"}" ${d?"":'style="background:var(--c)"'}><i data-lucide="${d?"rotate-ccw":"check-circle-2"}" class="w-4 h-4"></i>${d?"Mark project as not done":"Mark project complete"}</button>`;
  document.getElementById("db").scrollTop=0;
- const r=document.getElementById("root");r.style.pointerEvents="auto";r.classList.add("open");lucide.createIcons();
+ const r=document.getElementById("root");document.body.classList.add("hn-lock");r.style.pointerEvents="auto";r.classList.add("open");lucide.createIcons();
 }
 function tp(li){pj.has(li)?pj.delete(li):pj.add(li);save();renderRoad();openP(li)}
 if(R.hub){const b=document.getElementById("back");b.href=R.hub;b.classList.remove("hidden");b.classList.add("flex")}
