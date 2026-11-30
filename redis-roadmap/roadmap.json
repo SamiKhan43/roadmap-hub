@@ -753,5 +753,6 @@
     "I can use Streams and sorted sets for event processing and rankings.",
     "I can explain persistence, replication, memory limits, and eviction.",
     "I can prepare Redis with access controls, monitoring, and tested backups."
-  ]
+  ],
+  "hub": "../"
 }
