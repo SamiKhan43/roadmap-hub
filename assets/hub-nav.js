@@ -125,19 +125,18 @@
     '<button class="hn-search" type="button" id="hn-search" aria-label="Search roadmaps and pages" aria-keyshortcuts="Control+K Meta+K">' + ico("search") + "<span>Search</span></button>" +
     '<a class="hn-icon hn-gh" href="' + GITHUB + '" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">' + ico("github") + "</a>" +
     '<div class="hn-item" id="hn-auth"><span class="hn-skel"></span></div>' +
-    '<button class="hn-icon hn-burger" type="button" id="hn-burger" aria-label="Open menu" aria-expanded="false" aria-controls="hn-sheet"><span class="hn-burger-lines" aria-hidden="true"><i></i><i></i><i></i></span></button>' +
+    '<button class="hn-icon hn-burger" type="button" id="hn-burger" aria-label="Open menu" aria-expanded="false" aria-controls="hn-sheet">' + ico("menu") + "</button>" +
     "</div></div>" +
     '';
 
-  var chevR = ico("chev").replace("<svg", '<svg style="transform:rotate(-90deg)"');
   var sheetHtml =
-    '<nav class="hn-primary" aria-label="Site pages">' +
-    '<a class="hn-big" href="' + u("index.html") + '"' + cur(rel === "" || rel === "index.html") + ">Home" + chevR + "</a>" +
-    '<a class="hn-big" href="' + u("architecture/index.html") + '"' + cur(section === "architecture") + ">Architecture Library" + chevR + "</a>" +
-    '<a class="hn-big" href="' + u("skill-map.html") + '"' + cur(section === "skill-map") + ">Skill Map" + chevR + "</a>" +
-    '<a class="hn-big" href="' + u("setup-guides/index.html") + '"' + cur(section === "setup-guides") + ">Setup Guides" + chevR + "</a></nav>" +
-    '<p class="hn-group-label">Roadmaps</p>' +
-    '<div class="hn-rows">' + R.map(row).join("") + "</div>" +
+    '<a class="hn-big" href="' + u("index.html") + '">Home</a>' +
+    '<p class="hn-group-label" style="margin-top:20px">Roadmaps</p>' +
+    R.map(row).join("") +
+    '<div style="margin-top:14px">' +
+    '<a class="hn-big" href="' + u("architecture/index.html") + '"' + cur(section === "architecture") + ">Architecture Library" + ico("chev").replace("<svg", '<svg style="transform:rotate(-90deg)"') + "</a>" +
+    '<a class="hn-big" href="' + u("skill-map.html") + '"' + cur(section === "skill-map") + ">Skill Map" + ico("chev").replace("<svg", '<svg style="transform:rotate(-90deg)"') + "</a>" +
+    '<a class="hn-big" href="' + u("setup-guides/index.html") + '"' + cur(section === "setup-guides") + ">Setup Guides" + ico("chev").replace("<svg", '<svg style="transform:rotate(-90deg)"') + "</a></div>" +
     '<div id="hn-sheet-auth"></div>' +
     '<div class="hn-sheet-cta"><a class="hn-ghost" href="' + GITHUB + '" target="_blank" rel="noopener noreferrer">' + ico("github") + " GitHub</a></div>";
 
@@ -192,6 +191,7 @@
     sheet.classList.toggle("is-open", open);
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    burger.innerHTML = ico(open ? "x" : "menu");
     document.body.classList.toggle("hn-lock", open);
   }
   burger.addEventListener("click", function () { setSheet(!sheet.classList.contains("is-open")); });
@@ -259,4 +259,46 @@
     authSlot.querySelector(".hn-who b").textContent = name;
     authSlot.querySelector(".hn-who span").textContent = user.email || "";
     var av = authSlot.querySelector(".hn-avatar"); av.textContent = initialOf(name);
-    if (okImg) { var im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer"; im.onerror = function () { im.remove(); }; im.src = okImg; av
+    if (okImg) { var im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer"; im.onerror = function () { im.remove(); }; im.src = okImg; av.appendChild(im); }
+    sheetAuth.innerHTML =
+      '<p class="hn-group-label">Account · ' + "</p>" +
+      '<a class="hn-row" href="' + u("dashboard.html") + '"><span class="hn-tile" style="--hn-rgb:198,243,106">' + ico("dash") + "</span><span><strong>Dashboard</strong></span></a>" +
+      '<a class="hn-row" href="' + u("profile.html") + '"><span class="hn-tile" style="--hn-rgb:198,243,106">' + ico("user") + "</span><span><strong>Profile</strong></span></a>" +
+      '<button class="hn-row" style="width:100%;text-align:left" type="button" data-hn-out><span class="hn-tile" style="--hn-rgb:255,143,143">' + ico("out") + "</span><span><strong>Sign out</strong></span></button>";
+    sheetAuth.querySelector(".hn-group-label").textContent = "Signed in as " + name;
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-hn-out]") || !client) return;
+    var done = function () { location.href = u("index.html"); };
+    client.auth.signOut().then(done, done);
+  });
+  function load(src, cb) { var s = document.createElement("script"); s.src = src; s.onload = cb; s.onerror = cb; document.head.appendChild(s); }
+  function connect() {
+    var api = window.ROADMAP_HUB_SUPABASE;
+    try { client = api && api.getClient && api.getClient(); } catch (err) { client = null; }
+    if (!client) { render(null); return; }
+    client.auth.getSession().then(function (r) { render(r && r.data && r.data.session); }, function () { render(null); });
+    client.auth.onAuthStateChange(function (_e, s) { render(s); });
+  }
+  function boot() {
+    if (window.ROADMAP_HUB_SUPABASE) return connect();
+    load(u("assets/supabase-config.js"), function () {
+      var next = function () { load(u("assets/supabase-client.js"), connect); };
+      window.supabase ? next() : load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", next);
+    });
+  }
+
+  /* ---------- page hookups (need parsed DOM) ---------- */
+  function hookup() {
+    if (isDash) document.body.classList.add("hn-dashboard");
+    var legacy = document.querySelector("header:not(.hn)");
+    if (legacy && !legacy.closest("main,article,section,aside,.hn")) legacy.classList.add(isStatic || isDash ? "hn-legacy-sub" : "hn-legacy");
+    var main = document.querySelector("#main-content, #main, main");
+    if (main) { if (!main.id) main.id = "main-content"; $(".hn-skip").setAttribute("href", "#" + main.id); }
+  }
+  var ready = function () { hookup(); };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", ready) : ready();
+  /* Auth is not needed for first paint: start it as soon as the document is parsed instead of waiting for
+     window.load (which waits for every image, font and third-party script). */
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
+})();
