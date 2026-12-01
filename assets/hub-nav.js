@@ -8,6 +8,7 @@
 
   var cs = document.currentScript;
   var BASE = cs && cs.src ? new URL("../", cs.src).href : "/";
+  var mobileOnly = !!(cs && cs.hasAttribute("data-hn-mobile-only"));
   var GITHUB = "https://github.com/SamiKhan43/roadmap-hub";
   var u = function (p) { return BASE + p; };
 
@@ -67,17 +68,30 @@
   ];
 
   /* ---------- where are we? ---------- */
-  var path = decodeURIComponent(location.pathname).toLowerCase();
-  var rel = location.href.toLowerCase().indexOf(BASE.toLowerCase()) === 0 ? location.href.slice(BASE.length).split(/[?#]/)[0].toLowerCase() : path;
+  var basePath = new URL(BASE).pathname;
+  function normalizePath(value) {
+    try { value = decodeURIComponent(value); } catch (_err) {}
+    return value.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "").toLowerCase().replace(/(?:^|\/)index\.html$/, "");
+  }
+  var rel = normalizePath(location.pathname.indexOf(basePath) === 0 ? location.pathname.slice(basePath.length) : location.pathname);
+  function isRoute(path) {
+    var route = normalizePath(path);
+    return rel === route || rel === route + ".html" || rel.indexOf(route + "/") === 0;
+  }
+  function isExactRoute(path) { return rel === normalizePath(path); }
   var current = null;
-  R.forEach(function (r) { var s = r.s.toLowerCase(); if (rel === s + ".html" || rel.indexOf(s + "/") === 0) current = r; });
+  R.slice().sort(function (a, b) { return b.s.length - a.s.length; }).some(function (r) {
+    if (isRoute(r.s)) { current = r; return true; }
+    return false;
+  });
   var section = current ? "roadmaps" :
-    rel.indexOf("architecture/") === 0 ? "architecture" :
-    rel.indexOf("skill-map") === 0 ? "skill-map" :
-    rel.indexOf("setup-guides/") === 0 ? "setup-guides" :
-    rel.indexOf("dashboard") === 0 ? "dashboard" : "";
-  var isStatic = rel.indexOf("dsa/") === 0;
-  var isDash = rel.indexOf("dashboard") === 0;
+    isRoute("architecture") ? "architecture" :
+    isRoute("skill-map") ? "skill-map" :
+    isRoute("setup-guides") ? "setup-guides" :
+    isRoute("dashboard") ? "dashboard" : "";
+  var isStatic = isRoute("dsa");
+  var isDash = isRoute("dashboard");
+  var isSkillMap = section === "skill-map";
 
   /* ---------- early CSS so there is no flash ---------- */
   /* Pages link assets/hub-nav.css directly in <head> so the browser fetches it early (no layout jump when the
@@ -92,8 +106,14 @@
      match it the same way hookup() does – any <header> outside main/article/section/aside – instead of body>header.
      Waiting until DOMContentLoaded made the whole page jump when the header disappeared. */
   var legacySel = "header:not(.hn):not(:is(main,article,section,aside,.hn) header)";
-  early.textContent = (isStatic || isDash ? legacySel + " :is(.brand,.crumbs,.topbar-profile){display:none!important}" : legacySel + "{display:none!important}") + ".hn{position:sticky;top:0;height:60px;background:#0d0f0e;z-index:1000}";
+  early.textContent = (mobileOnly
+    ? "@media(max-width:900px){" + legacySel + "{display:none!important}}"
+    : isSkillMap
+      ? legacySel + " :is(.brand,.crumbs,.topbar-profile,.menu-btn){display:none!important}"
+      : isStatic || isDash ? legacySel + " :is(.brand,.crumbs,.topbar-profile){display:none!important}" : legacySel + "{display:none!important}") +
+    ".hn{position:sticky;top:0;height:60px;background:#0d0f0e;z-index:1000}";
   if (isDash) document.body.classList.add("hn-dashboard");
+  if (isSkillMap) document.body.classList.add("hn-skill-map");
   document.head.appendChild(early);
 
   /* ---------- markup ---------- */
@@ -101,6 +121,27 @@
   var row = function (r) {
     return '<a class="hn-row" role="menuitem" style="--hn-rgb:' + r.c + '" href="' + u(r.s) + '/"' + cur(current === r) + '><span class="hn-tile">' + ico(r.i) + '</span><span><strong>' + r.t + "</strong><small>" + r.d + "</small></span></a>";
   };
+  var mobileLink = function (page, active, sectionActive) {
+    return '<a class="hn-m-link' + (sectionActive ? " is-section-active" : "") + '"' + (active ? ' aria-current="page"' : "") + ' href="' + u(page.p) + '">' +
+      ico(page.i) + "<span>" + page.t + "</span>" + (active || sectionActive ? '<span class="hn-m-active">Current</span>' : "") + "</a>";
+  };
+  var mobileAccordion = function (id, label, content, expanded) {
+    return '<section class="hn-m-accordion' + (expanded ? " is-open" : "") + '">' +
+      '<button class="hn-m-accordion-trigger" type="button" aria-expanded="' + String(expanded) + '" aria-controls="' + id + '">' +
+      "<span>" + label + "</span>" + ico("chev", "hn-chev") + "</button>" +
+      '<div class="hn-m-accordion-panel" id="' + id + '"' + (expanded ? "" : " inert") + '><div class="hn-m-accordion-content">' + content + "</div></div></section>";
+  };
+  var mobileRoadmaps = COLS.reduce(function (groups, col) { return groups.concat(col); }, []).map(function (g) {
+    var matches = R.filter(function (r) { return r.g === g; });
+    return '<p class="hn-group-label">' + g + "</p>" + matches.map(function (r) {
+      return '<a class="hn-row hn-m-roadmap' + (current === r ? " is-section-active" : "") + '"' + (current === r && isExactRoute(r.s) ? ' aria-current="page"' : "") + ' style="--hn-rgb:' + r.c + '" href="' + u(r.s) + '/">' +
+        '<span class="hn-tile">' + ico(r.i) + "</span><span><strong>" + r.t + "</strong><small>" + r.d + "</small></span>" +
+        (current === r ? '<span class="hn-m-active">Current</span>' : "") + "</a>";
+    }).join("");
+  }).join("");
+  var architecturePages = PAGES.filter(function (p) { return p.p.indexOf("architecture/") === 0 && p.p !== "architecture/index.html"; });
+  var architectureOpen = section === "architecture";
+  var setupPage = PAGES.filter(function (p) { return p.p === "setup-guides/index.html"; })[0];
   var mega = COLS.map(function (col) {
     return "<div>" + col.map(function (g) {
       return '<p class="hn-group-label">' + g + "</p>" + R.filter(function (r) { return r.g === g; }).map(row).join("");
@@ -131,22 +172,32 @@
     "</div></div>" +
     '';
 
+  var architectureContent = architecturePages.map(function (p) { return mobileLink(p, isExactRoute(p.p), isRoute(p.p)); }).join("");
   var sheetHtml =
-    '<a class="hn-big" href="' + u("index.html") + '">Home</a>' +
-    '<p class="hn-group-label" style="margin-top:20px">Roadmaps</p>' +
-    R.map(row).join("") +
-    '<div style="margin-top:14px">' +
-    '<a class="hn-big" href="' + u("architecture/index.html") + '"' + cur(section === "architecture") + ">Architecture Library" + ico("chev").replace("<svg", '<svg style="transform:rotate(-90deg)"') + "</a>" +
-    '<a class="hn-big" href="' + u("skill-map.html") + '"' + cur(section === "skill-map") + ">Skill Map" + ico("chev").replace("<svg", '<svg style="transform:rotate(-90deg)"') + "</a>" +
-    '<a class="hn-big" href="' + u("setup-guides/index.html") + '"' + cur(section === "setup-guides") + ">Setup Guides" + ico("chev").replace("<svg", '<svg style="transform:rotate(-90deg)"') + "</a></div>" +
-    '<div id="hn-sheet-auth"></div>' +
-    '<div class="hn-sheet-cta"><a class="hn-ghost" href="' + GITHUB + '" target="_blank" rel="noopener noreferrer">' + ico("github") + " GitHub</a></div>";
+    '<div class="hn-sheet-head"><div><span class="hn-sheet-kicker">ROADMAP HUB</span><h2 id="hn-sheet-title">Navigate</h2></div>' +
+    '<button class="hn-sheet-close" type="button" aria-label="Close navigation">' + ico("x") + "</button></div>" +
+    '<nav class="hn-mobile-nav" aria-label="Mobile navigation">' +
+    '<p class="hn-group-label">Main</p>' +
+    mobileLink({ t: "Home", p: "index.html", i: "home" }, rel === "") +
+    mobileLink({ t: "Dashboard", p: "dashboard.html", i: "dash" }, isRoute("dashboard")) +
+    mobileLink({ t: "Skill Map", p: "skill-map.html", i: "map" }, isRoute("skill-map")) +
+    '<p class="hn-group-label">Learning</p>' +
+    mobileAccordion("hn-m-roadmap-panel", "Roadmaps", mobileRoadmaps, section === "roadmaps") +
+    '<div class="hn-m-parent' + (architectureOpen ? " is-active is-open" : "") + '"><a class="hn-m-parent-link"' + (architectureOpen && rel === "architecture" ? ' aria-current="page"' : "") + ' href="' + u("architecture/index.html") + '">' + ico("cube") + "<span>Architecture Library</span></a>" +
+    '<button class="hn-m-expand" type="button" aria-label="Show architecture destinations" aria-expanded="' + String(architectureOpen) + '" aria-controls="hn-m-architecture-panel">' + ico("chev", "hn-chev") + "</button></div>" +
+    '<div class="hn-m-accordion-panel hn-m-parent-panel" id="hn-m-architecture-panel"' + (architectureOpen ? "" : " inert") + '><div class="hn-m-accordion-content">' + architectureContent + "</div></div>" +
+    mobileLink(setupPage, isExactRoute(setupPage.p), section === "setup-guides") +
+    '<p class="hn-group-label">Account</p><div id="hn-sheet-auth"></div>' +
+    '<a class="hn-m-link hn-m-github" href="' + GITHUB + '" target="_blank" rel="noopener noreferrer">' + ico("github") + "<span>GitHub repository</span>" + ico("up") + "</a></nav>";
 
   var nav = document.createElement("div"); nav.setAttribute("role", "banner");
-  nav.className = "hn" + (isStatic ? " hn--static" : "") + (current && /^(sql|postgres|fastapi|http)-roadmap$|^auth-roadmap$/i.test(current.s) ? " hn--under" : "");
+  nav.className = "hn" + (mobileOnly ? " hn-mobile-only" : "") + (isStatic ? " hn--static" : "") + (current && /^(sql|postgres|fastapi|http)-roadmap$|^auth-roadmap$/i.test(current.s) ? " hn--under" : "");
   nav.innerHTML = html;
+  var backdrop = document.createElement("button");
+  backdrop.className = "hn-backdrop"; backdrop.type = "button"; backdrop.setAttribute("aria-label", "Close navigation"); backdrop.setAttribute("aria-hidden", "true"); backdrop.hidden = true;
   var sheet = document.createElement("div");
-  sheet.className = "hn-sheet"; sheet.id = "hn-sheet"; sheet.innerHTML = sheetHtml;
+  sheet.className = "hn-sheet"; sheet.id = "hn-sheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true");
+  sheet.setAttribute("aria-labelledby", "hn-sheet-title"); sheet.setAttribute("aria-hidden", "true"); sheet.inert = true; sheet.innerHTML = sheetHtml;
   var pal = document.createElement("div");
   pal.className = "hn-pal";
   pal.innerHTML = '<div class="hn-pal-box" role="dialog" aria-modal="true" aria-label="Search"><div class="hn-pal-in">' + ico("search") +
@@ -155,6 +206,7 @@
     '<div class="hn-pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd>navigate</span><span><kbd>↵</kbd>open</span><span><kbd>Esc</kbd>close</span></div></div>';
 
   (document.body || document.documentElement).insertBefore(nav, (document.body || document.documentElement).firstChild);
+  document.body.appendChild(backdrop);
   document.body.appendChild(sheet);
   document.body.appendChild(pal);
   if (current) nav.style.setProperty("--hn-rgb", current.c);
@@ -189,16 +241,119 @@
 
   /* ---------- mobile sheet ---------- */
   var burger = $("#hn-burger");
-  function setSheet(open) {
+  var closeSheetButton = $(".hn-sheet-close", sheet);
+  var backgroundState = [];
+  var navWasInert = false, backdropTimer = 0;
+  var scrollState = null;
+  function setSheet(open, restoreFocus) {
+    var wasOpen = sheet.classList.contains("is-open");
+    if (open === wasOpen) return;
+    if (open) {
+      scrollState = { y: window.scrollY, styles: {} };
+      window.clearTimeout(backdropTimer);
+      sheet.inert = false;
+      sheet.setAttribute("aria-hidden", "false");
+      backdrop.hidden = false;
+      backdrop.setAttribute("aria-hidden", "false");
+      navWasInert = nav.inert;
+      nav.inert = true;
+      backgroundState = Array.prototype.filter.call(document.body.children, function (child) {
+        return child !== nav && child !== backdrop && child !== sheet && child !== pal;
+      }).map(function (child) {
+        var state = { element: child, inert: child.inert, ariaHidden: child.getAttribute("aria-hidden") };
+        child.inert = true;
+        child.setAttribute("aria-hidden", "true");
+        return state;
+      });
+      ["position", "top", "left", "right", "padding-right"].forEach(function (name) {
+        scrollState.styles[name] = {
+          value: document.body.style.getPropertyValue(name),
+          priority: document.body.style.getPropertyPriority(name)
+        };
+      });
+      var scrollGap = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+      if (scrollGap) {
+        var paddingRight = parseFloat(window.getComputedStyle(document.body).paddingRight) || 0;
+        document.body.style.setProperty("padding-right", (paddingRight + scrollGap) + "px");
+      }
+      document.body.style.setProperty("position", "fixed");
+      document.body.style.setProperty("top", "-" + scrollState.y + "px");
+      document.body.style.setProperty("left", "0");
+      document.body.style.setProperty("right", "0");
+      document.documentElement.classList.add("hn-nav-lock");
+      document.body.classList.add("hn-nav-lock");
+      burger.setAttribute("aria-expanded", "true");
+      burger.setAttribute("aria-label", "Close menu");
+      burger.innerHTML = ico("x");
+      sheet.getBoundingClientRect();
+      sheet.classList.add("is-open");
+      backdrop.classList.add("is-open");
+      window.setTimeout(function () {
+        if (sheet.classList.contains("is-open")) closeSheetButton.focus({ preventScroll: true });
+      }, 0);
+      return;
+    }
     sheet.classList.toggle("is-open", open);
-    burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    burger.innerHTML = ico(open ? "x" : "menu");
-    document.body.classList.toggle("hn-lock", open);
+    backdrop.classList.remove("is-open");
+    window.clearTimeout(backdropTimer);
+    backdropTimer = window.setTimeout(function () {
+      if (!backdrop.classList.contains("is-open")) backdrop.hidden = true;
+    }, 220);
+    sheet.inert = true;
+    sheet.setAttribute("aria-hidden", "true");
+    backdrop.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("hn-nav-lock");
+    document.body.classList.remove("hn-nav-lock");
+    if (scrollState) {
+      Object.keys(scrollState.styles).forEach(function (name) {
+        var saved = scrollState.styles[name];
+        if (saved.value) document.body.style.setProperty(name, saved.value, saved.priority);
+        else document.body.style.removeProperty(name);
+      });
+      window.scrollTo(0, scrollState.y);
+      scrollState = null;
+    }
+    nav.inert = navWasInert;
+    backgroundState.forEach(function (state) {
+      state.element.inert = state.inert;
+      if (state.ariaHidden === null) state.element.removeAttribute("aria-hidden");
+      else state.element.setAttribute("aria-hidden", state.ariaHidden);
+    });
+    backgroundState = [];
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Open menu");
+    burger.innerHTML = ico("menu");
+    if (restoreFocus !== false) burger.focus({ preventScroll: true });
   }
   burger.addEventListener("click", function () { setSheet(!sheet.classList.contains("is-open")); });
-  sheet.addEventListener("click", function (e) { if (e.target.closest("a")) setSheet(false); });
-  window.matchMedia("(min-width:901px)").addEventListener("change", function (m) { if (m.matches) setSheet(false); });
+  closeSheetButton.addEventListener("click", function () { setSheet(false); });
+  backdrop.addEventListener("click", function (e) { e.preventDefault(); setSheet(false); });
+  sheet.addEventListener("click", function (e) {
+    var trigger = e.target.closest(".hn-m-accordion-trigger, .hn-m-expand");
+    if (trigger) {
+      var panel = document.getElementById(trigger.getAttribute("aria-controls"));
+      var expanded = trigger.getAttribute("aria-expanded") !== "true";
+      trigger.setAttribute("aria-expanded", String(expanded));
+      trigger.closest(".hn-m-accordion, .hn-m-parent").classList.toggle("is-open", expanded);
+      panel.inert = !expanded;
+    } else if (e.target.closest("a")) setSheet(false, false);
+  });
+  sheet.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var focusable = Array.prototype.slice.call(sheet.querySelectorAll('a[href],button:not(:disabled)')).filter(function (el) {
+      return !el.closest("[inert]") && el.getClientRects().length;
+    });
+    if (!focusable.length) { e.preventDefault(); closeSheetButton.focus(); return; }
+    var first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  var desktopQuery = window.matchMedia("(min-width:901px)");
+  var desktopChange = function (m) { if (m.matches) setSheet(false, false); };
+  if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", desktopChange);
+  else desktopQuery.addListener(desktopChange);
+  window.addEventListener("pageshow", function () { if (sheet.classList.contains("is-open")) setSheet(false, false); });
+  window.addEventListener("popstate", function () { if (sheet.classList.contains("is-open")) setSheet(false, false); });
 
   /* ---------- command palette ---------- */
   var items = R.map(function (r) { return { t: r.t, p: r.s + "/", i: r.i, c: r.c, tag: "Roadmap", k: r.g + " " + r.d + " " + r.s }; })
@@ -244,7 +399,7 @@
     if (key === lastKey) return; lastKey = key;
     if (!user) {
       authSlot.innerHTML = '<a class="hn-cta hn-signin" href="' + login + '">Sign in</a>';
-      sheetAuth.innerHTML = '<div class="hn-sheet-cta"><a class="hn-cta" href="' + login + '">Sign in</a></div>';
+      sheetAuth.innerHTML = '<a class="hn-m-link hn-m-account-link"' + (isRoute("auth") ? ' aria-current="page"' : "") + ' href="' + login + '">' + ico("user") + "<span>Sign in / Create account</span></a>";
       return;
     }
     var meta = user.user_metadata || {};
@@ -264,8 +419,8 @@
     if (okImg) { var im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer"; im.onerror = function () { im.remove(); }; im.src = okImg; av.appendChild(im); }
     sheetAuth.innerHTML =
       '<p class="hn-group-label">Account · ' + "</p>" +
-      '<a class="hn-row" href="' + u("dashboard.html") + '"><span class="hn-tile" style="--hn-rgb:198,243,106">' + ico("dash") + "</span><span><strong>Dashboard</strong></span></a>" +
-      '<a class="hn-row" href="' + u("profile.html") + '"><span class="hn-tile" style="--hn-rgb:198,243,106">' + ico("user") + "</span><span><strong>Profile</strong></span></a>" +
+      '<a class="hn-m-link hn-m-account-link"' + (isRoute("dashboard") ? ' aria-current="page"' : "") + ' href="' + u("dashboard.html") + '">' + ico("dash") + "<span>Dashboard</span>" + (isRoute("dashboard") ? '<span class="hn-m-active">Current</span>' : "") + "</a>" +
+      '<a class="hn-m-link hn-m-account-link"' + (isRoute("profile") ? ' aria-current="page"' : "") + ' href="' + u("profile.html") + '">' + ico("user") + "<span>Profile</span>" + (isRoute("profile") ? '<span class="hn-m-active">Current</span>' : "") + "</a>" +
       '<button class="hn-row" style="width:100%;text-align:left" type="button" data-hn-out><span class="hn-tile" style="--hn-rgb:255,143,143">' + ico("out") + "</span><span><strong>Sign out</strong></span></button>";
     sheetAuth.querySelector(".hn-group-label").textContent = "Signed in as " + name;
   }
@@ -293,8 +448,9 @@
   /* ---------- page hookups (need parsed DOM) ---------- */
   function hookup() {
     if (isDash) document.body.classList.add("hn-dashboard");
+    if (mobileOnly) document.body.classList.add("hn-mobile-only");
     var legacy = document.querySelector("header:not(.hn)");
-    if (legacy && !legacy.closest("main,article,section,aside,.hn")) legacy.classList.add(isStatic || isDash ? "hn-legacy-sub" : "hn-legacy");
+    if (!mobileOnly && legacy && !legacy.closest("main,article,section,aside,.hn")) legacy.classList.add(isStatic || isDash || isSkillMap ? "hn-legacy-sub" : "hn-legacy");
     var main = document.querySelector("#main-content, #main, main");
     if (main) { if (!main.id) main.id = "main-content"; $(".hn-skip").setAttribute("href", "#" + main.id); }
   }

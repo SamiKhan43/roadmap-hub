@@ -159,6 +159,13 @@
       .main { margin-left: 0; }
       .menu-btn { display: grid; }
       .topbar-inner, .content { padding-right: 16px; padding-left: 16px; }
+      .map-scroll { overflow: visible; margin: 16px 0 0; padding: 0; }
+      .map-flow { min-width: 0; counter-reset: skill-phase; transition: none; }
+      .phase-route { display: none; }
+      .phase-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .phase-card { padding: 14px; counter-increment: skill-phase; }
+      .phase-card::before { display: block; margin-bottom: 7px; color: var(--accent); font: 500 10px/1.4 "JetBrains Mono", monospace; letter-spacing: .1em; content: "PHASE 0" counter(skill-phase); }
+      .phase-intro { min-height: 0; margin-bottom: 12px; }
     }
     @media (max-width: 640px) {
       .crumbs { display: none; }
