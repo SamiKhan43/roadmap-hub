@@ -47,7 +47,8 @@ Learn how computers work and how operating systems manage hardware and software.
 - Program vs Process
 - Process Lifecycle
 - Process States
-- Process Creation and Termination
+- Process Creation
+- Process Termination
 - Process Isolation
 - Parent and Child Processes
 - Process Scheduling
@@ -58,7 +59,8 @@ Learn how computers work and how operating systems manage hardware and software.
 - File Descriptors
 - Standard Input, Output, and Error
 - Inter-Process Communication (IPC)
-- Pipes and Shared Memory
+- Pipes
+- Shared Memory
 - Message Passing
 
 ---
