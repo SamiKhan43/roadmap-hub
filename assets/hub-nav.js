@@ -62,6 +62,7 @@
     { t: "Web server architecture", p: "architecture/web-server/index.html", i: "cube", k: "architecture" },
     { t: "Computer fundamentals", p: "architecture/computer-fundamentals-module/computer-fundamentals/index.html", i: "cube", k: "architecture cpu memory" },
     { t: "Memory management", p: "architecture/computer-fundamentals-module/memory-management/index.html", i: "cube", k: "architecture ram" },
+    { t: "Operating systems & processes", p: "architecture/computer-fundamentals-module/operating-systems-processes/index.html", i: "cube", k: "architecture os process scheduling ipc" },
     { t: "Setup Guides", p: "setup-guides/index.html", i: "wrench", k: "install tools environment" },
     { t: "Profile", p: "profile.html", i: "user", k: "account settings" },
     { t: "Sign in", p: "auth/index.html", i: "user", k: "login account" }

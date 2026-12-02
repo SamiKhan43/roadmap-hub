@@ -2,7 +2,7 @@ const memoryLessons = [
     {
         title: "What Is Memory Management?",
         duration: "6 min",
-        intro: "Memory management is the process of controlling how a computer's memory is used by programs and the operating system.",
+        intro: "Memory management is how a computer gives running programs room to work, keeps their work separate, and reuses space when they are done. Think of it as organizing shared desk space for many apps.",
         sections: [
             {
                 heading: "Why does a computer need memory management?",
@@ -44,7 +44,7 @@ const memoryLessons = [
     {
         title: "How a Program Uses Memory",
         duration: "7 min",
-        intro: "A program needs memory for its instructions, variables, objects and temporary working data while it runs.",
+        intro: "When an app runs, it needs a working space for its instructions and the information it is using right now. Memory is like the desk an app works at; the app's files remain stored elsewhere when it closes.",
         sections: [
             {
                 heading: "From program file to running process",
@@ -87,7 +87,7 @@ const memoryLessons = [
     {
         title: "Memory Addresses and Address Spaces",
         duration: "7 min",
-        intro: "A memory address identifies a location in an address space. Programs use addresses to refer to instructions and data.",
+        intro: "A memory address is a location label, like a house number. An address space is the set of locations a running program is allowed to use, like its own map of addresses.",
         sections: [
             {
                 heading: "What is a memory address?",
@@ -131,7 +131,7 @@ const memoryLessons = [
     {
         title: "Stack Memory",
         duration: "8 min",
-        intro: "The stack is a memory area commonly used to manage function calls and their temporary data.",
+        intro: "The stack keeps track of active function calls. Imagine stacking trays: each new function call goes on top, and when it finishes, that top tray is taken away first.",
         sections: [
             {
                 heading: "How the call stack works",
@@ -177,7 +177,7 @@ const memoryLessons = [
     {
         title: "Heap Memory",
         duration: "8 min",
-        intro: "The heap is an area used for dynamically allocated memory, often for data whose size or lifetime is not tied to a single function call.",
+        intro: "The heap is working memory a program can request while it runs, for data that may need to grow or stay around after a function finishes. It is like asking for extra workspace when a task needs it.",
         sections: [
             {
                 heading: "Why do programs need a heap?",
@@ -220,7 +220,7 @@ const memoryLessons = [
     {
         title: "Stack vs Heap",
         duration: "7 min",
-        intro: "Stack and heap are two important concepts in process memory, but they serve different purposes.",
+        intro: "The stack and heap are two ways a running program organizes its working memory. The stack follows the order of function calls; the heap is flexible space for data a program requests as it runs.",
         sections: [
             {
                 heading: "Compare their roles",
@@ -267,7 +267,7 @@ const memoryLessons = [
     {
         title: "Memory Allocation and Deallocation",
         duration: "8 min",
-        intro: "Allocation reserves memory for use. Deallocation releases memory so it can be reused.",
+        intro: "Allocation means reserving some memory for a task; deallocation means giving that space back when the task is done. It is like borrowing a desk and freeing it for the next person.",
         sections: [
             {
                 heading: "What is allocation?",
@@ -310,7 +310,7 @@ const memoryLessons = [
     {
         title: "Virtual Memory",
         duration: "9 min",
-        intro: "Virtual memory gives processes virtual address spaces and allows the operating system to manage mappings between virtual and physical memory.",
+        intro: "Virtual memory gives each running program its own map of memory addresses. The operating system and processor translate those addresses to real RAM, much like a building directory maps room numbers to actual rooms.",
         sections: [
             {
                 heading: "Why virtual memory exists",
@@ -354,7 +354,7 @@ const memoryLessons = [
     {
         title: "Physical Memory vs Virtual Memory",
         duration: "7 min",
-        intro: "Physical memory refers to actual RAM. Virtual memory refers to the address-space abstraction used by processes.",
+        intro: "Physical memory is the actual RAM hardware. Virtual memory is the address map a program uses; the computer translates those addresses to places in real RAM when needed.",
         sections: [
             {
                 heading: "Physical memory",
@@ -397,7 +397,7 @@ const memoryLessons = [
     {
         title: "Paging and Page Tables",
         duration: "9 min",
-        intro: "Paging divides virtual memory into fixed-size pages and physical memory into frames, allowing the operating system to map them flexibly.",
+        intro: "Paging splits a program's virtual memory into equal-sized blocks called pages, and real RAM into matching spaces called frames. A lookup table tells the computer which page is currently in which frame.",
         sections: [
             {
                 heading: "Pages and frames",
@@ -441,7 +441,7 @@ const memoryLessons = [
     {
         title: "Memory Protection and Isolation",
         duration: "8 min",
-        intro: "Memory protection prevents programs from accessing memory in ways they are not permitted to.",
+        intro: "Memory protection is the computer's set of rules about which memory a program may read, change, or run. It is like giving each app a key only to the rooms it is allowed to enter.",
         sections: [
             {
                 heading: "Why protection matters",
@@ -491,7 +491,7 @@ const memoryLessons = [
     {
         title: "Memory Leaks and Fragmentation",
         duration: "8 min",
-        intro: "Poor memory management can waste memory. Two common problems are memory leaks and memory fragmentation.",
+        intro: "A memory leak is like keeping a desk reserved after you have stopped using it. Fragmentation is like having free desk space split into small awkward gaps that are harder to use.",
         sections: [
             {
                 heading: "Memory leaks",
@@ -536,7 +536,7 @@ const memoryLessons = [
     {
         title: "Garbage Collection",
         duration: "8 min",
-        intro: "Garbage collection is automatic memory management that identifies objects a program can no longer reach and reclaims their memory.",
+        intro: "Garbage collection is a runtime's cleanup service. It finds data the program can no longer get to, then makes that memory available for reuse - like clearing unused items from a shared worktable.",
         sections: [
             {
                 heading: "Why garbage collection exists",
@@ -586,7 +586,7 @@ const memoryLessons = [
     {
         title: "How the OS Manages Memory",
         duration: "9 min",
-        intro: "The operating system coordinates process memory, physical RAM, virtual memory and memory protection.",
+        intro: "The operating system is the memory coordinator: it gives programs address maps, connects those maps to RAM, enforces access rules, and responds when memory is running low.",
         sections: [
             {
                 heading: "The operating system's responsibilities",
@@ -633,7 +633,7 @@ const memoryLessons = [
     {
         title: "Memory Management in Backend Applications",
         duration: "9 min",
-        intro: "Backend applications manage memory while handling requests, database results, cached data and background work.",
+        intro: "A backend uses memory for incoming requests, database results, cached data, and background tasks. Like a desk that gets crowded, using more workspace than the server has can slow everything down.",
         sections: [
             {
                 heading: "A backend server uses memory too",
