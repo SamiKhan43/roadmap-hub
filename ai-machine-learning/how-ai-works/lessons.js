@@ -308,10 +308,10 @@
 
   function setupInteractions(headings) {
     var content = document.getElementById("lesson-content");
-    var links = Array.prototype.slice.call(document.querySelectorAll("#lesson-toc-links a"));
+    var links = Array.prototype.slice.call(document.querySelectorAll("#lesson-toc-links a, #haw-toc-links a"));
     var elements = headings.map(function (heading) { return document.getElementById(heading.id); }).filter(Boolean);
     var wide = window.matchMedia("(min-width:960px)");
-    var tocDetails = document.getElementById("toc-details");
+    var tocDetails = document.getElementById("toc-details") || document.getElementById("haw-toc-details");
 
     function setToc() { tocDetails.open = wide.matches; }
     setToc();
@@ -357,7 +357,6 @@
       temp.innerHTML = transformed.html;
       temp.querySelectorAll(".haw-table-wrap").forEach(function (element) { element.className = "lesson-table-wrap"; });
       temp.querySelectorAll(".haw-summary").forEach(function (element) { element.className = "lesson-summary"; });
-      temp.querySelectorAll(".haw-flow").forEach(function (element) { element.hidden = true; });
       allContent += '<section id="topic-' + lesson.number + '" aria-labelledby="' + prefix + '-title">' +
         '<p class="lesson-eyebrow" style="margin-top:2.5rem">Topic ' + lesson.number + ' · ' + lesson.time + '</p>' +
         '<h2 id="' + prefix + '-title" class="module-topic-title">' + lesson.title + '</h2>' +
