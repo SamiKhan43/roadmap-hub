@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore artificial intelligence, machine learning, deep learning, generative AI, and the technology behind modern AI applications.">
+  <meta name="theme-color" content="#0d0f0e">
+  <title>AI &amp; Machine Learning | Roadmap Hub</title>
+  <style>html{background:#0d0f0e}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="icon" type="image/svg+xml" href="../logos/favicon.svg">
+  <link rel="stylesheet" href="../assets/tailwind-hub.css">
+  <link rel="stylesheet" href="../assets/roadmap-hub-theme.css">
+  <link rel="stylesheet" href="../assets/hub-nav.css">
+  <style>
+    :root {
+      --ai-bg: #0d0f0e;
+      --ai-surface: #131614;
+      --ai-surface-hover: #191d19;
+      --ai-border: rgba(255,255,255,.09);
+      --ai-border-hover: rgba(198,243,106,.3);
+      --ai-text: #f0f1ed;
+      --ai-muted: #969b94;
+      --ai-accent: #c6f36a;
+    }
+
+    body {
+      background: var(--ai-bg);
+      color: var(--ai-text);
+    }
+
+    .ai-main {
+      width: min(100% - 2.5rem, 1100px);
+      margin-inline: auto;
+    }
+
+    .ai-hero {
+      padding: clamp(4rem, 9vw, 7rem) 0 2.5rem;
+      border-bottom: 1px solid var(--ai-border);
+    }
+
+    .ai-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 0 0 1.4rem;
+      color: var(--ai-accent);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .ai-eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ai-accent);
+    }
+
+    .ai-title {
+      max-width: 800px;
+      margin: 0;
+      color: var(--ai-text);
+      font-size: clamp(2.6rem, 7vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -.065em;
+      line-height: 1.05;
+    }
+
+    .ai-title span {
+      color: var(--ai-accent);
+    }
+
+    .ai-intro {
+      max-width: 650px;
+      margin: 1.4rem 0 0;
+      color: var(--ai-muted);
+      font-size: clamp(.98rem, 2vw, 1.08rem);
+      line-height: 1.85;
+    }
+
+    .ai-hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      margin-top: 1.7rem;
+      color: #c5c9c1;
+      font-size: .82rem;
+    }
+
+    .ai-hero-note span {
+      color: var(--ai-accent);
+    }
+
+    .ai-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid var(--ai-border);
+    }
+
+    .ai-stat {
+      display: flex;
+      align-items: baseline;
+      gap: .65rem;
+    }
+
+    .ai-stat-number {
+      color: var(--ai-text);
+      font-size: 1.35rem;
+      font-weight: 650;
+      letter-spacing: -.04em;
+    }
+
+    .ai-stat-label {
+      color: var(--ai-muted);
+      font-size: .82rem;
+    }
+
+    .ai-content {
+      padding: 3.5rem 0 5.5rem;
+    }
+
+    .ai-section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ai-section-heading h2 {
+      margin: 0;
+      color: var(--ai-text);
+      font-size: 1.45rem;
+      font-weight: 650;
+      letter-spacing: -.035em;
+    }
+
+    .ai-section-heading p {
+      margin: .45rem 0 0;
+      color: var(--ai-muted);
+      font-size: .86rem;
+    }
+
+    .ai-section-index {
+      color: var(--ai-muted);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+
+    .ai-module {
+      overflow: hidden;
+      border: 1px solid var(--ai-border);
+      border-radius: 10px;
+      background: var(--ai-surface);
+      transition: border-color .2s ease;
+    }
+
+    .ai-module:hover {
+      border-color: var(--ai-border-hover);
+    }
+
+    .ai-module-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1.7rem;
+    }
+
+    .ai-module-number {
+      display: grid;
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid rgba(198,243,106,.25);
+      border-radius: 9px;
+      background: rgba(198,243,106,.06);
+      color: var(--ai-accent);
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    .ai-module-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ai-module-label {
+      display: block;
+      margin-bottom: .55rem;
+      color: var(--ai-accent);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .ai-module-title {
+      margin: 0;
+      color: var(--ai-text);
+      font-size: 1.25rem;
+      font-weight: 650;
+      letter-spacing: -.035em;
+    }
+
+    .ai-module-description {
+      max-width: 620px;
+      margin: .55rem 0 0;
+      color: var(--ai-muted);
+      font-size: .88rem;
+      line-height: 1.75;
+    }
+
+    .ai-module-status {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .4rem .65rem;
+      border: 1px solid var(--ai-border);
+      border-radius: 5px;
+      color: #c2c7be;
+      font-size: .7rem;
+      white-space: nowrap;
+    }
+
+    .ai-module-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ai-accent);
+    }
+
+    .ai-lesson-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .85rem 1.7rem;
+      border-top: 1px solid var(--ai-border);
+      color: var(--ai-muted);
+      font-size: .68rem;
+      font-weight: 650;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .ai-lesson {
+      display: grid;
+      grid-template-columns: auto minmax(0,1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.15rem 1.7rem;
+      border-top: 1px solid var(--ai-border);
+      color: inherit;
+      text-decoration: none;
+      transition: background .18s ease;
+    }
+
+    .ai-lesson:hover {
+      background: var(--ai-surface-hover);
+    }
+
+    .ai-lesson:focus-visible {
+      outline: 2px solid var(--ai-accent);
+      outline-offset: -3px;
+    }
+
+    .ai-lesson-number {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid var(--ai-border);
+      border-radius: 7px;
+      color: var(--ai-muted);
+      font-size: .75rem;
+      font-weight: 650;
+    }
+
+    .ai-lesson-title {
+      display: block;
+      color: var(--ai-text);
+      font-size: .91rem;
+      font-weight: 600;
+      transition: color .18s ease;
+    }
+
+    .ai-lesson:hover .ai-lesson-title {
+      color: var(--ai-accent);
+    }
+
+    .ai-lesson-time {
+      display: block;
+      margin-top: .35rem;
+      color: var(--ai-muted);
+      font-size: .76rem;
+    }
+
+    .ai-lesson-arrow {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid var(--ai-border);
+      border-radius: 50%;
+      color: var(--ai-muted);
+      font-size: 1rem;
+      transition: all .18s ease;
+    }
+
+    .ai-lesson:hover .ai-lesson-arrow {
+      border-color: var(--ai-accent);
+      color: var(--ai-accent);
+      transform: translateX(3px);
+    }
+
+    .ai-bottom-note {
+      display: flex;
+      align-items: flex-start;
+      gap: .8rem;
+      margin-top: 1.5rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--ai-border);
+      border-radius: 7px;
+      background: rgba(255,255,255,.015);
+    }
+
+    .ai-bottom-note-icon {
+      color: var(--ai-accent);
+      font-size: 1rem;
+    }
+
+    .ai-bottom-note p {
+      margin: 0;
+      color: var(--ai-muted);
+      font-size: .79rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 650px) {
+      .ai-main {
+        width: min(100% - 2rem, 1100px);
+      }
+
+      .ai-hero {
+        padding-top: 3.5rem;
+      }
+
+      .ai-stats {
+        gap: 1.5rem;
+      }
+
+      .ai-section-heading {
+        align-items: flex-start;
+      }
+
+      .ai-module-header {
+        padding: 1.2rem;
+      }
+
+      .ai-module-status {
+        display: none;
+      }
+
+      .ai-lesson-heading {
+        padding-inline: 1.2rem;
+      }
+
+      .ai-lesson {
+        padding: 1rem 1.2rem;
+        gap: .75rem;
+      }
+
+      .ai-content {
+        padding-top: 2.7rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .ai-lesson-arrow {
+        display: none;
+      }
+
+      .ai-stats {
+        gap: 1.2rem;
+      }
+
+      .ai-stat {
+        gap: .4rem;
+      }
+
+      .ai-stat-number {
+        font-size: 1.15rem;
+      }
+
+      .ai-stat-label {
+        font-size: .75rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ai-module,
+      .ai-lesson,
+      .ai-lesson-title,
+      .ai-lesson-arrow {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script src="../assets/hub-nav.js"></script>
+
+  <main id="hn-main" class="ai-main">
+    <section class="ai-hero" aria-labelledby="page-title">
+      <p class="ai-eyebrow">Learning Library / Artificial Intelligence</p>
+      <h1 class="ai-title" id="page-title">AI &amp; <span>Machine Learning.</span></h1>
+      <p class="ai-intro">
+        Understand the technology behind artificial intelligence.
+        Explore how machines learn, how modern AI models work, and
+        how intelligent applications are built.
+      </p>
+      <div class="ai-hero-note">
+        <span aria-hidden="true">↗</span>
+        From fundamental concepts to practical AI development.
+      </div>
+    </section>
+
+    <section class="ai-stats" aria-label="Learning library statistics">
+      <div class="ai-stat">
+        <span class="ai-stat-number">02</span>
+        <span class="ai-stat-label">Available modules</span>
+      </div>
+      <div class="ai-stat">
+        <span class="ai-stat-number">10</span>
+        <span class="ai-stat-label">Learning resources</span>
+      </div>
+    </section>
+
+    <section class="ai-content" aria-labelledby="learning-title">
+      <div class="ai-section-heading">
+        <div>
+          <h2 id="learning-title">Learning materials</h2>
+          <p>Start with the fundamentals and build your understanding step by step.</p>
+        </div>
+        <span class="ai-section-index">02 / 02</span>
+      </div>
+
+      <article class="ai-module">
+        <div class="ai-module-header">
+          <div class="ai-module-number" aria-hidden="true">01</div>
+          <div class="ai-module-info">
+            <span class="ai-module-label">Module 01 · Foundations</span>
+            <h3 class="ai-module-title">AI Fundamentals</h3>
+            <p class="ai-module-description">
+              Understand what artificial intelligence is, how it evolved,
+              and how modern AI systems differ. Build a strong foundation
+              before exploring machine learning and generative AI.
+            </p>
+          </div>
+          <span class="ai-module-status">Available</span>
+        </div>
+
+        <div class="ai-lesson-heading">
+          <span>Lessons</span>
+          <span>01 available</span>
+        </div>
+
+        <a class="ai-lesson" href="./ai-fundamentals/index.html" aria-label="Open lesson 1: Introduction to Artificial Intelligence">
+          <span class="ai-lesson-number" aria-hidden="true">01</span>
+          <span>
+            <span class="ai-lesson-title">Introduction to Artificial Intelligence</span>
+            <span class="ai-lesson-time">Lesson 01 &nbsp;·&nbsp; Estimated study time: 45–60 minutes</span>
+          </span>
+          <span class="ai-lesson-arrow" aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="ai-module" style="margin-top:1.25rem">
+        <div class="ai-module-header">
+          <div class="ai-module-number" aria-hidden="true">02</div>
+          <div class="ai-module-info">
+            <span class="ai-module-label">Module 02 · AI foundations</span>
+            <h3 class="ai-module-title">How AI Works</h3>
+            <p class="ai-module-description">
+              Understand how AI systems use data and models to learn patterns,
+              adjust parameters and produce predictions or generated responses.
+            </p>
+          </div>
+          <span class="ai-module-status">Available</span>
+        </div>
+
+        <div class="ai-lesson-heading">
+          <span>Module contents</span>
+          <span>Complete module</span>
+        </div>
+
+        <a class="ai-lesson" href="./how-ai-works/index.html" aria-label="Open module 2: How AI Works">
+          <span class="ai-lesson-number" aria-hidden="true">02</span>
+          <span>
+            <span class="ai-lesson-title">Explore How AI Works</span>
+            <span class="ai-lesson-time">Models, data, training and inference · 9 connected topics</span>
+          </span>
+          <span class="ai-lesson-arrow" aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <div class="ai-bottom-note">
+        <span class="ai-bottom-note-icon" aria-hidden="true">✳</span>
+        <p>
+          This learning library will expand as new topics are studied
+          and documented. More learning materials will be added over time.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto max-w-6xl px-4 pb-10">
+    <nav class="editorial-footer" aria-label="Related navigation">
+      <div class="editorial-footer__item">
+        <span class="editorial-footer__label">Go back</span>
+        <a class="editorial-footer__link" href="../index.html">
+          <span class="editorial-footer__arrow" aria-hidden="true">←</span>
+          Roadmap Hub
+        </a>
+      </div>
+      <div class="editorial-footer__item">
+        <span class="editorial-footer__label">Explore more</span>
+        <a class="editorial-footer__link" href="../architecture/index.html">
+          Architecture Library
+          <span class="editorial-footer__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </nav>
+  </footer>
+</body>
+</html>
