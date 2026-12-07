@@ -15,6 +15,7 @@
   /* ---------- data ---------- */
   var I = {
     database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    brain: '<path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.946 4.123 4 4 0 0 1-1.397 7.637"/><path d="M18 18a4 4 0 0 1-6 3.465"/><path d="M6 18a4 4 0 0 0 6 3.465"/><path d="M6.003 5.125a4 4 0 0 0-2.946 4.123 4 4 0 0 0 1.397 7.637"/>',
     zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     server: '<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>',
     lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
@@ -56,6 +57,7 @@
     { t: "Home", p: "index.html", i: "home", k: "start" },
     { t: "Dashboard", p: "dashboard.html", i: "dash", k: "progress overview" },
     { t: "Skill Map", p: "skill-map.html", i: "map", k: "learn next paths" },
+    { t: "AI & Machine Learning", p: "ai-machine-learning/index.html", i: "brain", k: "artificial intelligence machine learning generative ai models" },
     { t: "Architecture Library", p: "architecture/index.html", i: "cube", k: "systems internals" },
     { t: "Redis", p: "redis-roadmap/", i: "database", k: "redis cache data structures python" },
     { t: "PostgreSQL internals", p: "architecture/postgresql/index.html", i: "cube", k: "architecture" },
@@ -86,6 +88,7 @@
     return false;
   });
   var section = current ? "roadmaps" :
+    isRoute("ai-machine-learning") ? "ai-machine-learning" :
     isRoute("architecture") ? "architecture" :
     isRoute("skill-map") ? "skill-map" :
     isRoute("setup-guides") ? "setup-guides" :
@@ -162,6 +165,7 @@
     '<li class="hn-item" role="none"><button class="hn-link" type="button" role="menuitem" data-hn-toggle="hn-m-roadmaps" aria-haspopup="true" aria-expanded="false"' + (section === "roadmaps" ? ' aria-current="page"' : "") + '>Roadmaps' + ico("chev", "hn-chev") + "</button>" +
     '<div class="hn-menu" id="hn-m-roadmaps" role="menu" aria-label="Roadmaps"><div class="hn-cols">' + mega + '</div><div class="hn-menu-foot"><span>' + R.length + ' learning paths</span><a href="' + u("index.html") + '#roadmaps">Browse all ' + ico("up") + "</a></div></div></li>" +
     '<li role="none"><a class="hn-link" role="menuitem" href="' + u("architecture/index.html") + '"' + cur(section === "architecture") + ">Architecture</a></li>" +
+    '<li role="none"><a class="hn-link" role="menuitem" href="' + u("ai-machine-learning/index.html") + '"' + cur(section === "ai-machine-learning") + ">AI &amp; Machine Learning</a></li>" +
     '<li role="none"><a class="hn-link" role="menuitem" href="' + u("skill-map.html") + '"' + cur(section === "skill-map") + ">Skill Map</a></li>" +
     '<li role="none"><a class="hn-link" role="menuitem" href="' + u("setup-guides/index.html") + '"' + cur(section === "setup-guides") + ">Setup Guides</a></li>" +
     "</ul>" +
@@ -182,6 +186,7 @@
     mobileLink({ t: "Home", p: "index.html", i: "home" }, rel === "") +
     mobileLink({ t: "Dashboard", p: "dashboard.html", i: "dash" }, isRoute("dashboard")) +
     mobileLink({ t: "Skill Map", p: "skill-map.html", i: "map" }, isRoute("skill-map")) +
+    mobileLink({ t: "AI & Machine Learning", p: "ai-machine-learning/index.html", i: "brain" }, isExactRoute("ai-machine-learning"), section === "ai-machine-learning") +
     '<p class="hn-group-label">Learning</p>' +
     mobileAccordion("hn-m-roadmap-panel", "Roadmaps", mobileRoadmaps, section === "roadmaps") +
     '<div class="hn-m-parent' + (architectureOpen ? " is-active is-open" : "") + '"><a class="hn-m-parent-link"' + (architectureOpen && rel === "architecture" ? ' aria-current="page"' : "") + ' href="' + u("architecture/index.html") + '">' + ico("cube") + "<span>Architecture Library</span></a>" +
