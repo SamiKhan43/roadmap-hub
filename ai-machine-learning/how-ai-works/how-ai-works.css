@@ -34,6 +34,8 @@ html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
 .lesson-content a{color:var(--hub-accent);text-decoration:underline;text-decoration-color:rgba(198,243,106,.38);text-underline-offset:3px}
 .lesson-content blockquote{margin:1.1rem 0;border:1px solid rgba(198,243,106,.18);border-left:3px solid var(--hub-accent);border-radius:6px;background:rgba(198,243,106,.045);padding:.75rem 1rem;color:#c3cabd}
 .lesson-content hr{height:1px;margin:2.5rem 0;border:0;background:var(--hub-border)}
+.lesson-content .haw-flow{display:grid;grid-template-columns:repeat(var(--haw-flow-count,4),minmax(0,1fr));gap:.55rem;max-width:100%;margin:1.2rem 0 1.5rem}
+.lesson-content .haw-flow-step{display:flex;min-width:0;min-height:3.5rem;align-items:center;justify-content:center;border:1px solid var(--hub-border);border-radius:6px;background:var(--hub-surface);padding:.7rem .55rem;color:var(--hub-text);font-size:.8rem;font-weight:550;line-height:1.45;text-align:center}
 .lesson-content table{width:100%;border-collapse:collapse;font-size:.85rem}
 .lesson-table-wrap{max-width:100%;margin:1rem 0 1.35rem;overflow-x:auto;border:1px solid var(--hub-border);border-radius:7px}
 .lesson-content th{background:var(--hub-surface-raised);color:var(--hub-text);text-align:left}
@@ -68,5 +70,6 @@ html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
   .lesson-content h2{margin-top:2.5rem;font-size:1.32rem}
   .lesson-content h2::before{top:1.55rem}
   .lesson-content table{font-size:.78rem}
+  .lesson-content .haw-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lesson-table-wrap{margin-inline:-.25rem;border-radius:5px}
 }
