@@ -1,0 +1,72 @@
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+.skip-link{position:fixed;z-index:1100;top:.75rem;left:.75rem;transform:translateY(-180%);border:1px solid var(--hub-accent);border-radius:6px;background:var(--hub-accent);padding:.65rem .85rem;color:var(--hub-accent-ink);font-size:.82rem;font-weight:700;text-decoration:none}
+.skip-link:focus{transform:translateY(0);outline:2px solid var(--hub-text);outline-offset:3px}
+.lesson-shell{width:min(100% - 2rem,1160px);margin:0 auto}
+.lesson-hero{max-width:900px;padding:clamp(2.25rem,5vw,3.75rem) 0 1.75rem}
+.lesson-breadcrumbs{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.6rem;color:var(--hub-quiet);font-size:.78rem}
+.lesson-breadcrumbs a{color:var(--hub-muted);text-decoration:none}
+.lesson-breadcrumbs a:hover{color:var(--hub-accent)}
+.lesson-breadcrumbs span[aria-current="page"]{color:var(--hub-text)}
+.lesson-eyebrow{margin:0 0 .7rem;color:var(--hub-accent);font-size:.72rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
+.lesson-title{max-width:800px;margin:0 0 1.1rem;color:var(--hub-text);font-size:clamp(2rem,5vw,3.35rem);font-weight:680;letter-spacing:-.045em;line-height:1.12}
+.lesson-meta{display:flex;flex-wrap:wrap;gap:.55rem}
+.lesson-meta span{padding:.34rem .65rem;border:1px solid var(--hub-border);border-radius:999px;color:var(--hub-muted);font-size:.75rem}
+.lesson-layout{display:grid;grid-template-columns:minmax(0,790px) 230px;gap:2.5rem;align-items:start;width:100%;margin:0;padding:1.25rem 0 3rem;border-top:1px solid var(--hub-border)}
+.lesson-toc{grid-column:2;grid-row:1;position:sticky;top:5.5rem;max-height:calc(100vh - 6.5rem);overflow-y:auto;border:1px solid var(--hub-border);border-radius:9px;background:var(--hub-surface);padding:1rem}
+.lesson-toc::before{content:"";display:block;height:2px;margin:-1rem -1rem 1rem;border-radius:9px 9px 0 0;background:var(--hub-accent)}
+.lesson-toc summary{color:var(--hub-text);font-size:.84rem;font-weight:650;cursor:pointer}
+.lesson-toc nav{display:grid;gap:.2rem;margin-top:.7rem}
+.lesson-toc a{padding:.35rem .45rem;border-radius:4px;color:var(--haw-muted,var(--hub-muted));font-size:.8rem;line-height:1.45;text-decoration:none}
+.lesson-toc a:hover,.lesson-toc a:focus-visible,.lesson-toc a.is-active{color:var(--hub-accent);background:rgba(198,243,106,.06)}
+.lesson-content{grid-column:1;grid-row:1;min-width:0;max-width:790px;color:#b4bbb1;font-size:1.04rem;line-height:1.78}
+.lesson-content>*{max-width:72ch}
+.lesson-content h2,.lesson-content h3,.lesson-content h4{color:var(--hub-text);font-weight:650;letter-spacing:-.025em;line-height:1.3;scroll-margin-top:6rem}
+.lesson-content h2{position:relative;margin:3.1rem 0 .85rem;padding:1.35rem 0 0 1.05rem;border-top:1px solid var(--hub-border);font-size:clamp(1.35rem,3vw,1.65rem)}
+.lesson-content h2::before{content:"";position:absolute;left:0;top:1.75rem;width:4px;height:1.15em;border-radius:99px;background:var(--hub-accent)}
+.lesson-content .module-topic-title{margin:2.75rem 0 .65rem;border:0;padding:0;font-size:clamp(1.65rem,4vw,2.15rem)}
+.lesson-content .module-topic-title::before{display:none}
+.lesson-content h3{margin:1.8rem 0 .6rem;font-size:1.12rem}
+.lesson-content h4{margin:1.4rem 0 .5rem;font-size:1rem}
+.lesson-content p{margin:.8rem 0}
+.lesson-content ul,.lesson-content ol{margin:.8rem 0;padding-left:1.55rem}
+.lesson-content li{padding:.16rem 0}
+.lesson-content strong{color:var(--hub-text);font-weight:650}
+.lesson-content a{color:var(--hub-accent);text-decoration:underline;text-decoration-color:rgba(198,243,106,.38);text-underline-offset:3px}
+.lesson-content blockquote{margin:1.1rem 0;border:1px solid rgba(198,243,106,.18);border-left:3px solid var(--hub-accent);border-radius:6px;background:rgba(198,243,106,.045);padding:.75rem 1rem;color:#c3cabd}
+.lesson-content hr{height:1px;margin:2.5rem 0;border:0;background:var(--hub-border)}
+.lesson-content table{width:100%;border-collapse:collapse;font-size:.85rem}
+.lesson-table-wrap{max-width:100%;margin:1rem 0 1.35rem;overflow-x:auto;border:1px solid var(--hub-border);border-radius:7px}
+.lesson-content th{background:var(--hub-surface-raised);color:var(--hub-text);text-align:left}
+.lesson-content th,.lesson-content td{min-width:7rem;padding:.65rem .8rem;border-bottom:1px solid var(--hub-border)}
+.lesson-content tr:last-child td{border-bottom:0}
+.lesson-content :not(pre)>code{padding:.12rem .35rem;border:1px solid var(--hub-border);border-radius:4px;background:#101310;color:var(--hub-accent);font-size:.88em}
+.lesson-content pre{position:relative;max-width:100%;margin:1rem 0 1.35rem;overflow:auto;border:1px solid var(--hub-border);border-radius:7px;background:#090b09;padding:1rem;color:var(--hub-text);font-size:.82rem;line-height:1.7}
+.lesson-summary{margin-top:2.5rem;border:1px solid rgba(198,243,106,.18);border-radius:8px;background:rgba(198,243,106,.045);padding:1.1rem 1.25rem}
+.lesson-summary h2{border:0;margin:0 0 .65rem;padding:0}
+.lesson-summary h2::before{display:none}
+@media(min-width:960px){
+  .lesson-layout{grid-template-columns:minmax(0,790px) minmax(200px,230px)}
+  .lesson-content .module-topic-title{margin-top:0}
+  .lesson-content section:first-of-type>.lesson-eyebrow{margin-top:0}
+}
+@media(max-width:959px){
+  .lesson-layout{grid-template-columns:1fr;gap:1.5rem}
+  .lesson-toc{grid-column:1;grid-row:1;position:relative;top:auto;max-height:none}
+  .lesson-content{grid-column:1;grid-row:2}
+}
+@media(max-width:600px){
+  .lesson-shell{width:min(100% - 1.25rem,1160px)}
+  .lesson-hero{padding-top:1.7rem;padding-bottom:1.25rem}
+  .lesson-breadcrumbs{margin-bottom:1.15rem;font-size:.72rem}
+  .lesson-title{font-size:2.05rem}
+  .lesson-meta{display:grid;gap:.35rem}
+  .lesson-meta span{width:fit-content;padding:.28rem .55rem}
+  .lesson-layout{padding-top:1.1rem}
+  .lesson-toc{padding:.85rem}
+  .lesson-toc::before{margin:-.85rem -.85rem .85rem}
+  .lesson-content{font-size:.98rem;line-height:1.75}
+  .lesson-content h2{margin-top:2.5rem;font-size:1.32rem}
+  .lesson-content h2::before{top:1.55rem}
+  .lesson-content table{font-size:.78rem}
+  .lesson-table-wrap{margin-inline:-.25rem;border-radius:5px}
+}
