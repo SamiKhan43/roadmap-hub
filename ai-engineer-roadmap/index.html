@@ -359,16 +359,66 @@
     .resource-list a { display:flex; justify-content:space-between; padding:10px 12px; border:1px solid var(--line); border-radius:8px; text-decoration:none; background:var(--panel); }
     .resource-list a:hover { border-color:var(--detail-accent,var(--lime)); }
 
-    .topic-resource-grid { display:grid; gap:10px; }
-    .topic-resource { padding:15px; border:1px solid var(--line); border-radius:11px; background:var(--panel); }
-    .resource-kind { margin-bottom:7px; color:var(--detail-accent,var(--lime)); font:750 10px "SFMono-Regular",Consolas,monospace; letter-spacing:.12em; }
-    .topic-resource h4 { margin:0 0 7px; font-size:15px; line-height:1.35; }
-    .topic-resource p { margin:7px 0; color:var(--muted); font-size:13px; line-height:1.6; }
-    .topic-resource p strong { color:var(--text); }
-    .topic-resource a { display:flex; justify-content:space-between; gap:12px; margin-top:12px; padding-top:10px; border-top:1px solid var(--line); color:var(--detail-accent,var(--lime)); font-size:13px; font-weight:700; text-decoration:none; }
-    .topic-resource a:hover { text-decoration:underline; }
+    .topic-resource-grid { display:grid; gap:12px; }
+    .topic-resource {
+      position:relative;
+      overflow:hidden;
+      padding:17px;
+      border:1px solid var(--line);
+      border-radius:13px;
+      background:linear-gradient(135deg, rgba(255,255,255,.035), transparent 58%), var(--panel);
+      transition:border-color .18s ease, transform .18s ease, background .18s ease;
+    }
+    .topic-resource:hover { border-color:var(--line-strong); transform:translateY(-2px); }
+    .topic-resource.video-resource { border-left:3px solid var(--detail-accent,var(--lime)); }
+    .topic-resource.guide-resource { border-left:3px solid var(--cyan); }
+    .topic-resource.project-resource { border-left:3px solid var(--orange); }
+    .resource-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+    .resource-kind {
+      display:inline-flex;
+      align-items:center;
+      min-height:23px;
+      margin:0;
+      padding:4px 8px;
+      border:1px solid color-mix(in srgb,var(--detail-accent,var(--lime)) 28%,var(--line));
+      border-radius:6px;
+      background:color-mix(in srgb,var(--detail-accent,var(--lime)) 8%,transparent);
+      color:var(--detail-accent,var(--lime));
+      font:750 10px "SFMono-Regular",Consolas,monospace;
+      letter-spacing:.1em;
+    }
+    .guide-resource .resource-kind { color:var(--cyan); border-color:rgba(116,215,208,.22); background:rgba(116,215,208,.07); }
+    .project-resource .resource-kind { color:var(--orange); border-color:rgba(242,173,112,.22); background:rgba(242,173,112,.07); }
+    .resource-provider { color:var(--quiet); font-size:11px; font-weight:650; text-align:right; }
+    .topic-resource h4 { margin:0 0 8px; color:var(--text); font-size:16px; line-height:1.4; letter-spacing:-.015em; }
+    .topic-resource p { margin:8px 0; color:var(--muted); font-size:13px; line-height:1.65; }
+    .topic-resource p strong { display:block; margin-bottom:3px; color:var(--text); font-size:11px; letter-spacing:.04em; text-transform:uppercase; }
+    .topic-resource a {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      min-height:42px;
+      margin-top:14px;
+      padding:0 12px;
+      border:1px solid var(--line-strong);
+      border-radius:8px;
+      background:rgba(255,255,255,.025);
+      color:var(--detail-accent,var(--lime));
+      font-size:12px;
+      font-weight:750;
+      text-decoration:none;
+      transition:background .18s ease,border-color .18s ease;
+    }
+    .topic-resource a:hover { border-color:var(--detail-accent,var(--lime)); background:color-mix(in srgb,var(--detail-accent,var(--lime)) 8%,transparent); }
     .topic-resource a span { flex:none; }
-    .build-note { display:block; margin-top:12px; padding-top:10px; border-top:1px solid var(--line); color:var(--detail-accent,var(--lime)); font-size:11px; font-weight:700; }
+    .build-note { display:block; margin-top:13px; padding-top:12px; border-top:1px solid var(--line); color:var(--orange); font-size:11px; font-weight:700; line-height:1.5; }
+    @media (max-width:560px) {
+      .topic-resource { padding:14px; }
+      .topic-resource h4 { font-size:15px; }
+      .resource-card-top { align-items:flex-start; }
+      .resource-provider { max-width:48%; }
+    }
 
     .resource-list a span:last-child { color:var(--detail-accent,var(--lime)); }
     .completion-box { margin-top:26px; padding:18px; border:1px solid color-mix(in srgb,var(--detail-accent,var(--lime)) 30%,var(--line)); border-radius:12px; background:color-mix(in srgb,var(--detail-accent,var(--lime)) 6%,var(--panel)); }
@@ -635,9 +685,10 @@
       const topicResources = {
   "Python fundamentals": {
     "video": {
-      "title": "Video lesson",
+      "title": "Python Tutorial for Beginners (Full Course)",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Python%20fundamentals%20beginner%20lesson%20freeCodeCamp"
+      "url": "https://www.youtube.com/results?search_query=Python%20Tutorial%20for%20Beginners%20(Full%20Course)%20freeCodeCamp.org"
     },
     "guide": {
       "title": "Python Tutorial",
@@ -652,9 +703,10 @@
   },
   "Data structures": {
     "video": {
-      "title": "Video lesson",
+      "title": "Python Data Structures: Lists, Tuples, Sets and Dictionaries",
+      "creator": "Corey Schafer",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Python%20data%20structures%20explained%20Corey%20Schafer"
+      "url": "https://www.youtube.com/results?search_query=Python%20Data%20Structures%3A%20Lists%2C%20Tuples%2C%20Sets%20and%20Dictionaries%20Corey%20Schafer"
     },
     "guide": {
       "title": "Python data structures",
@@ -669,9 +721,10 @@
   },
   "Functions and OOP": {
     "video": {
-      "title": "Video lesson",
+      "title": "Python OOP Tutorial: Classes and Instances",
+      "creator": "Corey Schafer",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Python%20functions%20and%20object%20oriented%20programming%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Python%20OOP%20Tutorial%3A%20Classes%20and%20Instances%20Corey%20Schafer"
     },
     "guide": {
       "title": "Classes",
@@ -686,9 +739,10 @@
   },
   "Git and GitHub": {
     "video": {
-      "title": "Video lesson",
+      "title": "Git and GitHub for Beginners - Crash Course",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Git%20and%20GitHub%20tutorial%20beginner%20freeCodeCamp"
+      "url": "https://www.youtube.com/results?search_query=Git%20and%20GitHub%20for%20Beginners%20-%20Crash%20Course%20freeCodeCamp.org"
     },
     "guide": {
       "title": "Git Book",
@@ -703,9 +757,10 @@
   },
   "Virtual environments": {
     "video": {
-      "title": "Video lesson",
+      "title": "Python Virtual Environments: venv Explained",
+      "creator": "Corey Schafer",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Python%20virtual%20environments%20venv%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Python%20Virtual%20Environments%3A%20venv%20Explained%20Corey%20Schafer"
     },
     "guide": {
       "title": "Python venv",
@@ -720,9 +775,10 @@
   },
   "Basic problem solving": {
     "video": {
-      "title": "Video lesson",
+      "title": "Problem Solving with Algorithms and Data Structures",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=algorithmic%20problem%20solving%20for%20beginners%20Python"
+      "url": "https://www.youtube.com/results?search_query=Problem%20Solving%20with%20Algorithms%20and%20Data%20Structures%20freeCodeCamp.org"
     },
     "guide": {
       "title": "Problem Solving with Algorithms and Data Structures",
@@ -737,9 +793,10 @@
   },
   "Linear algebra": {
     "video": {
-      "title": "Video lesson",
+      "title": "Essence of Linear Algebra",
+      "creator": "3Blue1Brown",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=3Blue1Brown%20linear%20algebra%20vectors%20matrices"
+      "url": "https://www.youtube.com/results?search_query=Essence%20of%20Linear%20Algebra%203Blue1Brown"
     },
     "guide": {
       "title": "Essence of Linear Algebra",
@@ -754,9 +811,10 @@
   },
   "Probability and statistics": {
     "video": {
-      "title": "Video lesson",
+      "title": "Statistics Fundamentals",
+      "creator": "StatQuest",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=StatQuest%20statistics%20probability%20beginner"
+      "url": "https://www.youtube.com/results?search_query=Statistics%20Fundamentals%20StatQuest"
     },
     "guide": {
       "title": "Statistics",
@@ -771,9 +829,10 @@
   },
   "Calculus fundamentals": {
     "video": {
-      "title": "Video lesson",
+      "title": "Essence of Calculus",
+      "creator": "3Blue1Brown",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=3Blue1Brown%20calculus%20derivative%20chain%20rule"
+      "url": "https://www.youtube.com/results?search_query=Essence%20of%20Calculus%203Blue1Brown"
     },
     "guide": {
       "title": "Calculus",
@@ -788,9 +847,10 @@
   },
   "NumPy": {
     "video": {
-      "title": "Video lesson",
+      "title": "Python NumPy Tutorial for Beginners",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=NumPy%20tutorial%20beginner%20arrays%20broadcasting"
+      "url": "https://www.youtube.com/results?search_query=Python%20NumPy%20Tutorial%20for%20Beginners%20freeCodeCamp.org"
     },
     "guide": {
       "title": "NumPy Learn",
@@ -805,9 +865,10 @@
   },
   "Pandas": {
     "video": {
-      "title": "Video lesson",
+      "title": "Python Pandas Tutorial",
+      "creator": "Corey Schafer",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Pandas%20tutorial%20data%20cleaning%20beginner"
+      "url": "https://www.youtube.com/results?search_query=Python%20Pandas%20Tutorial%20Corey%20Schafer"
     },
     "guide": {
       "title": "Getting started tutorials",
@@ -822,9 +883,10 @@
   },
   "Data visualization": {
     "video": {
-      "title": "Video lesson",
+      "title": "Matplotlib Tutorial",
+      "creator": "Corey Schafer",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=data%20visualization%20Matplotlib%20Seaborn%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Matplotlib%20Tutorial%20Corey%20Schafer"
     },
     "guide": {
       "title": "Matplotlib tutorials",
@@ -839,9 +901,10 @@
   },
   "Supervised learning": {
     "video": {
-      "title": "Video lesson",
+      "title": "Supervised Machine Learning",
+      "creator": "StatQuest",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=supervised%20machine%20learning%20StatQuest"
+      "url": "https://www.youtube.com/results?search_query=Supervised%20Machine%20Learning%20StatQuest"
     },
     "guide": {
       "title": "Scikit-learn supervised learning",
@@ -856,9 +919,10 @@
   },
   "Unsupervised learning": {
     "video": {
-      "title": "Video lesson",
+      "title": "K-means Clustering",
+      "creator": "StatQuest",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=unsupervised%20learning%20clustering%20StatQuest"
+      "url": "https://www.youtube.com/results?search_query=K-means%20Clustering%20StatQuest"
     },
     "guide": {
       "title": "Scikit-learn clustering",
@@ -873,9 +937,10 @@
   },
   "Regression": {
     "video": {
-      "title": "Video lesson",
+      "title": "Linear Regression, Clearly Explained",
+      "creator": "StatQuest",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=linear%20regression%20StatQuest"
+      "url": "https://www.youtube.com/results?search_query=Linear%20Regression%2C%20Clearly%20Explained%20StatQuest"
     },
     "guide": {
       "title": "Linear models",
@@ -890,9 +955,10 @@
   },
   "Classification": {
     "video": {
-      "title": "Video lesson",
+      "title": "Logistic Regression",
+      "creator": "StatQuest",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=classification%20machine%20learning%20StatQuest%20precision%20recall"
+      "url": "https://www.youtube.com/results?search_query=Logistic%20Regression%20StatQuest"
     },
     "guide": {
       "title": "Classification metrics",
@@ -907,9 +973,10 @@
   },
   "Decision trees": {
     "video": {
-      "title": "Video lesson",
+      "title": "Decision and Regression Trees",
+      "creator": "StatQuest",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=decision%20trees%20machine%20learning%20StatQuest"
+      "url": "https://www.youtube.com/results?search_query=Decision%20and%20Regression%20Trees%20StatQuest"
     },
     "guide": {
       "title": "Decision trees",
@@ -924,9 +991,10 @@
   },
   "Random forests": {
     "video": {
-      "title": "Video lesson",
+      "title": "Random Forests",
+      "creator": "StatQuest",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=random%20forest%20machine%20learning%20StatQuest"
+      "url": "https://www.youtube.com/results?search_query=Random%20Forests%20StatQuest"
     },
     "guide": {
       "title": "Ensemble methods",
@@ -941,9 +1009,10 @@
   },
   "Model evaluation": {
     "video": {
-      "title": "Video lesson",
+      "title": "Confusion Matrix, Precision, Recall and F1 Score",
+      "creator": "StatQuest",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=machine%20learning%20model%20evaluation%20StatQuest"
+      "url": "https://www.youtube.com/results?search_query=Confusion%20Matrix%2C%20Precision%2C%20Recall%20and%20F1%20Score%20StatQuest"
     },
     "guide": {
       "title": "Model evaluation",
@@ -958,9 +1027,10 @@
   },
   "Feature engineering": {
     "video": {
-      "title": "Video lesson",
+      "title": "Feature Engineering for Machine Learning",
+      "creator": "Kaggle",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=feature%20engineering%20machine%20learning%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Feature%20Engineering%20for%20Machine%20Learning%20Kaggle"
     },
     "guide": {
       "title": "Preprocessing data",
@@ -975,9 +1045,10 @@
   },
   "Neural networks": {
     "video": {
-      "title": "Video lesson",
+      "title": "But what is a Neural Network?",
+      "creator": "3Blue1Brown",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=3Blue1Brown%20neural%20networks%20explained"
+      "url": "https://www.youtube.com/results?search_query=But%20what%20is%20a%20Neural%20Network%3F%203Blue1Brown"
     },
     "guide": {
       "title": "Neural networks and deep learning",
@@ -992,9 +1063,10 @@
   },
   "Activation functions": {
     "video": {
-      "title": "Video lesson",
+      "title": "Activation Functions in Neural Networks",
+      "creator": "StatQuest",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=activation%20functions%20neural%20networks%20StatQuest"
+      "url": "https://www.youtube.com/results?search_query=Activation%20Functions%20in%20Neural%20Networks%20StatQuest"
     },
     "guide": {
       "title": "Dive into Deep Learning: Activation Functions",
@@ -1009,9 +1081,10 @@
   },
   "Backpropagation": {
     "video": {
-      "title": "Video lesson",
+      "title": "What is Backpropagation Really Doing?",
+      "creator": "3Blue1Brown",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=3Blue1Brown%20backpropagation%20neural%20networks"
+      "url": "https://www.youtube.com/results?search_query=What%20is%20Backpropagation%20Really%20Doing%3F%203Blue1Brown"
     },
     "guide": {
       "title": "Dive into Deep Learning: Backpropagation",
@@ -1026,9 +1099,10 @@
   },
   "PyTorch": {
     "video": {
-      "title": "Video lesson",
+      "title": "PyTorch for Deep Learning and Machine Learning",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=PyTorch%20beginner%20tutorial%20training%20loop"
+      "url": "https://www.youtube.com/results?search_query=PyTorch%20for%20Deep%20Learning%20and%20Machine%20Learning%20freeCodeCamp.org"
     },
     "guide": {
       "title": "PyTorch Tutorials",
@@ -1043,9 +1117,10 @@
   },
   "Convolutional neural networks": {
     "video": {
-      "title": "Video lesson",
+      "title": "But what is a Convolution?",
+      "creator": "3Blue1Brown",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=CNN%20convolutional%20neural%20networks%20explained"
+      "url": "https://www.youtube.com/results?search_query=But%20what%20is%20a%20Convolution%3F%203Blue1Brown"
     },
     "guide": {
       "title": "CS231n Convolutional Neural Networks",
@@ -1060,9 +1135,10 @@
   },
   "Sequence models": {
     "video": {
-      "title": "Video lesson",
+      "title": "Recurrent Neural Networks (RNNs)",
+      "creator": "StatQuest",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=RNN%20LSTM%20sequence%20models%20explained"
+      "url": "https://www.youtube.com/results?search_query=Recurrent%20Neural%20Networks%20(RNNs)%20StatQuest"
     },
     "guide": {
       "title": "Dive into Deep Learning: Recurrent Neural Networks",
@@ -1077,9 +1153,10 @@
   },
   "Training and optimization": {
     "video": {
-      "title": "Video lesson",
+      "title": "Gradient Descent: How Neural Networks Learn",
+      "creator": "3Blue1Brown",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=deep%20learning%20optimization%20learning%20rate%20Adam%20explained"
+      "url": "https://www.youtube.com/results?search_query=Gradient%20Descent%3A%20How%20Neural%20Networks%20Learn%203Blue1Brown"
     },
     "guide": {
       "title": "Dive into Deep Learning: Optimization",
@@ -1094,9 +1171,10 @@
   },
   "Text preprocessing": {
     "video": {
-      "title": "Video lesson",
+      "title": "Natural Language Processing with Python",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=NLP%20text%20preprocessing%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Natural%20Language%20Processing%20with%20Python%20freeCodeCamp.org"
     },
     "guide": {
       "title": "NLTK book: Processing Raw Text",
@@ -1111,9 +1189,10 @@
   },
   "Tokenization": {
     "video": {
-      "title": "Video lesson",
+      "title": "How Tokenizers Work",
+      "creator": "Hugging Face",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Hugging%20Face%20tokenization%20explained"
+      "url": "https://www.youtube.com/results?search_query=How%20Tokenizers%20Work%20Hugging%20Face"
     },
     "guide": {
       "title": "Hugging Face: Tokenizers",
@@ -1128,9 +1207,10 @@
   },
   "Word embeddings": {
     "video": {
-      "title": "Video lesson",
+      "title": "Word Embeddings",
+      "creator": "StatQuest",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=word%20embeddings%20explained%20NLP"
+      "url": "https://www.youtube.com/results?search_query=Word%20Embeddings%20StatQuest"
     },
     "guide": {
       "title": "TensorFlow: Word Embeddings",
@@ -1145,9 +1225,10 @@
   },
   "Attention mechanisms": {
     "video": {
-      "title": "Video lesson",
+      "title": "Attention in Transformers, Visually Explained",
+      "creator": "3Blue1Brown",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=attention%20mechanism%20explained%203Blue1Brown"
+      "url": "https://www.youtube.com/results?search_query=Attention%20in%20Transformers%2C%20Visually%20Explained%203Blue1Brown"
     },
     "guide": {
       "title": "The Illustrated Transformer",
@@ -1162,9 +1243,10 @@
   },
   "Transformer architecture": {
     "video": {
-      "title": "Video lesson",
+      "title": "Transformers: The Technology Behind LLMs",
+      "creator": "3Blue1Brown",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=transformer%20architecture%20explained"
+      "url": "https://www.youtube.com/results?search_query=Transformers%3A%20The%20Technology%20Behind%20LLMs%203Blue1Brown"
     },
     "guide": {
       "title": "The Illustrated Transformer",
@@ -1179,9 +1261,10 @@
   },
   "Hugging Face": {
     "video": {
-      "title": "Video lesson",
+      "title": "Hugging Face Course: Transformers",
+      "creator": "Hugging Face",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Hugging%20Face%20transformers%20course%20introduction"
+      "url": "https://www.youtube.com/results?search_query=Hugging%20Face%20Course%3A%20Transformers%20Hugging%20Face"
     },
     "guide": {
       "title": "Hugging Face Course",
@@ -1196,9 +1279,10 @@
   },
   "Fine-tuning pretrained models": {
     "video": {
-      "title": "Video lesson",
+      "title": "Fine-tuning a Pretrained Model",
+      "creator": "Hugging Face",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Hugging%20Face%20fine%20tuning%20pretrained%20model%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Fine-tuning%20a%20Pretrained%20Model%20Hugging%20Face"
     },
     "guide": {
       "title": "Fine-tune a pretrained model",
@@ -1213,9 +1297,10 @@
   },
   "LLM fundamentals": {
     "video": {
-      "title": "Video lesson",
+      "title": "Intro to Large Language Models",
+      "creator": "Andrej Karpathy",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=LLM%20how%20large%20language%20models%20work%20explained"
+      "url": "https://www.youtube.com/results?search_query=Intro%20to%20Large%20Language%20Models%20Andrej%20Karpathy"
     },
     "guide": {
       "title": "The Illustrated GPT-2",
@@ -1230,9 +1315,10 @@
   },
   "Prompt engineering": {
     "video": {
-      "title": "Video lesson",
+      "title": "Prompt Engineering Tutorial",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=prompt%20engineering%20tutorial%20examples"
+      "url": "https://www.youtube.com/results?search_query=Prompt%20Engineering%20Tutorial%20freeCodeCamp.org"
     },
     "guide": {
       "title": "Prompt Engineering Guide",
@@ -1247,9 +1333,10 @@
   },
   "System prompts": {
     "video": {
-      "title": "Video lesson",
+      "title": "Writing Effective System Prompts for LLMs",
+      "creator": "OpenAI Developers",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=system%20prompts%20explained%20LLM%20applications"
+      "url": "https://www.youtube.com/results?search_query=Writing%20Effective%20System%20Prompts%20for%20LLMs%20OpenAI%20Developers"
     },
     "guide": {
       "title": "OpenAI: Prompt engineering",
@@ -1264,9 +1351,10 @@
   },
   "Structured outputs": {
     "video": {
-      "title": "Video lesson",
+      "title": "Structured Outputs with the OpenAI API",
+      "creator": "OpenAI Developers",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=structured%20outputs%20JSON%20schema%20LLM%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Structured%20Outputs%20with%20the%20OpenAI%20API%20OpenAI%20Developers"
     },
     "guide": {
       "title": "OpenAI: Structured Outputs",
@@ -1281,9 +1369,10 @@
   },
   "LLM APIs": {
     "video": {
-      "title": "Video lesson",
+      "title": "Getting Started with the OpenAI API",
+      "creator": "OpenAI Developers",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=LLM%20API%20tutorial%20Python%20beginner"
+      "url": "https://www.youtube.com/results?search_query=Getting%20Started%20with%20the%20OpenAI%20API%20OpenAI%20Developers"
     },
     "guide": {
       "title": "OpenAI API quickstart",
@@ -1298,9 +1387,10 @@
   },
   "Embeddings": {
     "video": {
-      "title": "Video lesson",
+      "title": "Embeddings Explained",
+      "creator": "IBM Technology",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=embeddings%20vector%20search%20explained"
+      "url": "https://www.youtube.com/results?search_query=Embeddings%20Explained%20IBM%20Technology"
     },
     "guide": {
       "title": "OpenAI: Embeddings",
@@ -1315,9 +1405,10 @@
   },
   "Vector databases": {
     "video": {
-      "title": "Video lesson",
+      "title": "Vector Databases, Clearly Explained",
+      "creator": "IBM Technology",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=vector%20databases%20explained%20embeddings"
+      "url": "https://www.youtube.com/results?search_query=Vector%20Databases%2C%20Clearly%20Explained%20IBM%20Technology"
     },
     "guide": {
       "title": "Pinecone: Vector database",
@@ -1332,9 +1423,10 @@
   },
   "Retrieval-Augmented Generation": {
     "video": {
-      "title": "Video lesson",
+      "title": "Retrieval-Augmented Generation (RAG), Explained",
+      "creator": "IBM Technology",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=RAG%20retrieval%20augmented%20generation%20explained%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Retrieval-Augmented%20Generation%20(RAG)%2C%20Explained%20IBM%20Technology"
     },
     "guide": {
       "title": "LlamaIndex: RAG",
@@ -1349,9 +1441,10 @@
   },
   "Tool calling": {
     "video": {
-      "title": "Video lesson",
+      "title": "Function Calling with the OpenAI API",
+      "creator": "OpenAI Developers",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=LLM%20function%20calling%20tool%20use%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Function%20Calling%20with%20the%20OpenAI%20API%20OpenAI%20Developers"
     },
     "guide": {
       "title": "OpenAI: Function calling",
@@ -1366,9 +1459,10 @@
   },
   "Agent architectures": {
     "video": {
-      "title": "Video lesson",
+      "title": "AI Agents, Explained",
+      "creator": "IBM Technology",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=AI%20agent%20architecture%20ReAct%20explained"
+      "url": "https://www.youtube.com/results?search_query=AI%20Agents%2C%20Explained%20IBM%20Technology"
     },
     "guide": {
       "title": "Hugging Face Agents Course",
@@ -1383,9 +1477,10 @@
   },
   "Workflow orchestration": {
     "video": {
-      "title": "Video lesson",
+      "title": "LangGraph Crash Course",
+      "creator": "LangChain",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=workflow%20orchestration%20LangGraph%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=LangGraph%20Crash%20Course%20LangChain"
     },
     "guide": {
       "title": "LangGraph: Workflows and agents",
@@ -1400,9 +1495,10 @@
   },
   "Memory concepts": {
     "video": {
-      "title": "Video lesson",
+      "title": "Memory for AI Agents",
+      "creator": "LangChain",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=AI%20agent%20memory%20concepts%20explained"
+      "url": "https://www.youtube.com/results?search_query=Memory%20for%20AI%20Agents%20LangChain"
     },
     "guide": {
       "title": "LangGraph: Memory",
@@ -1417,9 +1513,10 @@
   },
   "Multi-step reasoning workflows": {
     "video": {
-      "title": "Video lesson",
+      "title": "Building Effective Agents",
+      "creator": "Anthropic",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=multi%20step%20AI%20agent%20workflow%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Building%20Effective%20Agents%20Anthropic"
     },
     "guide": {
       "title": "Anthropic: Building effective agents",
@@ -1434,9 +1531,10 @@
   },
   "Agent evaluation": {
     "video": {
-      "title": "Video lesson",
+      "title": "Evaluating AI Agents",
+      "creator": "LangChain",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=AI%20agent%20evaluation%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Evaluating%20AI%20Agents%20LangChain"
     },
     "guide": {
       "title": "Hugging Face Agents Course: Observability and evaluation",
@@ -1451,9 +1549,10 @@
   },
   "Safety and guardrails": {
     "video": {
-      "title": "Video lesson",
+      "title": "LLM Guardrails and AI Safety",
+      "creator": "DeepLearning.AI",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=LLM%20safety%20guardrails%20prompt%20injection%20explained"
+      "url": "https://www.youtube.com/results?search_query=LLM%20Guardrails%20and%20AI%20Safety%20DeepLearning.AI"
     },
     "guide": {
       "title": "OWASP Top 10 for LLM Applications",
@@ -1468,9 +1567,10 @@
   },
   "FastAPI": {
     "video": {
-      "title": "Video lesson",
+      "title": "FastAPI Course for Beginners",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=FastAPI%20beginner%20tutorial%20freeCodeCamp"
+      "url": "https://www.youtube.com/results?search_query=FastAPI%20Course%20for%20Beginners%20freeCodeCamp.org"
     },
     "guide": {
       "title": "FastAPI Tutorial",
@@ -1485,9 +1585,10 @@
   },
   "Backend integration": {
     "video": {
-      "title": "Video lesson",
+      "title": "Building an AI API with FastAPI",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=FastAPI%20backend%20integration%20database%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Building%20an%20AI%20API%20with%20FastAPI%20freeCodeCamp.org"
     },
     "guide": {
       "title": "FastAPI: SQL databases",
@@ -1502,9 +1603,10 @@
   },
   "Docker": {
     "video": {
-      "title": "Video lesson",
+      "title": "Docker Tutorial for Beginners",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Docker%20tutorial%20for%20beginners%20freeCodeCamp"
+      "url": "https://www.youtube.com/results?search_query=Docker%20Tutorial%20for%20Beginners%20freeCodeCamp.org"
     },
     "guide": {
       "title": "Docker Get Started",
@@ -1519,9 +1621,10 @@
   },
   "Cloud deployment": {
     "video": {
-      "title": "Video lesson",
+      "title": "Deploying a FastAPI Application",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=deploy%20FastAPI%20app%20cloud%20tutorial%20beginner"
+      "url": "https://www.youtube.com/results?search_query=Deploying%20a%20FastAPI%20Application%20freeCodeCamp.org"
     },
     "guide": {
       "title": "FastAPI deployment concepts",
@@ -1536,9 +1639,10 @@
   },
   "CI/CD fundamentals": {
     "video": {
-      "title": "Video lesson",
+      "title": "GitHub Actions CI/CD Tutorial",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=GitHub%20Actions%20CI%20CD%20beginner%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=GitHub%20Actions%20CI%2FCD%20Tutorial%20freeCodeCamp.org"
     },
     "guide": {
       "title": "GitHub Actions documentation",
@@ -1553,9 +1657,10 @@
   },
   "Model monitoring": {
     "video": {
-      "title": "Video lesson",
+      "title": "Machine Learning Model Monitoring",
+      "creator": "Evidently AI",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=machine%20learning%20model%20monitoring%20drift%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Machine%20Learning%20Model%20Monitoring%20Evidently%20AI"
     },
     "guide": {
       "title": "Evidently: ML monitoring",
@@ -1570,9 +1675,10 @@
   },
   "Evaluation pipelines": {
     "video": {
-      "title": "Video lesson",
+      "title": "Evaluating LLM Applications",
+      "creator": "DeepLearning.AI",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=RAG%20evaluation%20Ragas%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Evaluating%20LLM%20Applications%20DeepLearning.AI"
     },
     "guide": {
       "title": "Ragas documentation",
@@ -1587,9 +1693,10 @@
   },
   "Cost and latency optimization": {
     "video": {
-      "title": "Video lesson",
+      "title": "Optimizing LLM Latency and Cost",
+      "creator": "OpenAI Developers",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=LLM%20cost%20latency%20optimization%20tutorial"
+      "url": "https://www.youtube.com/results?search_query=Optimizing%20LLM%20Latency%20and%20Cost%20OpenAI%20Developers"
     },
     "guide": {
       "title": "OpenAI: Production best practices",
@@ -1609,23 +1716,32 @@
         if (!r) return "";
         return `
           <div class="topic-resource-grid">
-            <article class="topic-resource">
-              <div class="resource-kind">01 · VIDEO</div>
+            <article class="topic-resource video-resource">
+              <div class="resource-card-top">
+                <span class="resource-kind">01 · VIDEO</span>
+                <span class="resource-provider">${r.video.creator}</span>
+              </div>
               <h4>${r.video.title}</h4>
-              <p>Watch a focused lesson on this exact topic.</p>
-              <a href="${r.video.url}" target="_blank" rel="noopener noreferrer">Open on YouTube <span>↗</span></a>
+              <p>A suggested video lesson selected for this topic. The YouTube link searches for this title and creator.</p>
+              <a href="${r.video.url}" target="_blank" rel="noopener noreferrer"><span>Find this video on YouTube</span><span aria-hidden="true">↗</span></a>
             </article>
-            <article class="topic-resource">
-              <div class="resource-kind">02 · DOCUMENTATION</div>
+            <article class="topic-resource guide-resource">
+              <div class="resource-card-top">
+                <span class="resource-kind">02 · DOCUMENTATION</span>
+                <span class="resource-provider">Written resource</span>
+              </div>
               <h4>${r.guide.title}</h4>
-              <p>Read the explanation and use it as your reference while learning.</p>
-              <a href="${r.guide.url}" target="_blank" rel="noopener noreferrer">Read guide <span>↗</span></a>
+              <p>Use this guide as your written reference while learning the topic.</p>
+              <a href="${r.guide.url}" target="_blank" rel="noopener noreferrer"><span>Read the guide</span><span aria-hidden="true">↗</span></a>
             </article>
             <article class="topic-resource project-resource">
-              <div class="resource-kind">03 · BUILD</div>
+              <div class="resource-card-top">
+                <span class="resource-kind">03 · BUILD</span>
+                <span class="resource-provider">Hands-on practice</span>
+              </div>
               <h4>${r.project.title}</h4>
-              <p><strong>Objective:</strong> ${r.project.objective}</p>
-              <p><strong>Expected outcome:</strong> ${r.project.outcome}</p>
+              <p><strong>Objective</strong>${r.project.objective}</p>
+              <p><strong>Expected outcome</strong>${r.project.outcome}</p>
               <span class="build-note">Build it yourself · Add the result to your portfolio</span>
             </article>
           </div>`;
