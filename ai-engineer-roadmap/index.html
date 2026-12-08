@@ -593,6 +593,18 @@
       const STORAGE_KEY = "roadmap-hub-ai-engineer-progress-v4";
       const PROJECT_TASKS_KEY = "roadmap-hub-ai-engineer-project-tasks-v2";
       const accentByIndex = ["#c8f36a", "#74d7d0", "#78a9ff", "#b79cff", "#ef91ba", "#f2ad70", "#ef8d87", "#e6cd76", "#86b7e8", "#c5a6ef"];
+      const phaseResourceUrls = [
+        "https://docs.python.org/3/tutorial/",
+        "https://pandas.pydata.org/docs/getting_started/intro_tutorials/",
+        "https://scikit-learn.org/stable/user_guide.html",
+        "https://pytorch.org/tutorials/",
+        "https://platform.openai.com/docs/guides",
+        "https://docs.llamaindex.ai/",
+        "https://docs.langchain.com/oss/python/langgraph/overview",
+        "https://platform.openai.com/docs/guides/evals",
+        "https://fastapi.tiangolo.com/tutorial/",
+        "https://huggingface.co/docs/peft/index"
+      ];
 
       const phases = [
         { title: "Software Engineering Foundations", short: "Software", topics: ["Python fundamentals", "Data structures", "Functions and OOP", "Git and GitHub", "Virtual environments", "Basic problem solving"], project: "Python API Starter" },
@@ -697,7 +709,8 @@
         "RAG evaluation": ["Evaluate retrieval relevance, answer grounding, completeness, and citation correctness with representative test cases.", "RAG systems have separate retrieval and generation failure modes that need separate measurements.", ["Retrieval recall", "Context precision", "Faithfulness", "Citation checks"]],
         "Prompt injection and data privacy": ["Identify untrusted instructions and protect sensitive information across prompts, retrieved content, tools, and logs.", "AI applications process user-controlled content and need security boundaries beyond prompt wording.", ["Untrusted input", "Indirect prompt injection", "Least privilege", "Data minimization"]],
         "Databases and persistence": ["Store application data, user state, conversation records, and job metadata with clear lifecycle and access rules.", "Production AI products need reliable persistence around model calls, not just the model API itself.", ["Relational data modeling", "Transactions", "Migrations", "Retention and access control"]],
-        "Parameter-efficient fine-tuning with LoRA": ["Adapt pretrained models by training a small number of additional parameters instead of updating every model weight.", "Parameter-efficient methods can make adaptation more practical when prompting alone is insufficient.", ["Low-rank adapters", "Training data quality", "Adapter management", "Evaluation before and after tuning"]]
+        "Parameter-efficient fine-tuning with LoRA": ["Adapt pretrained models by training a small number of additional parameters instead of updating every model weight.", "Parameter-efficient methods can make adaptation more practical when prompting alone is insufficient.", ["Low-rank adapters", "Training data quality", "Adapter management", "Evaluation before and after tuning"]],
+        "Feature engineering and preprocessing": ["Prepare raw features so models can learn useful patterns without leaking information from validation or test data.", "Input quality and reproducible preprocessing often matter as much as the model choice.", ["Missing-value handling", "Categorical encoding", "Scaling and transformations", "Leakage-safe pipelines"]]
       };
       const topicResources = {
   "Python fundamentals": {
@@ -2113,7 +2126,7 @@
           <section class="detail-section"><h3>Learning objectives</h3><ul>${detail.objectives.map(item => `<li>${item}</li>`).join("")}</ul></section>
           <section class="detail-section"><h3>${m.type === "project" ? "Skills required" : "Topics to understand"}</h3><ul>${detail.understand.map(item => `<li>${item}</li>`).join("")}</ul></section>
           <section class="detail-section"><h3>${m.type === "project" ? "Project checklist" : "Practical exercises"}</h3>${m.type === "project" ? renderProjectChecklist(id, detail.exercises) : `<ul>${detail.exercises.map(item => `<li>${item}</li>`).join("")}</ul>`}</section>
-          <section class="detail-section"><h3>Learn and build</h3>${m.type === "topic" ? renderTopicResources(m.title, m.phase) : `<div class="resource-list"><a href="${m.phase === 0 ? "https://docs.python.org/3/tutorial/" : m.phase === 1 ? "https://pandas.pydata.org/docs/getting_started/intro_tutorials/" : m.phase === 2 ? "https://scikit-learn.org/stable/tutorial/index.html" : m.phase === 3 ? "https://pytorch.org/tutorials/" : m.phase === 4 ? "https://huggingface.co/learn/nlp-course/" : m.phase === 5 ? "https://platform.openai.com/docs/guides/" : m.phase === 6 ? "https://huggingface.co/learn/agents-course/" : "https://fastapi.tiangolo.com/tutorial/"}" target="_blank" rel="noopener noreferrer"><span>Open phase learning resources</span><span>↗</span></a></div>`}</section>
+          <section class="detail-section"><h3>Learn and build</h3>${m.type === "topic" ? renderTopicResources(m.title, m.phase) : `<div class="resource-list"><a href="${phaseResourceUrls[m.phase] || phaseResourceUrls[9]}" target="_blank" rel="noopener noreferrer"><span>Open phase learning resources</span><span>↗</span></a></div>`}</section>
           ${detail.project ? `<section class="detail-section"><h3>${m.type === "project" ? "Expected outcome" : "Related project"}</h3><p>${detail.project}</p></section>` : ""}
           ${detail.deliverables ? `<section class="detail-section"><h3>Deliverables</h3><ul>${detail.deliverables.map(item => `<li>${item}</li>`).join("")}</ul></section>` : ""}
           <section class="detail-section"><h3>Completion criteria</h3><p>${detail.criteria}</p></section>
