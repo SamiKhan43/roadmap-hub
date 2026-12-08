@@ -41,6 +41,7 @@
   var ico = function (n, c) { return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (c ? ' class="' + c + '"' : "") + ">" + I[n] + "</svg>"; };
 
   var R = [
+    { s: "ai-engineer-roadmap", t: "AI Engineer", d: "From Python foundations to production AI", g: "AI & Machine Learning", i: "brain", c: "116,215,208" },
     { s: "backend-engineer-roadmap", t: "Backend Engineer", d: "Full path from fundamentals to senior", g: "Backend", i: "server", c: "198,243,106" },
     { s: "fastapi-roadmap", t: "FastAPI", d: "Build, secure and deploy Python APIs", g: "Backend", i: "zap", c: "34,211,238" },
     { s: "Auth-roadmap", t: "Auth & Authorization", d: "Sessions, tokens, permissions, identity", g: "Backend", i: "lock", c: "251,191,36" },
@@ -52,11 +53,12 @@
     { s: "dsa", t: "Data Structures & Algorithms", d: "Structures, algorithms and patterns", g: "Foundations", i: "braces", c: "198,243,106" },
     { s: "git-github", t: "Git & GitHub", d: "Version control and collaboration", g: "Foundations", i: "branch", c: "158,188,255" }
   ];
-  var COLS = [["Backend", "Databases"], ["Networking", "Foundations"]];
+  var COLS = [["AI & Machine Learning", "Backend"], ["Databases", "Networking", "Foundations"]];
   var PAGES = [
     { t: "Home", p: "index.html", i: "home", k: "start" },
     { t: "Dashboard", p: "dashboard.html", i: "dash", k: "progress overview" },
     { t: "Skill Map", p: "skill-map.html", i: "map", k: "learn next paths" },
+    { t: "AI Engineer Roadmap", p: "ai-engineer-roadmap/", i: "brain", k: "artificial intelligence machine learning llm agents deployment" },
     { t: "AI & Machine Learning", p: "ai-machine-learning/index.html", i: "brain", k: "artificial intelligence machine learning generative ai models" },
     { t: "Architecture Library", p: "architecture/index.html", i: "cube", k: "systems internals" },
     { t: "Redis", p: "redis-roadmap/", i: "database", k: "redis cache data structures python" },
