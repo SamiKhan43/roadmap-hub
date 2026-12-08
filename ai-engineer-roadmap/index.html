@@ -430,6 +430,10 @@
     }
 
     .resource-list a span:last-child { color:var(--detail-accent,var(--lime)); }
+    .project-checklist { display:grid; gap:9px; }
+    .project-task { display:flex; align-items:flex-start; gap:11px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--text); font-size:13px; line-height:1.55; cursor:pointer; }
+    .project-task input { flex:0 0 auto; width:17px; height:17px; margin:1px 0 0; accent-color:var(--detail-accent,var(--lime)); }
+    .project-task:has(input:checked) span { color:var(--muted); text-decoration:line-through; text-decoration-thickness:1px; }
     .phase-quiz { margin-top:26px; padding:18px; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
     .quiz-heading > span { color:var(--detail-accent,var(--lime)); font:700 10px/1.4 "SFMono-Regular",Consolas,monospace; letter-spacing:.13em; }
     .quiz-heading h3 { margin:8px 0 5px; font-size:20px; }
@@ -587,6 +591,7 @@
       "use strict";
 
       const STORAGE_KEY = "roadmap-hub-ai-engineer-progress-v3";
+      const PROJECT_TASKS_KEY = "roadmap-hub-ai-engineer-project-tasks-v1";
       const accentByIndex = ["#c8f36a", "#74d7d0", "#78a9ff", "#b79cff", "#ef91ba", "#f2ad70", "#ef8d87", "#e6cd76"];
 
       const phases = [
@@ -1839,6 +1844,12 @@
         result.className = "quiz-result";
       }
 
+      function renderProjectChecklist(projectId, tasks) {
+        return `<div class="project-checklist">${tasks.map((item, index) => {
+          const taskId = `${projectId}-task-${index}`;
+          return `<label class="project-task"><input type="checkbox" data-project-task="${taskId}" ${projectTasks.has(taskId) ? "checked" : ""}><span>${item}</span></label>`;
+        }).join("")}</div>`;
+      }
       function buildMilestones() {
         const result = [];
         phases.forEach((phase, phaseIndex) => {
@@ -1865,6 +1876,10 @@
 
       const milestones = buildMilestones();
       const completed = new Set();
+      const projectTasks = new Set();
+      try { JSON.parse(localStorage.getItem(PROJECT_TASKS_KEY) || "[]").forEach(task => { if (typeof task === "string") projectTasks.add(task); }); } catch (_) {}
+      function saveProjectTasks() { try { localStorage.setItem(PROJECT_TASKS_KEY, JSON.stringify([...projectTasks])); } catch (_) {} }
+
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
         stored.forEach(id => { if (milestones.some(m => m.id === id)) completed.add(id); });
@@ -2047,7 +2062,7 @@
           <section class="detail-section"><h3>Why this matters</h3><p>${detail.why}</p></section>
           <section class="detail-section"><h3>Learning objectives</h3><ul>${detail.objectives.map(item => `<li>${item}</li>`).join("")}</ul></section>
           <section class="detail-section"><h3>${m.type === "project" ? "Skills required" : "Topics to understand"}</h3><ul>${detail.understand.map(item => `<li>${item}</li>`).join("")}</ul></section>
-          <section class="detail-section"><h3>${m.type === "project" ? "Implementation tasks" : "Practical exercises"}</h3><ul>${detail.exercises.map(item => `<li>${item}</li>`).join("")}</ul></section>
+          <section class="detail-section"><h3>${m.type === "project" ? "Project checklist" : "Practical exercises"}</h3>${m.type === "project" ? renderProjectChecklist(id, detail.exercises) : `<ul>${detail.exercises.map(item => `<li>${item}</li>`).join("")}</ul>`}</section>
           <section class="detail-section"><h3>Learn and build</h3>${m.type === "topic" ? renderTopicResources(m.title) : `<div class="resource-list"><a href="${m.phase === 0 ? "https://docs.python.org/3/tutorial/" : m.phase === 1 ? "https://pandas.pydata.org/docs/getting_started/intro_tutorials/" : m.phase === 2 ? "https://scikit-learn.org/stable/tutorial/index.html" : m.phase === 3 ? "https://pytorch.org/tutorials/" : m.phase === 4 ? "https://huggingface.co/learn/nlp-course/" : m.phase === 5 ? "https://platform.openai.com/docs/guides/" : m.phase === 6 ? "https://huggingface.co/learn/agents-course/" : "https://fastapi.tiangolo.com/tutorial/"}" target="_blank" rel="noopener noreferrer"><span>Open phase learning resources</span><span>↗</span></a></div>`}</section>
           ${detail.project ? `<section class="detail-section"><h3>${m.type === "project" ? "Expected outcome" : "Related project"}</h3><p>${detail.project}</p></section>` : ""}
           ${detail.deliverables ? `<section class="detail-section"><h3>Deliverables</h3><ul>${detail.deliverables.map(item => `<li>${item}</li>`).join("")}</ul></section>` : ""}
@@ -2055,6 +2070,7 @@
           ${m.type === "project" ? renderPhaseQuiz(m.phase) : ""}
           <div class="completion-box"><strong>${completed.has(id) ? "Milestone completed" : "Ready to complete?"}</strong><button type="button" class="complete-btn ${completed.has(id) ? "undo" : ""}" id="completeBtn">${completed.has(id) ? "Undo completion" : "Mark milestone complete"}</button></div>`;
         detailBody.querySelector("#completeBtn").addEventListener("click", toggleCompletion);
+        detailBody.querySelectorAll("[data-project-task]").forEach(input => input.addEventListener("change", () => { if (input.checked) projectTasks.add(input.dataset.projectTask); else projectTasks.delete(input.dataset.projectTask); saveProjectTasks(); }));
         detailBody.querySelector("#gradePhaseQuiz")?.addEventListener("click", () => gradePhaseQuiz(m.phase));
         detailPanel.scrollTop = 0;
 
