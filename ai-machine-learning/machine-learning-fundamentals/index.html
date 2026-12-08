@@ -120,7 +120,35 @@
 <p>For regression, common metrics include mean absolute error (MAE), which averages the absolute size of errors, and mean squared error (MSE), which squares errors before averaging. Squaring gives larger errors more influence.</p>
 <details class="ml-think"><summary>Think about it: In a medical screening system, why might recall be especially important?</summary><p>Missing a person who truly has the condition may be costly. High recall means the system finds a large share of actual positive cases, although precision and follow-up checks still matter.</p></details>
 </section>
-https://samikhan43.github.io/roadmap-hub/ai-machine-learning/machine-learning-fundamentals/index.html#datasets
+<section class="ml-lesson" id="algorithms">
+<h2>12. Common Machine Learning Algorithms</h2>
+<p>An <strong>algorithm</strong> is a method: a set of steps a computer follows to learn from data. Different problems need different algorithms, like different tools in a toolbox. At this stage, you do not need the maths. You only need to know <strong>what each one does</strong> and <strong>when you would use it</strong>.</p>
+<ul>
+<li><strong>Linear regression:</strong> <em>Draws the best straight line through your data to predict a number.</em> For example, it can learn how house size relates to price and estimate the price of a new house.</li>
+<li><strong>Logistic regression:</strong> <em>Predicts a yes/no answer by estimating a probability.</em> Despite its name, it is used for classification. For example, it might estimate an 85% chance that an email is spam.</li>
+<li><strong>Decision tree:</strong> <em>A flowchart of questions.</em> For example: Is the sender unknown? If yes, does the email say “free money”? Following the answers shows how the tree reached its decision.</li>
+<li><strong>Random forest:</strong> <em>Many decision trees voting together.</em> One tree can make mistakes, but the combined vote of many trees can be more reliable.</li>
+<li><strong>K-nearest neighbors (KNN):</strong> <em>“You are like the things closest to you.”</em> To label a new item, it looks at the most similar items it already knows and uses their majority label. If 4 of the 5 nearest neighbors are cats, it predicts cat.</li>
+<li><strong>Support vector machine (SVM):</strong> <em>Finds a boundary that separates groups.</em> For two groups, it aims to leave the widest gap between them, so new items are less likely to land on the wrong side.</li>
+<li><strong>K-means:</strong> <em>Sorts unlabelled data into K groups.</em> You choose how many groups you want. It assigns each item to the nearest group center, moves the centers, and repeats until the groups settle. For example, it can group shoppers with similar buying habits.</li>
+<li><strong>Neural networks:</strong> <em>Layers of connected units that pass numbers along and adjust as they learn.</em> They can learn complex patterns, such as recognizing faces or understanding speech. A network with many layers is called <strong>deep learning</strong>.</li>
+</ul>
+<p>No algorithm is best for everything. The right choice depends on how much data you have, whether you need to explain the decision and how fast it needs to run. A good habit is to <strong>start with a simple one</strong>, like linear regression or a decision tree, and move to something more complex only if needed.</p>
+<h3>Quick guide</h3>
+<div class="lesson-table-wrap">
+<table>
+<thead><tr><th scope="col">I want to…</th><th scope="col">Good starting algorithm</th></tr></thead>
+<tbody>
+<tr><td>Predict a number</td><td>Linear regression</td></tr>
+<tr><td>Predict yes/no or a category</td><td>Logistic regression, decision tree</td></tr>
+<tr><td>Get a more accurate, reliable answer</td><td>Random forest</td></tr>
+<tr><td>Group data with no labels</td><td>K-means</td></tr>
+<tr><td>Work with images, speech or text</td><td>Neural networks</td></tr>
+</tbody>
+</table>
+</div>
+<details class="ml-think"><summary>Think about it: You have records of customers but no labels, and you want 3 groups. Which algorithm fits?</summary><p>K-means. It needs no labels, and you choose the number of groups (here, 3). A person still needs to examine the groups and decide what they mean.</p></details>
+</section>
 <div class="ml-next"><div><strong>Module complete?</strong><p>Check what you have understood with the module knowledge test.</p><a href="../knowledge-test.html?module=machine-learning-fundamentals">Take the Machine Learning Fundamentals test →</a></div></div>
 </article>
 </div>
