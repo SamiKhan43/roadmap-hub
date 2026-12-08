@@ -108,7 +108,9 @@ html{scroll-padding-top:calc(var(--hn-h) + 16px)}
 .hn-backdrop[hidden]{display:none}
 .hn-backdrop.is-open{opacity:1;visibility:visible;pointer-events:auto}
 .hn-sheet{position:fixed;inset:0 0 0 auto;z-index:1002;box-sizing:border-box;width:min(440px,calc(100vw - 40px));height:100vh;height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 16px 32px;background:#0d0f0e;border-left:1px solid var(--hn-line);transform:translateX(100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .24s cubic-bezier(.2,.8,.2,1),visibility .2s;font-family:var(--hn-font);font-size:14px;line-height:1.4;letter-spacing:0;color:var(--hn-text)}
-.hn-sheet.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0)}
+.hn-sheet:not(.is-open){display:none}
+.hn-sheet.is-open{display:block;opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0)}
+html,body{overflow-x:clip}
 .hn-sheet .hn-group-label{margin:18px 6px 6px}
 .hn-sheet .hn-row{padding:11px 8px}
 body.hn-lock{overflow:hidden}
