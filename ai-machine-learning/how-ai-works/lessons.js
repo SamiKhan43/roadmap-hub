@@ -377,6 +377,7 @@
       '<p class="lesson-eyebrow">Module 02 · How AI Works</p><h1 class="lesson-title">How AI Works</h1>' +
       '<p style="max-width:690px;color:var(--hub-muted);line-height:1.75">Understand how AI systems use data and models to recognize patterns and produce predictions or responses.</p>' +
       '<div class="lesson-meta"><span>Beginner</span><span>9 connected topics</span><span>No prerequisites</span></div></header>' +
+      '<p style="margin:1.5rem 0 0"><a href="../knowledge-test.html?module=how-ai-works" style="display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1rem;border:1px solid rgba(198,243,106,.45);border-radius:7px;color:var(--hub-accent);text-decoration:none;font-weight:650">Take the module knowledge test →</a></p>' +
       '<div class="lesson-layout"><aside class="lesson-toc" aria-label="Table of contents"><details id="toc-details" open><summary>On this page</summary><nav id="lesson-toc-links">' + toc + '</nav></details></aside>' +
       '<article id="lesson-content" class="lesson-content">' + allContent + '</article></div>';
 
