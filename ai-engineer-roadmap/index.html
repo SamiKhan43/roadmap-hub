@@ -36,15 +36,48 @@
       min-width: 320px;
       max-width: 100%;
       overflow-x: hidden;
-      background:
-        radial-gradient(circle at 76% 8%, rgba(116,215,208,.07), transparent 24rem),
-        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
-        var(--bg);
-      background-size: auto, 56px 56px, 56px 56px, auto;
+      background: var(--bg);
+      background-size: auto;
+      isolation: isolate;
       color: var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.55;
+    }
+    /* Atmospheric neural-network field: decorative only, never blocks roadmap controls. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -4% -2%;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .76;
+      background-image:
+        radial-gradient(ellipse at 78% 12%, rgba(198,243,106,.13), transparent 31rem),
+        radial-gradient(ellipse at 12% 38%, rgba(116,215,208,.09), transparent 28rem),
+        radial-gradient(circle at 50% 75%, rgba(198,243,106,.055), transparent 34rem),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22700%22%20viewBox%3D%220%200%20900%20700%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c6f36a%22%20stroke-width%3D%221.1%22%20opacity%3D%22.26%22%3E%3Cpath%20d%3D%22M38%20112%20155%2058%20274%20132%20392%2068%20510%20150%20648%2076%20820%20154M38%20112%20112%20264%20274%20132%20330%20310%20510%20150%20564%20330%20820%20154%20766%20330M112%20264%20230%20420%20330%20310%20450%20470%20564%20330%20680%20470%20766%20330M230%20420%20154%20590%20450%20470%20390%20640%20680%20470%20790%20610M392%2068%20450%20470M648%2076%20564%20330M155%2058%20112%20264M820%20154%20790%20610%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23c6f36a%22%20opacity%3D%22.68%22%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%22112%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%2258%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22132%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22392%22%20cy%3D%2268%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22510%22%20cy%3D%22150%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22648%22%20cy%3D%2276%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22820%22%20cy%3D%22154%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%22264%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22310%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22330%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22766%22%20cy%3D%22330%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22420%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22470%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22470%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22154%22%20cy%3D%22590%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22640%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22790%22%20cy%3D%22610%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2374d7d0%22%20opacity%3D%22.55%22%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22310%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22470%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22420%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+        radial-gradient(rgba(198,243,106,.19) .8px, transparent .8px);
+      background-size: auto, auto, auto, 900px 700px, 34px 34px;
+      background-position: center, center, center, right 4% top 2%, 0 0;
+      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+      animation: neuralDrift 34s ease-in-out infinite alternate;
+      will-change: background-position;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .58;
+      background: radial-gradient(ellipse at 50% 42%, transparent 28%, rgba(4,7,6,.34) 100%);
+    }
+    @keyframes neuralDrift {
+      from { background-position: center, center, center, right 4% top 2%, 0 0; }
+      to { background-position: center, center, center, right 8% top 6%, 18px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before { animation: none; }
     }
     button, input { font: inherit; }
     button { cursor: pointer; }
