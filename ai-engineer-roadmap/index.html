@@ -567,58 +567,18 @@
     (() => {
       "use strict";
 
-      const STORAGE_KEY = "roadmap-hub-ai-engineer-progress-v2";
+      const STORAGE_KEY = "roadmap-hub-ai-engineer-progress-v3";
       const accentByIndex = ["#c8f36a", "#74d7d0", "#78a9ff", "#b79cff", "#ef91ba", "#f2ad70", "#ef8d87", "#e6cd76"];
 
       const phases = [
-        {
-          title: "Software Engineering Foundations",
-          short: "Software",
-          topics: ["Python fundamentals", "Data structures", "Functions and OOP", "Git and GitHub", "Virtual environments", "Basic problem solving"],
-          project: "Python API Starter"
-        },
-        {
-          title: "AI and LLM Foundations",
-          short: "AI Basics",
-          topics: ["Probability and statistics", "Linear algebra", "LLM fundamentals", "Tokenization", "Attention mechanisms", "Transformer architecture", "Hugging Face"],
-          project: "LLM Foundations Lab"
-        },
-        {
-          title: "Building LLM Applications",
-          short: "LLM Apps",
-          topics: ["Prompt engineering", "System prompts", "Structured outputs", "LLM APIs"],
-          project: "LLM Application"
-        },
-        {
-          title: "Retrieval-Augmented Generation",
-          short: "RAG",
-          topics: ["Embeddings", "Vector databases", "Retrieval-Augmented Generation"],
-          project: "Document Intelligence with RAG"
-        },
-        {
-          title: "AI Agents and Workflows",
-          short: "Agents",
-          topics: ["Tool calling", "Agent architectures", "Workflow orchestration", "Memory concepts", "Multi-step reasoning workflows"],
-          project: "Tool-Using AI Workflow"
-        },
-        {
-          title: "Evaluation, Reliability and Safety",
-          short: "Quality",
-          topics: ["Model evaluation", "Agent evaluation", "Evaluation pipelines", "Safety and guardrails"],
-          project: "AI Quality and Safety Test Suite"
-        },
-        {
-          title: "Production AI Engineering",
-          short: "Production",
-          topics: ["FastAPI", "Backend integration", "Docker", "Cloud deployment", "CI/CD fundamentals", "Model monitoring", "Cost and latency optimization"],
-          project: "Production AI Service"
-        },
-        {
-          title: "Advanced Topics and Capstone",
-          short: "Advanced",
-          topics: ["Fine-tuning pretrained models", "PyTorch", "Neural networks", "Training and optimization"],
-          project: "Capstone AI Product"
-        }
+        { title: "Software Engineering Foundations", short: "Software", topics: ["Python fundamentals", "Data structures", "Functions and OOP", "Git and GitHub", "Virtual environments", "Basic problem solving"], project: "Python API Starter" },
+        { title: "AI and LLM Foundations", short: "AI Basics", topics: ["Probability and statistics", "Linear algebra", "Neural networks", "LLM fundamentals", "Tokenization", "Attention mechanisms", "Transformer architecture", "Hugging Face"], project: "LLM Foundations Lab" },
+        { title: "Building LLM Applications", short: "LLM Apps", topics: ["Model selection and routing", "Prompt engineering", "System prompts", "Context management", "Structured outputs", "LLM APIs"], project: "LLM Application" },
+        { title: "Retrieval-Augmented Generation", short: "RAG", topics: ["Embeddings", "Vector databases", "Retrieval-Augmented Generation", "Hybrid search and reranking"], project: "Document Intelligence with RAG" },
+        { title: "AI Agents and Workflows", short: "Agents", topics: ["Tool calling", "MCP fundamentals", "Agent architectures", "Workflow orchestration", "Memory concepts", "Multi-step reasoning workflows"], project: "Tool-Using AI Workflow" },
+        { title: "Evaluation, Reliability and Safety", short: "Quality", topics: ["LLM evaluation fundamentals", "Agent evaluation", "Evaluation pipelines", "Safety and guardrails"], project: "AI Quality and Safety Test Suite" },
+        { title: "Production AI Engineering", short: "Production", topics: ["FastAPI", "Backend integration", "Docker", "Cloud deployment", "CI/CD fundamentals", "AI observability", "Cost and latency optimization"], project: "Production AI Service" },
+        { title: "Advanced Topics and Capstone", short: "Advanced", topics: ["Fine-tuning pretrained models", "Multimodal AI", "Inference optimization"], project: "Capstone AI Product" }
       ];
 
       const resources = [
@@ -649,7 +609,7 @@
         "Classification": ["Predict discrete categories and interpret probability thresholds.", "Classification appears in moderation, routing, diagnosis, and ranking.", ["Logistic regression", "Precision and recall", "Probability calibration", "ROC-AUC"]],
         "Decision trees": ["Model nonlinear rules through interpretable splits.", "Trees expose clear logic and underpin powerful ensembles.", ["Splitting criteria", "Depth", "Pruning", "Feature importance"]],
         "Random forests": ["Use ensembles to improve robustness and reduce variance.", "Random forests provide strong baselines for tabular problems.", ["Bagging", "Out-of-bag evaluation", "Hyperparameters", "Ensemble interpretation"]],
-        "Model evaluation": ["Choose metrics that reflect real-world decisions and costs.", "A high accuracy score may hide harmful or unusable behavior.", ["Cross-validation", "Confusion matrices", "Baseline comparisons", "Data leakage"]],
+        "LLM evaluation fundamentals": ["Choose metrics that reflect real-world decisions and costs.", "A high accuracy score may hide harmful or unusable behavior.", ["Cross-validation", "Confusion matrices", "Baseline comparisons", "Data leakage"]],
         "Feature engineering": ["Transform raw data into signals useful to a model.", "Good features often improve results more reliably than model swaps.", ["Encoding", "Scaling", "Interactions", "Target leakage"]],
         "Neural networks": ["Build networks that compose simple transformations into learned representations.", "Neural networks underpin modern vision, language, and generative systems.", ["Perceptrons", "Layers", "Loss functions", "Forward passes"]],
         "Activation functions": ["Introduce nonlinearity that lets networks represent complex patterns.", "The right activation affects training stability and expressive capacity.", ["ReLU", "Sigmoid", "Tanh", "Softmax"]],
@@ -685,12 +645,17 @@
         "Docker": ["Package applications and dependencies consistently.", "Containers simplify model and service deployment across environments.", ["Images", "Layers", "Volumes", "Compose"]],
         "Cloud deployment": ["Deploy scalable services with managed infrastructure.", "Production AI needs availability, secrets, networking, and autoscaling.", ["Compute", "Secrets", "Load balancing", "Autoscaling"]],
         "CI/CD fundamentals": ["Automate testing and safe delivery.", "AI systems need repeated validation as prompts, models, and data change.", ["Build pipelines", "Tests", "Artifacts", "Rollbacks"]],
-        "Model monitoring": ["Observe quality, usage, drift, and failures after launch.", "Deployed models degrade as products and data distributions change.", ["Latency", "Data drift", "Quality signals", "Incident response"]],
+        "AI observability": ["Observe quality, usage, drift, and failures after launch.", "Deployed models degrade as products and data distributions change.", ["Latency", "Data drift", "Quality signals", "Incident response"]],
         "Evaluation pipelines": ["Run repeatable automated and human-quality checks.", "Benchmarks prevent regressions and make model decisions evidence-based.", ["Datasets", "Metrics", "LLM judges", "Human review"]],
         "Cost and latency optimization": ["Control token, compute, and user-visible response costs.", "Unbounded costs and slow responses prevent useful production products.", ["Caching", "Batching", "Model routing", "Streaming"]],
+        "Model selection and routing": ["Choose a model based on task quality, latency, cost, context length, and required capabilities.", "AI engineers need measured model choices instead of defaulting to the largest model.", ["Task requirements", "Quality and latency trade-offs", "Cost and context limits", "Fallbacks and routing"]],
+        "Context management": ["Manage conversation history, retrieved context, token budgets, and truncation deliberately.", "A model can only use information that fits into its active context.", ["Context windows", "Token budgeting", "History summarization", "Context prioritization"]],
+        "Hybrid search and reranking": ["Combine keyword and semantic retrieval, then rerank candidates to improve relevance.", "A single retrieval method can miss exact terms or semantic matches; evaluation shows when combining methods helps.", ["BM25 and dense retrieval", "Reciprocal Rank Fusion", "Candidate retrieval", "Reranking and relevance tests"]],
+        "MCP fundamentals": ["Understand how the Model Context Protocol connects AI applications to external tools and data sources.", "MCP provides a reusable integration pattern for connecting AI applications to tools and context.", ["Hosts, clients, and servers", "Tools and resources", "Connection lifecycle", "Permissions and trust boundaries"]],
+        "AI observability": ["Trace model calls, retrieval, tool execution, latency, token usage, and errors across an AI request.", "AI applications need traces to debug failures and improve quality.", ["Traces and spans", "Prompt and response logging", "Latency and cost metrics", "Privacy-aware monitoring"]],
+        "Multimodal AI": ["Build applications that accept or produce multiple modalities, such as text, images, and audio.", "Useful AI products often need to understand documents, screenshots, speech, and other media—not just text.", ["Image inputs and vision", "Audio input and output", "Mixed-modality prompts", "Evaluation and modality limits"]],
+        "Inference optimization": ["Improve serving efficiency while preserving the quality required by the application.", "Production systems balance throughput, latency, memory use, and output quality.", ["Streaming and batching", "Caching", "Quantization concepts", "Load and latency measurement"]],
       };
-
-
       const topicResources = {
   "Python fundamentals": {
     "video": {
@@ -1016,7 +981,7 @@
       "outcome": "A notebook comparing test metrics and feature importance caveats."
     }
   },
-  "Model evaluation": {
+  "LLM evaluation fundamentals": {
     "video": {
       "title": "Confusion Matrix, Precision, Recall and F1 Score",
       "creator": "StatQuest",
@@ -1664,7 +1629,7 @@
       "outcome": "A green CI workflow with documented test commands."
     }
   },
-  "Model monitoring": {
+  "AI observability": {
     "video": {
       "title": "Machine Learning Model Monitoring",
       "creator": "Evidently AI",
@@ -1718,8 +1683,42 @@
       "outcome": "A short report with measured latency, estimated token cost, and quality trade-offs."
     }
   }
+  "Model selection and routing": {
+    "video": {"title":"Choosing the Right LLM for Your Application","creator":"AI engineering educators","label":"YouTube","url":"https://www.youtube.com/results?search_query=choosing+the+right+LLM+model+cost+latency+quality"},
+    "guide": {"title":"OpenAI Models","label":"Documentation","url":"https://developers.openai.com/api/docs/models"},
+    "project": {"title":"Model comparison benchmark","objective":"Run the same small task set against two available models and compare output quality, latency, and estimated cost.","outcome":"A benchmark report with a reasoned model choice and fallback plan."}
+  },
+  "Context management": {
+    "video": {"title":"LLM Context Windows and Context Engineering","creator":"AI engineering educators","label":"YouTube","url":"https://www.youtube.com/results?search_query=LLM+context+windows+context+engineering"},
+    "guide": {"title":"Anthropic: Context windows","label":"Documentation","url":"https://docs.anthropic.com/en/docs/build-with-claude/context-windows"},
+    "project": {"title":"Conversation context manager","objective":"Build a chat service that tracks token usage, limits history, and summarizes older turns when needed.","outcome":"A tested context manager with token-budget behavior and continuity checks."}
+  },
+  "Hybrid search and reranking": {
+    "video": {"title":"Hybrid Search and Reranking Explained","creator":"Qdrant","label":"YouTube","url":"https://www.youtube.com/results?search_query=Qdrant+hybrid+search+reranking"},
+    "guide": {"title":"Qdrant: Hybrid Search with Reranking","label":"Documentation","url":"https://qdrant.tech/documentation/tutorials-basics/reranking-hybrid-search/"},
+    "project": {"title":"Hybrid document retrieval","objective":"Build a document search endpoint that compares semantic retrieval, keyword retrieval, and combined reranked results.","outcome":"A labeled-query evaluation showing where hybrid retrieval improves or harms relevance."}
+  },
+  "MCP fundamentals": {
+    "video": {"title":"Model Context Protocol Explained","creator":"MCP community","label":"YouTube","url":"https://www.youtube.com/results?search_query=Model+Context+Protocol+MCP+explained"},
+    "guide": {"title":"Model Context Protocol: Introduction","label":"Documentation","url":"https://modelcontextprotocol.io/introduction"},
+    "project": {"title":"Local MCP tool server","objective":"Create a local MCP server that exposes one read-only tool and connect it to a compatible test client.","outcome":"A working demonstration with documented tool inputs, outputs, and permission boundaries."}
+  },
+  "AI observability": {
+    "video": {"title":"LLM Observability and Tracing","creator":"Langfuse","label":"YouTube","url":"https://www.youtube.com/results?search_query=Langfuse+LLM+observability+tracing+tutorial"},
+    "guide": {"title":"Langfuse: Observability and tracing","label":"Documentation","url":"https://langfuse.com/docs/observability/overview"},
+    "project": {"title":"Trace an AI application","objective":"Instrument a small RAG or tool-using application and capture model calls, retrieval steps, latency, token usage, and errors.","outcome":"A trace view and a debugging report identifying one quality or performance issue."}
+  },
+  "Multimodal AI": {
+    "video": {"title":"Vision and Multimodal Models for Developers","creator":"OpenAI Developers","label":"YouTube","url":"https://www.youtube.com/results?search_query=OpenAI+developers+vision+multimodal+models+tutorial"},
+    "guide": {"title":"OpenAI: Images and vision","label":"Documentation","url":"https://developers.openai.com/api/docs/guides/images-vision"},
+    "project": {"title":"Image-aware assistant","objective":"Build an application that accepts an image and a text question, then returns a grounded answer with clear limitations.","outcome":"A tested multimodal endpoint with sample inputs, error handling, and notes about image interpretation limits."}
+  },
+  "Inference optimization": {
+    "video": {"title":"LLM Inference Optimization Explained","creator":"AI engineering educators","label":"YouTube","url":"https://www.youtube.com/results?search_query=LLM+inference+optimization+latency+throughput+quantization"},
+    "guide": {"title":"Hugging Face: Optimizing inference","label":"Documentation","url":"https://huggingface.co/docs/transformers/perf_infer_gpu_one"},
+    "project": {"title":"Inference performance report","objective":"Measure a small model-serving workflow before and after one optimization such as batching, caching, or quantization.","outcome":"A reproducible report comparing latency, throughput, resource use, and output quality."}
+  },
 };
-
       function renderTopicResources(topic) {
         const r = topicResources[topic];
         if (!r) return "";
