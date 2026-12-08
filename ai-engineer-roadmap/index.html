@@ -76,6 +76,25 @@
       from { background-position: center, center, center, right 4% top 2%, 0 0; }
       to { background-position: center, center, center, right 8% top 6%, 18px 12px; }
     }
+    /* Live neural field — lightweight 2D canvas, kept behind all learning content. */
+    #neuralField {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: .78;
+      mix-blend-mode: screen;
+    }
+    body > main { position: relative; z-index: 1; }
+    body > #neuralField { display: block; }
+    @media (max-width: 720px) {
+      #neuralField { opacity: .48; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #neuralField { opacity: .34; }
+    }
     @media (prefers-reduced-motion: reduce) {
       body::before { animation: none; }
     }
@@ -584,7 +603,137 @@
   </style>
 </head>
 <body>
+  <canvas id="neuralField" aria-hidden="true"></canvas>
   <script src="../assets/hub-nav.js"></script>
+  <script>
+    (() => {
+      const canvas = document.getElementById("neuralField");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d", { alpha: true });
+      if (!ctx) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const pointer = { x: 0, y: 0, active: false };
+      let width = 0, height = 0, dpr = 1, nodes = [], edges = [];
+      let frame = 0, raf = 0, lastTime = 0;
+      const rand = (min, max) => min + Math.random() * (max - min);
+
+      function resize() {
+        const nextWidth = window.innerWidth;
+        const nextHeight = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(nextWidth * dpr);
+        canvas.height = Math.round(nextHeight * dpr);
+        canvas.style.width = nextWidth + "px";
+        canvas.style.height = nextHeight + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        width = nextWidth;
+        height = nextHeight;
+
+        const count = Math.min(76, Math.max(30, Math.round(width * height / 18500)));
+        nodes = Array.from({ length: count }, (_, i) => ({
+          x: rand(-30, width + 30),
+          y: rand(-30, height + 30),
+          ox: 0, oy: 0,
+          phase: rand(0, Math.PI * 2),
+          radius: rand(1, 2.5),
+          speed: rand(.12, .34),
+          drift: rand(5, 22),
+          seed: i
+        }));
+        edges = [];
+        for (let i = 0; i < nodes.length; i++) {
+          const near = nodes.map((n, j) => ({
+            j, d: Math.hypot(nodes[i].x - n.x, nodes[i].y - n.y)
+          })).filter(v => v.j !== i && v.d < Math.min(205, width * .24))
+            .sort((a, b) => a.d - b.d).slice(0, 3);
+          near.forEach(v => {
+            if (v.j > i) edges.push({ a: i, b: v.j, phase: rand(0, 1), speed: rand(.000035, .00009) });
+          });
+        }
+        draw(0);
+      }
+
+      function draw(time) {
+        ctx.clearRect(0, 0, width, height);
+        const t = reducedMotion ? 0 : time * .00018;
+        nodes.forEach(n => {
+          n.x = n.ox = n.x; 
+          const driftX = Math.sin(t * n.speed * 8 + n.phase) * n.drift;
+          const driftY = Math.cos(t * n.speed * 7 + n.phase) * n.drift * .7;
+          const px = pointer.active && !reducedMotion ? (pointer.x - width / 2) * .012 : 0;
+          const py = pointer.active && !reducedMotion ? (pointer.y - height / 2) * .012 : 0;
+          n.drawX = n.x + driftX + px;
+          n.drawY = n.y + driftY + py;
+        });
+
+        const maxDistance = Math.min(205, width * .24);
+        edges.forEach(edge => {
+          const a = nodes[edge.a], b = nodes[edge.b];
+          const dx = b.drawX - a.drawX, dy = b.drawY - a.drawY;
+          const distance = Math.hypot(dx, dy);
+          if (distance > maxDistance * 1.55) return;
+          const alpha = (1 - distance / (maxDistance * 1.55)) * .22;
+          ctx.beginPath();
+          ctx.moveTo(a.drawX, a.drawY);
+          ctx.lineTo(b.drawX, b.drawY);
+          ctx.strokeStyle = "rgba(198,243,106," + alpha.toFixed(3) + ")";
+          ctx.lineWidth = .8;
+          ctx.stroke();
+
+          if (!reducedMotion) {
+            const progress = (time * edge.speed + edge.phase) % 1;
+            const x = a.drawX + dx * progress, y = a.drawY + dy * progress;
+            const glow = ctx.createRadialGradient(x, y, 0, x, y, 8);
+            glow.addColorStop(0, "rgba(223,255,163,.9)");
+            glow.addColorStop(1, "rgba(198,243,106,0)");
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(x, y, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "rgba(235,255,205,.72)";
+            ctx.beginPath();
+            ctx.arc(x, y, 1.25, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        nodes.forEach((n, i) => {
+          const pulse = reducedMotion ? 1 : .78 + Math.sin(t * 16 + n.phase) * .22;
+          const r = n.radius * pulse;
+          const glow = ctx.createRadialGradient(n.drawX, n.drawY, 0, n.drawX, n.drawY, 15);
+          glow.addColorStop(0, "rgba(198,243,106,.42)");
+          glow.addColorStop(1, "rgba(198,243,106,0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(n.drawX, n.drawY, 15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = i % 5 === 0 ? "rgba(228,255,192,.95)" : "rgba(198,243,106,.78)";
+          ctx.beginPath();
+          ctx.arc(n.drawX, n.drawY, r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (!reducedMotion) raf = requestAnimationFrame(draw);
+      }
+
+      function onPointerMove(event) {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+      }
+      function stopPointer() { pointer.active = false; }
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      window.addEventListener("pointerleave", stopPointer, { passive: true });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) cancelAnimationFrame(raf);
+        else if (!reducedMotion) { lastTime = 0; raf = requestAnimationFrame(draw); }
+      });
+      resize();
+      if (!reducedMotion) raf = requestAnimationFrame(draw);
+    })();
+  </script>
   <main>
     <header class="hero">
       <div>
