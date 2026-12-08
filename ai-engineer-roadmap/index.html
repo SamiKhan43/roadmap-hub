@@ -534,7 +534,7 @@
       <div>
         <div class="eyebrow">Roadmap 01 · AI Engineering</div>
         <h1>AI Engineer<span>Roadmap</span></h1>
-        <p class="hero-copy">From your first Python function to production AI systems. Follow a focused, project-based path through machine learning, LLMs, agents, and deployment.</p>
+        <p class="hero-copy">A software-engineering-first path to building reliable AI products. Learn the foundations you need, then focus on LLM applications, RAG, agents, evaluation, and production deployment.</p>
       </div>
       <aside class="hero-stats" aria-label="Roadmap progress summary">
         <div class="hero-stat"><strong id="completedStat">0</strong><span>Milestones completed</span></div>
@@ -567,57 +567,57 @@
     (() => {
       "use strict";
 
-      const STORAGE_KEY = "roadmap-hub-ai-engineer-progress-v1";
+      const STORAGE_KEY = "roadmap-hub-ai-engineer-progress-v2";
       const accentByIndex = ["#c8f36a", "#74d7d0", "#78a9ff", "#b79cff", "#ef91ba", "#f2ad70", "#ef8d87", "#e6cd76"];
 
       const phases = [
         {
-          title: "Programming Foundations",
-          short: "Foundations",
+          title: "Software Engineering Foundations",
+          short: "Software",
           topics: ["Python fundamentals", "Data structures", "Functions and OOP", "Git and GitHub", "Virtual environments", "Basic problem solving"],
-          project: "Python Portfolio Project"
+          project: "Python API Starter"
         },
         {
-          title: "Mathematics and Data Foundations",
-          short: "Data",
-          topics: ["Linear algebra", "Probability and statistics", "Calculus fundamentals", "NumPy", "Pandas", "Data visualization"],
-          project: "Exploratory Data Analysis"
+          title: "AI and LLM Foundations",
+          short: "AI Basics",
+          topics: ["Probability and statistics", "Linear algebra", "LLM fundamentals", "Tokenization", "Attention mechanisms", "Transformer architecture", "Hugging Face"],
+          project: "LLM Foundations Lab"
         },
         {
-          title: "Machine Learning",
-          short: "ML",
-          topics: ["Supervised learning", "Unsupervised learning", "Regression", "Classification", "Decision trees", "Random forests", "Model evaluation", "Feature engineering"],
-          project: "Machine Learning Prediction System"
+          title: "Building LLM Applications",
+          short: "LLM Apps",
+          topics: ["Prompt engineering", "System prompts", "Structured outputs", "LLM APIs"],
+          project: "LLM Application"
         },
         {
-          title: "Deep Learning",
-          short: "Deep Learning",
-          topics: ["Neural networks", "Activation functions", "Backpropagation", "PyTorch", "Convolutional neural networks", "Sequence models", "Training and optimization"],
-          project: "Deep Learning Application"
+          title: "Retrieval-Augmented Generation",
+          short: "RAG",
+          topics: ["Embeddings", "Vector databases", "Retrieval-Augmented Generation"],
+          project: "Document Intelligence with RAG"
         },
         {
-          title: "NLP and Transformers",
-          short: "NLP",
-          topics: ["Text preprocessing", "Tokenization", "Word embeddings", "Attention mechanisms", "Transformer architecture", "Hugging Face", "Fine-tuning pretrained models"],
-          project: "NLP Application"
-        },
-        {
-          title: "Generative AI and LLM Engineering",
-          short: "GenAI",
-          topics: ["LLM fundamentals", "Prompt engineering", "System prompts", "Structured outputs", "LLM APIs", "Embeddings", "Vector databases", "Retrieval-Augmented Generation"],
-          project: "Document Q&A Application"
-        },
-        {
-          title: "AI Agents and Automation",
+          title: "AI Agents and Workflows",
           short: "Agents",
-          topics: ["Tool calling", "Agent architectures", "Workflow orchestration", "Memory concepts", "Multi-step reasoning workflows", "Agent evaluation", "Safety and guardrails"],
-          project: "AI Agent Application"
+          topics: ["Tool calling", "Agent architectures", "Workflow orchestration", "Memory concepts", "Multi-step reasoning workflows"],
+          project: "Tool-Using AI Workflow"
         },
         {
-          title: "AI Engineering and Deployment",
-          short: "Deployment",
-          topics: ["FastAPI", "Backend integration", "Docker", "Cloud deployment", "CI/CD fundamentals", "Model monitoring", "Evaluation pipelines", "Cost and latency optimization"],
-          project: "Production-Ready AI Application"
+          title: "Evaluation, Reliability and Safety",
+          short: "Quality",
+          topics: ["Model evaluation", "Agent evaluation", "Evaluation pipelines", "Safety and guardrails"],
+          project: "AI Quality and Safety Test Suite"
+        },
+        {
+          title: "Production AI Engineering",
+          short: "Production",
+          topics: ["FastAPI", "Backend integration", "Docker", "Cloud deployment", "CI/CD fundamentals", "Model monitoring", "Cost and latency optimization"],
+          project: "Production AI Service"
+        },
+        {
+          title: "Advanced Topics and Capstone",
+          short: "Advanced",
+          topics: ["Fine-tuning pretrained models", "PyTorch", "Neural networks", "Training and optimization"],
+          project: "Capstone AI Product"
         }
       ];
 
@@ -1752,14 +1752,14 @@
       }
 
       const projectDetails = {
-        "Python Portfolio Project": ["Build a polished command-line application that solves a practical everyday problem.", ["Python", "Git", "Testing", "Documentation"], "A packaged, tested tool with clear usage instructions.", ["Choose a real problem", "Design the CLI", "Implement core logic", "Add tests and README"]],
-        "Exploratory Data Analysis": ["Clean a public dataset and turn findings into a reproducible analysis report.", ["Pandas", "NumPy", "Statistics", "Visualization"], "A documented notebook that identifies patterns and unanswered questions.", ["Define questions", "Clean data", "Analyze distributions", "Present findings"]],
-        "Machine Learning Prediction System": ["Train, evaluate, and package a model that predicts an outcome from real tabular data.", ["Feature engineering", "Scikit-learn", "Evaluation", "Pipelines"], "A versioned model and reproducible training pipeline with baseline comparisons.", ["Build a baseline", "Engineer features", "Tune and compare", "Package predictions"]],
-        "Deep Learning Application": ["Train a neural model for an image or sequence task and expose a usable interface.", ["PyTorch", "Datasets", "Training", "Evaluation"], "A working model demo with measured quality and error analysis.", ["Prepare the dataset", "Train a baseline network", "Improve and evaluate", "Publish a demo"]],
-        "NLP Application": ["Adapt a pretrained language model to a useful text classification or generation task.", ["Transformers", "Tokenization", "Hugging Face", "Fine-tuning"], "An evaluated NLP product with a repeatable inference path.", ["Select a model", "Prepare labeled data", "Fine-tune", "Test edge cases"]],
-        "Document Q&A Application": ["Build a retrieval system that answers questions from private documents with citations.", ["Embeddings", "Vector search", "RAG", "LLM APIs"], "A grounded document assistant that shows sources and handles missing answers.", ["Ingest documents", "Build the index", "Implement retrieval", "Ground and cite answers"]],
-        "AI Agent Application": ["Create a tool-using agent that completes a bounded multi-step workflow.", ["Tool schemas", "State", "Orchestration", "Guardrails"], "A monitored agent with validation, approval points, and failure handling.", ["Define the task", "Add typed tools", "Build the workflow", "Evaluate failure traces"]],
-        "Production-Ready AI Application": ["Ship a complete AI-powered product with an API, UI, deployment, and evaluation pipeline.", ["FastAPI", "Docker", "Cloud", "Monitoring"], "A deployed, observable AI product with reproducible delivery and a final demo.", ["Define the product", "Integrate the AI workflow", "Deploy and observe", "Run an evaluation gate"]]
+        "Python API Starter": ["Build a small Python service that solves a clear problem and exposes it through a documented API.", ["Python", "Functions and classes", "Git", "Testing", "FastAPI basics"], "A tested API with clear setup instructions and a useful README.", ["Choose a small problem", "Design the data flow", "Implement and test the service", "Document how to run it"]],
+        "LLM Foundations Lab": ["Explore how language models process text and generate responses, then compare model behavior with a small repeatable set of prompts.", ["Tokens", "Context windows", "Embeddings", "Attention", "Transformer architecture"], "A small notebook or application that explains the LLM request-to-response flow.", ["Inspect tokenization", "Compare prompt and context changes", "Use a pretrained model", "Write down limitations and observations"]],
+        "LLM Application": ["Build a useful application on top of an existing model API, with validated outputs and clear error handling.", ["Prompt design", "Structured outputs", "Model APIs", "Streaming", "Validation"], "A working LLM-powered feature exposed through a clean interface or API.", ["Define one user task", "Connect a model API", "Validate the response", "Handle timeouts and errors"]],
+        "Document Intelligence with RAG": ["Build a document assistant that retrieves relevant passages and answers with citations instead of relying only on model memory.", ["Document ingestion", "Chunking", "Embeddings", "Vector search", "Retrieval evaluation"], "A RAG application that cites source passages and can say when the documents do not contain an answer.", ["Load and split documents", "Index and retrieve passages", "Generate grounded answers", "Test retrieval and answer quality"]],
+        "Tool-Using AI Workflow": ["Build a bounded AI workflow that calls a small set of typed tools and verifies the result before returning it.", ["Tool schemas", "Execution loops", "Workflow orchestration", "State", "Human approval"], "A tool-using assistant with visible steps, validation, and safe stop conditions.", ["Choose a narrow task", "Define tools and permissions", "Implement the workflow", "Test tool errors and edge cases"]],
+        "AI Quality and Safety Test Suite": ["Create repeatable tests that measure an AI application's quality, security boundaries, and failure behavior.", ["Golden test sets", "Evaluation metrics", "Regression tests", "Prompt injection awareness", "Guardrails"], "A report that shows where the application succeeds, fails, and needs improvement.", ["Write representative test cases", "Define success criteria", "Run quality and safety checks", "Document and fix failures"]],
+        "Production AI Service": ["Turn an AI feature into a maintainable service with an API, persistence, deployment, monitoring, and cost controls.", ["FastAPI", "PostgreSQL", "Docker", "CI/CD", "Logging and monitoring"], "A deployed service with tests, operational logs, and documented limitations.", ["Design the service architecture", "Integrate model and data services", "Containerize and deploy", "Monitor latency, errors, and usage"]],
+        "Capstone AI Product": ["Build and deploy a complete AI product that solves a real user problem and demonstrates sound engineering decisions.", ["LLM application design", "RAG or tool use", "Evaluation", "Security", "Production operations"], "A public demo, source repository, architecture diagram, evaluation report, and clear README.", ["Choose and scope a real problem", "Build the smallest useful product", "Evaluate and improve it", "Deploy and present the system"]]
       };
 
       function buildMilestones() {
