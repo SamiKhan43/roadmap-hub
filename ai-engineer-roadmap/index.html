@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c0f">
+  <meta name="description" content="The AI Engineer Roadmap: an interactive journey from programming foundations to deploying production AI systems.">
+  <title>AI Engineer Roadmap</title>
+  <link rel="icon" type="image/svg+xml" href="../logos/favicon.svg">
+  <link rel="stylesheet" href="../assets/hub-nav.css">
+  <style>
+    :root {
+      --bg: #090c0f;
+      --panel: #10151a;
+      --panel-2: #151b21;
+      --line: #263038;
+      --line-strong: #3a474f;
+      --text: #f4f7f5;
+      --muted: #9aa7a2;
+      --quiet: #69766f;
+      --lime: #c8f36a;
+      --cyan: #74d7d0;
+      --blue: #78a9ff;
+      --violet: #b79cff;
+      --orange: #f2ad70;
+      --pink: #ef91ba;
+      --red: #ef8d87;
+      --gold: #e6cd76;
+      --road-width: 150px;
+      --topbar-h: 60px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: dark; scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      max-width: 100%;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 76% 8%, rgba(116,215,208,.07), transparent 24rem),
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, 56px 56px, 56px 56px, auto;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    body.panel-open { position: fixed; inset-inline: 0; width: 100%; overflow: hidden; }
+
+    .hero {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, .65fr);
+      align-items: end;
+      gap: 48px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 86px 24px 64px;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: 8%;
+      bottom: 50px;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(116,215,208,.12);
+      border-radius: 50%;
+      box-shadow: 0 0 100px rgba(116,215,208,.07), inset 0 0 80px rgba(116,215,208,.025);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+    .hero h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(54px, 8vw, 112px);
+      line-height: .86;
+      letter-spacing: -.075em;
+      font-weight: 760;
+    }
+    .hero h1 span {
+      display: block;
+      margin-top: 12px;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(244,247,245,.48);
+    }
+    .hero-copy {
+      max-width: 640px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.7;
+    }
+    .hero-stats {
+      position: relative;
+      z-index: 1;
+      align-self: end;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 8px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(16,21,26,.78);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 70px rgba(0,0,0,.24);
+    }
+    .hero-stat { min-height: 118px; padding: 20px; border-right: 1px solid var(--line); }
+    .hero-stat:nth-child(2n) { border-right: 0; }
+    .hero-stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .hero-stat strong { display: block; font-size: 30px; line-height: 1; letter-spacing: -.04em; }
+    .hero-stat span { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; }
+    .overall-track { height: 5px; margin-top: 14px; overflow: hidden; border-radius: 999px; background: #283137; }
+    .overall-track i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--lime); transition: width .8s cubic-bezier(.2,.8,.2,1); }
+
+    .journey-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px 120px;
+    }
+    .journey-toolbar {
+      position: sticky;
+      top: var(--topbar-h);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 -24px 28px;
+      padding: 14px 24px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(9,12,15,.9);
+      backdrop-filter: blur(18px);
+    }
+    .phase-jump { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .phase-jump::-webkit-scrollbar { display: none; }
+    .phase-jump button {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--muted);
+      font: 700 11px "SFMono-Regular", Consolas, monospace;
+      transition: .18s ease;
+    }
+    .phase-jump button:hover, .phase-jump button.active { border-color: var(--lime); color: var(--lime); background: rgba(200,243,106,.08); }
+    .toolbar-status { min-width: 210px; text-align: right; color: var(--muted); font-size: 12px; }
+    .toolbar-status strong { color: var(--text); }
+    .road {
+      position: relative;
+      min-height: 1960px;
+    }
+    .road-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .road-base { fill: none; stroke: #20282d; stroke-width: 48; stroke-linecap: round; stroke-linejoin: round; }
+    .road-edge { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 52; stroke-linecap: round; stroke-linejoin: round; }
+    .road-progress { fill: none; stroke: var(--lime); stroke-width: 48; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--road-length, 4000); stroke-dashoffset: var(--road-length, 4000); transition: stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 0 10px rgba(200,243,106,.25)); }
+    .road-center { fill: none; stroke: rgba(255,255,255,.34); stroke-width: 2; stroke-dasharray: 12 16; stroke-linecap: round; }
+    .road-phase { position: absolute; z-index: 3; width: 310px; }
+    .road-phase.right { left: calc(50% + 105px); text-align: left; }
+    .road-phase.left { right: calc(50% + 105px); text-align: right; }
+    .phase-kicker { color: var(--phase); font: 700 11px "SFMono-Regular", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .road-phase h2 { margin: 8px 0 4px; font-size: 27px; letter-spacing: -.035em; }
+    .road-phase p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .milestone {
+      --accent: var(--lime);
+      position: absolute;
+      z-index: 5;
+      width: 84px;
+      height: 84px;
+      transform: translate(-50%, -50%);
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      transition: transform .18s ease;
+    }
+    .milestone:hover { transform: translate(-50%, -50%) scale(1.08); }
+    .milestone.active { filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 45%, transparent)); }
+    .node-ring {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: #11171a;
+      box-shadow: 0 12px 30px rgba(0,0,0,.42), inset 0 0 0 7px #0b0f12;
+      transition: .22s ease;
+    }
+    .milestone:hover .node-ring, .milestone.active .node-ring { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, #11171a); }
+    .milestone.completed .node-ring { border-color: var(--accent); background: var(--accent); color: #10150f; }
+    .milestone.completed .node-ring::after { content: "✓"; font-size: 26px; font-weight: 800; }
+    .node-ring span { font: 750 12px "SFMono-Regular", Consolas, monospace; }
+    .milestone.completed .node-ring span { display: none; }
+    .milestone.project { width: 98px; height: 98px; }
+    .milestone.project .node-ring { border-radius: 23px; transform: rotate(45deg); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, #11171a); }
+    .milestone.project .node-ring::before { content: ""; position:absolute; inset:8px; border:1px solid color-mix(in srgb, var(--accent) 65%, transparent); border-radius:16px; }
+    .milestone.project .node-ring span { transform: rotate(-45deg); color: var(--accent); }
+    .milestone.project.completed .node-ring { background: var(--accent); }
+    .milestone.project.completed .node-ring::after { transform: rotate(-45deg); }
+    .milestone.project.completed .node-ring span { display:none; }
+    .node-label {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      width: 170px;
+      transform: translateX(-50%);
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.25;
+      text-align: center;
+      text-shadow: 0 2px 12px #090c0f;
+      pointer-events: none;
+    }
+    .milestone.project .node-label { top: 112px; }
+    .destination {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 250px;
+      text-align: center;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+    }
+    .destination-core {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 18px;
+      border: 1px solid rgba(200,243,106,.5);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,243,106,.17), rgba(200,243,106,.04) 58%, transparent 60%);
+      box-shadow: 0 0 70px rgba(200,243,106,.12);
+      animation: destinationPulse 3.2s ease-in-out infinite;
+    }
+    .destination-core::before, .destination-core::after { content:""; position:absolute; border:1px solid rgba(200,243,106,.18); border-radius:50%; }
+    .destination-core::before { inset:-16px; }
+    .destination-core::after { inset:-34px; }
+    .destination-core span { font-size: 42px; filter: grayscale(.2); }
+    .destination h2 { margin: 0; font-size: 22px; }
+    .destination p { margin: 6px 0 0; color: var(--lime); font: 700 11px "SFMono-Regular", Consolas, monospace; letter-spacing: .11em; text-transform: uppercase; }
+    @keyframes destinationPulse { 50% { box-shadow: 0 0 90px rgba(200,243,106,.22); transform: scale(1.025); } }
+
+    .mobile-road { display: none; }
+    .mobile-phase { margin-bottom: 34px; }
+    .mobile-phase-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:14px; }
+    .mobile-phase-head h2 { margin:5px 0 0; font-size:24px; }
+    .mobile-phase-head span { color:var(--phase); font:700 11px "SFMono-Regular", Consolas, monospace; text-transform:uppercase; }
+    .mobile-list { position:relative; display:grid; gap:8px; padding-left:34px; }
+    .mobile-list::before { content:""; position:absolute; left:13px; top:12px; bottom:12px; width:2px; background:var(--line); }
+    .mobile-milestone {
+      position:relative;
+      display:grid;
+      grid-template-columns:42px minmax(0,1fr) auto;
+      align-items:center;
+      gap:12px;
+      min-height:72px;
+      width:100%;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--panel);
+      color:var(--text);
+      text-align:left;
+    }
+    .mobile-milestone::before { content:""; position:absolute; left:-27px; width:12px; height:12px; border:3px solid var(--bg); border-radius:50%; background:var(--phase); box-shadow:0 0 0 1px var(--phase); }
+    .mobile-milestone.completed { border-color:color-mix(in srgb,var(--phase) 35%,var(--line)); }
+    .mobile-milestone.completed::before { background:var(--lime); box-shadow:0 0 0 1px var(--lime); }
+    .mobile-node { display:grid; width:42px; height:42px; place-items:center; border:1px solid var(--line-strong); border-radius:50%; color:var(--phase); font:700 11px "SFMono-Regular", Consolas, monospace; }
+    .mobile-milestone.project { border-radius:12px; border-color:color-mix(in srgb,var(--phase) 38%,var(--line)); }
+    .mobile-milestone.project .mobile-node { border-radius:10px; transform:rotate(45deg); }
+    .mobile-milestone.project .mobile-node span { transform:rotate(-45deg); }
+    .mobile-milestone strong { display:block; font-size:14px; }
+    .mobile-milestone small { display:block; margin-top:3px; color:var(--muted); font-size:11px; }
+    .mobile-arrow { color:var(--quiet); font-size:18px; }
+
+    .detail-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3,5,7,.68);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: .22s ease;
+    }
+    .detail-backdrop.open { opacity:1; visibility:visible; }
+    .detail-panel {
+      position: fixed;
+      z-index: 90;
+      top: 0;
+      right: 0;
+      width: min(560px, 100%);
+      max-width: 100%;
+      height: 100dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      border-left: 1px solid var(--line);
+      background: #0d1216;
+      box-shadow: -30px 0 80px rgba(0,0,0,.38);
+      transform: translateX(102%);
+      transition: transform .38s cubic-bezier(.2,.8,.2,1);
+    }
+    .detail-panel.open { transform: translateX(0); }
+    .detail-head { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--line); background:rgba(13,18,22,.94); backdrop-filter:blur(14px); }
+    .detail-index { color:var(--detail-accent,var(--lime)); font:700 11px "SFMono-Regular", Consolas, monospace; letter-spacing:.12em; text-transform:uppercase; }
+    .icon-btn { display:grid; width:40px; height:40px; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--panel); color:var(--text); }
+    .icon-btn:hover { border-color:var(--detail-accent,var(--lime)); }
+    .detail-body { padding:28px 32px 44px; }
+    .detail-type { display:inline-flex; align-items:center; gap:8px; margin-bottom:12px; color:var(--detail-accent,var(--lime)); font-size:12px; font-weight:700; }
+    .detail-type.project::before { content:"◆"; }
+    .detail-body h2 { margin:0 0 12px; max-width:460px; font-size:40px; line-height:1.05; letter-spacing:-.055em; }
+    .detail-lead { margin:0 0 24px; color:var(--muted); font-size:16px; line-height:1.75; }
+    .detail-meta { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:26px; }
+    .detail-meta div { padding:14px; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+    .detail-meta span { display:block; color:var(--quiet); font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .detail-meta strong { display:block; margin-top:5px; font-size:14px; }
+    .detail-section { padding:22px 0; border-top:1px solid var(--line); }
+    .detail-section h3 { margin:0 0 12px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+    .detail-section p { margin:0; color:var(--muted); }
+    .detail-section ul { display:grid; gap:8px; margin:0; padding:0; list-style:none; }
+    .detail-section li { position:relative; padding-left:18px; color:#c5cfca; }
+    .detail-section li::before { content:""; position:absolute; left:0; top:.66em; width:6px; height:6px; border-radius:2px; background:var(--detail-accent,var(--lime)); }
+    .resource-list a { display:flex; justify-content:space-between; padding:10px 12px; border:1px solid var(--line); border-radius:8px; text-decoration:none; background:var(--panel); }
+    .resource-list a:hover { border-color:var(--detail-accent,var(--lime)); }
+    .resource-list a span:last-child { color:var(--detail-accent,var(--lime)); }
+    .completion-box { margin-top:26px; padding:18px; border:1px solid color-mix(in srgb,var(--detail-accent,var(--lime)) 30%,var(--line)); border-radius:12px; background:color-mix(in srgb,var(--detail-accent,var(--lime)) 6%,var(--panel)); }
+    .completion-box strong { display:block; margin-bottom:12px; }
+    .complete-btn {
+      width:100%;
+      min-height:52px;
+      border:0;
+      border-radius:9px;
+      background:var(--detail-accent,var(--lime));
+      color:#10140d;
+      font-weight:800;
+    }
+    .complete-btn.undo { border:1px solid var(--line-strong); background:transparent; color:var(--text); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns:1fr; min-height:auto; padding-top:64px; }
+      .hero h1 { font-size:clamp(54px,15vw,84px); }
+      .hero-stats { max-width:560px; }
+      .journey-toolbar { top:60px; display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+      .toolbar-status { display:block; min-width:0; order:-1; text-align:left; font-size:11px; }
+      .phase-jump { width:100%; padding-bottom:2px; }
+      .hero::after { right:-100px; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding:48px 16px 44px; gap:32px; }
+      .hero h1 { font-size:52px; }
+      .hero-copy { font-size:15px; }
+      .hero-stat { min-height:104px; padding:16px; }
+      .hero-stat strong { font-size:24px; }
+      .journey-shell { padding:0 16px 80px; }
+      .journey-toolbar { margin:0 -16px 24px; padding:10px 16px; gap:6px; }
+      .phase-jump button { width:36px; height:36px; }
+      .detail-body { padding:22px 18px 36px; }
+      .detail-body h2 { font-size:32px; }
+      .detail-meta { grid-template-columns:1fr; }
+      .detail-panel { padding-bottom:env(safe-area-inset-bottom); }
+      .detail-head { padding:26px 18px 14px; }
+      .detail-head::before { content:""; position:absolute; top:9px; left:50%; width:34px; height:4px; transform:translateX(-50%); border-radius:999px; background:#4a565e; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+    }
+
+    .road { position: relative; }
+    .road-svg { position:absolute; left:0; top:0; }
+    .road-progress { stroke-dasharray:none; stroke-dashoffset:0; transition:none; }
+    .road-phase { width: 300px; }
+    .road-phase.left { text-align:right; } .road-phase.right { text-align:left; }
+    .milestone { width:58px; height:58px; }
+    .milestone.project { width:66px; height:66px; }
+    .milestone.project .node-ring { border-radius:16px; }
+    .milestone.project .node-ring::before { border-radius:11px; inset:6px; }
+    .node-ring span { font-size:13px; }
+    .milestone.completed .node-ring::after { font-size:20px; }
+    .milestone.project.completed .node-ring::after { content:"✓"; }
+    .node-label, .milestone.project .node-label { top:50%; transform:translateY(-50%); width:260px; font-size:14px; pointer-events:auto; }
+    .node-label strong { display:block; font-weight:650; }
+    .node-label small { display:block; margin-top:2px; color:var(--muted); font-size:11px; font-family:"SFMono-Regular",Consolas,monospace; text-transform:uppercase; letter-spacing:.08em; }
+    .milestone:hover .node-label strong, .milestone:focus-visible .node-label strong { color:var(--accent); }
+    .milestone.completed .node-label strong { color:var(--muted); text-decoration:line-through; text-decoration-color:color-mix(in srgb,var(--accent) 60%,transparent); }
+    .destination { transform:translate(-50%,-50%); }
+    .destination-core { width:130px; height:130px; }
+    .road.compact .road-base, .road.compact .road-progress { stroke-width:30; }
+    .road.compact .road-edge { stroke-width:34; }
+    .road.compact .milestone { width:44px; height:44px; }
+    .road.compact .milestone.project { width:50px; height:50px; }
+    .road.compact .node-ring { box-shadow:0 8px 20px rgba(0,0,0,.4), inset 0 0 0 4px #0b0f12; }
+    .road.compact .node-ring span { font-size:11px; }
+    .road.compact .milestone.project .node-ring::before { inset:4px; border-radius:9px; }
+    .road.compact .milestone.project .node-ring { border-radius:12px; }
+    .road.compact .node-label { font-size:14px; }
+    .road.compact .road-phase { width:auto; }
+    .road.compact .road-phase h2 { font-size:21px; line-height:1.2; }
+    .road.compact .destination { transform:translate(-50px,-50%); width:auto; display:flex; align-items:center; gap:18px; text-align:left; }
+    .road.compact .destination-core { width:100px; height:100px; margin:0; flex:none; }
+    .road.compact .destination-core::after { inset:-22px; } .road.compact .destination-core::before { inset:-10px; }
+    .road.compact .road-phase {
+      padding:8px 10px 9px;
+      border-left:2px solid var(--phase);
+      border-radius:0 10px 10px 0;
+      background:linear-gradient(90deg,color-mix(in srgb,var(--phase) 10%,#10151a),rgba(16,21,26,.72) 78%,transparent);
+    }
+    .road.compact .road-phase p { margin-top:3px; font-size:12px; }
+    .road.compact .milestone { width:48px; height:48px; }
+    .road.compact .milestone.project { width:54px; height:54px; }
+    .road.compact .node-label {
+      padding:6px 8px;
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:9px;
+      background:rgba(13,18,22,.9);
+      box-shadow:0 6px 18px rgba(0,0,0,.22);
+      max-width:calc(100vw - 120px);
+    }
+    .mobile-road { display:none !important; }
+    @media (max-width: 560px) { .detail-panel { top:auto; bottom:0; height:92dvh; border-left:0; border-top:1px solid var(--line); border-radius:20px 20px 0 0; transform:translateY(102%); } .detail-panel.open { transform:translateY(0); } }
+  </style>
+</head>
+<body>
+  <script src="../assets/hub-nav.js"></script>
+  <main>
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Roadmap 01 · AI Engineering</div>
+        <h1>AI Engineer<span>Roadmap</span></h1>
+        <p class="hero-copy">From your first Python function to production AI systems. Follow a focused, project-based path through machine learning, LLMs, agents, and deployment.</p>
+      </div>
+      <aside class="hero-stats" aria-label="Roadmap progress summary">
+        <div class="hero-stat"><strong id="completedStat">0</strong><span>Milestones completed</span></div>
+        <div class="hero-stat"><strong id="percentStat">0%</strong><span>Overall progress</span><div class="overall-track"><i id="overallBar"></i></div></div>
+        <div class="hero-stat"><strong id="phaseStat">01</strong><span>Current phase</span></div>
+        <div class="hero-stat"><strong id="remainingStat">0</strong><span>Milestones remaining</span></div>
+      </aside>
+    </header>
+
+    <section class="journey-shell" aria-label="AI Engineer learning journey">
+      <div class="journey-toolbar">
+        <nav class="phase-jump" id="phaseJump" aria-label="Jump to learning phase"></nav>
+        <div class="toolbar-status">Current: <strong id="currentLabel">Programming Foundations</strong></div>
+      </div>
+      <div class="road" id="road" aria-label="Desktop roadmap"></div>
+      <div class="mobile-road" id="mobileRoad" aria-label="Mobile roadmap"></div>
+    </section>
+  </main>
+
+  <div class="detail-backdrop" id="detailBackdrop" aria-hidden="true"></div>
+  <aside class="detail-panel" id="detailPanel" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-hidden="true">
+    <div class="detail-head">
+      <span class="detail-index" id="detailIndex">Milestone</span>
+      <button class="icon-btn" id="closePanel" type="button" aria-label="Close milestone details">×</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+  </aside>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "roadmap-hub-ai-engineer-progress-v1";
+      const accentByIndex = ["#c8f36a", "#74d7d0", "#78a9ff", "#b79cff", "#ef91ba", "#f2ad70", "#ef8d87", "#e6cd76"];
+
+      const phases = [
+        {
+          title: "Programming Foundations",
+          short: "Foundations",
+          topics: ["Python fundamentals", "Data structures", "Functions and OOP", "Git and GitHub", "Virtual environments", "Basic problem solving"],
+          project: "Python Portfolio Project"
+        },
+        {
+          title: "Mathematics and Data Foundations",
+          short: "Data",
+          topics: ["Linear algebra", "Probability and statistics", "Calculus fundamentals", "NumPy", "Pandas", "Data visualization"],
+          project: "Exploratory Data Analysis"
+        },
+        {
+          title: "Machine Learning",
+          short: "ML",
+          topics: ["Supervised learning", "Unsupervised learning", "Regression", "Classification", "Decision trees", "Random forests", "Model evaluation", "Feature engineering"],
+          project: "Machine Learning Prediction System"
+        },
+        {
+          title: "Deep Learning",
+          short: "Deep Learning",
+          topics: ["Neural networks", "Activation functions", "Backpropagation", "PyTorch", "Convolutional neural networks", "Sequence models", "Training and optimization"],
+          project: "Deep Learning Application"
+        },
+        {
+          title: "NLP and Transformers",
+          short: "NLP",
+          topics: ["Text preprocessing", "Tokenization", "Word embeddings", "Attention mechanisms", "Transformer architecture", "Hugging Face", "Fine-tuning pretrained models"],
+          project: "NLP Application"
+        },
+        {
+          title: "Generative AI and LLM Engineering",
+          short: "GenAI",
+          topics: ["LLM fundamentals", "Prompt engineering", "System prompts", "Structured outputs", "LLM APIs", "Embeddings", "Vector databases", "Retrieval-Augmented Generation"],
+          project: "Document Q&A Application"
+        },
+        {
+          title: "AI Agents and Automation",
+          short: "Agents",
+          topics: ["Tool calling", "Agent architectures", "Workflow orchestration", "Memory concepts", "Multi-step reasoning workflows", "Agent evaluation", "Safety and guardrails"],
+          project: "AI Agent Application"
+        },
+        {
+          title: "AI Engineering and Deployment",
+          short: "Deployment",
+          topics: ["FastAPI", "Backend integration", "Docker", "Cloud deployment", "CI/CD fundamentals", "Model monitoring", "Evaluation pipelines", "Cost and latency optimization"],
+          project: "Production-Ready AI Application"
+        }
+      ];
+
+      const resources = [
+        ["Official Python Tutorial", "docs.python.org"],
+        ["Foundational ML Notes", "stanford.edu"],
+        ["PyTorch Tutorials", "pytorch.org"],
+        ["Hugging Face Course", "huggingface.co"],
+        ["FastAPI Documentation", "fastapi.tiangolo.com"],
+        ["Docker Getting Started", "docker.com"]
+      ];
+
+      const topicDetails = {
+        "Python fundamentals": ["Write reliable Python programs and reason about types, control flow, and common libraries.", "Python is the primary implementation language for modern AI systems.", ["Variables and data types", "Control flow", "Comprehensions", "Modules and exceptions"]],
+        "Data structures": ["Choose data structures based on access, mutation, and complexity needs.", "Efficient pipelines and algorithmic reasoning depend on strong structure choices.", ["Lists and tuples", "Dictionaries and sets", "Stacks and queues", "Complexity basics"]],
+        "Functions and OOP": ["Organize programs into reusable, testable abstractions.", "AI projects grow into complex classes and APIs that need clear boundaries.", ["Functions and scope", "Classes and objects", "Inheritance", "Dataclasses"]],
+        "Git and GitHub": ["Track experiments and collaborate safely with version control.", "Reproducibility and team workflows are essential in AI engineering.", ["Commits and branches", "Pull requests", "Rebasing basics", "Ignore and secret hygiene"]],
+        "Virtual environments": ["Create reproducible environments and isolate dependencies.", "AI projects commonly depend on conflicting package versions.", ["venv", "Dependency files", "Package constraints", "Locking principles"]],
+        "Basic problem solving": ["Break ambiguous problems into testable algorithmic steps.", "Nearly every AI implementation requires decomposition and debugging.", ["Pseudo-code", "Edge cases", "Debugging", "Complexity analysis"]],
+        "Linear algebra": ["Use vectors and matrices to describe learned representations.", "Embeddings, neural layers, and model weights are linear algebra operations.", ["Vectors and matrices", "Dot products", "Matrix multiplication", "Eigenvalues"]],
+        "Probability and statistics": ["Interpret uncertainty and validate conclusions from data.", "AI predictions are probabilistic and statistical evaluation prevents false confidence.", ["Distributions", "Bayes theorem", "Hypothesis tests", "Confidence intervals"]],
+        "Calculus fundamentals": ["Understand how gradients describe directions for optimization.", "Training learns by repeatedly reducing a differentiable loss.", ["Derivatives", "Chain rule", "Gradients", "Partial derivatives"]],
+        "NumPy": ["Perform fast vectorized numerical computation.", "NumPy is the foundation for common ML and scientific Python workflows.", ["Arrays and broadcasting", "Indexing", "Aggregation", "Vectorization"]],
+        "Pandas": ["Load, clean, join, and transform tabular data.", "Data preparation is often the largest part of a production ML project.", ["DataFrames", "Filtering", "Joins", "Missing values"]],
+        "Data visualization": ["Communicate distributions, relationships, and model behavior visually.", "Clear diagnostics reveal bias, drift, leakage, and outliers.", ["Line and bar charts", "Distributions", "Correlation plots", "Presentation clarity"]],
+        "Supervised learning": ["Train models from labeled inputs to predict outputs.", "Most practical prediction systems begin with supervised learning.", ["Labels", "Train-test split", "Loss", "Generalization"]],
+        "Unsupervised learning": ["Discover structure when labels are unavailable.", "Clustering and dimensionality reduction support analysis and retrieval.", ["Clustering", "Dimensionality reduction", "Anomaly detection", "Cluster metrics"]],
+        "Regression": ["Estimate continuous values with interpretable and nonlinear models.", "Demand, pricing, and risk systems frequently require regression.", ["Linear regression", "Regularization", "Residual analysis", "Error metrics"]],
+        "Classification": ["Predict discrete categories and interpret probability thresholds.", "Classification appears in moderation, routing, diagnosis, and ranking.", ["Logistic regression", "Precision and recall", "Probability calibration", "ROC-AUC"]],
+        "Decision trees": ["Model nonlinear rules through interpretable splits.", "Trees expose clear logic and underpin powerful ensembles.", ["Splitting criteria", "Depth", "Pruning", "Feature importance"]],
+        "Random forests": ["Use ensembles to improve robustness and reduce variance.", "Random forests provide strong baselines for tabular problems.", ["Bagging", "Out-of-bag evaluation", "Hyperparameters", "Ensemble interpretation"]],
+        "Model evaluation": ["Choose metrics that reflect real-world decisions and costs.", "A high accuracy score may hide harmful or unusable behavior.", ["Cross-validation", "Confusion matrices", "Baseline comparisons", "Data leakage"]],
+        "Feature engineering": ["Transform raw data into signals useful to a model.", "Good features often improve results more reliably than model swaps.", ["Encoding", "Scaling", "Interactions", "Target leakage"]],
+        "Neural networks": ["Build networks that compose simple transformations into learned representations.", "Neural networks underpin modern vision, language, and generative systems.", ["Perceptrons", "Layers", "Loss functions", "Forward passes"]],
+        "Activation functions": ["Introduce nonlinearity that lets networks represent complex patterns.", "The right activation affects training stability and expressive capacity.", ["ReLU", "Sigmoid", "Tanh", "Softmax"]],
+        "Backpropagation": ["Trace gradients through a network using the chain rule.", "Backpropagation is the mechanism that makes deep learning trainable.", ["Computational graphs", "Gradients", "Chain rule", "Vanishing gradients"]],
+        "PyTorch": ["Implement tensors, datasets, training loops, and neural architectures.", "PyTorch is a practical foundation for modern model development.", ["Tensors", "autograd", "DataLoader", "Training loops"]],
+        "Convolutional neural networks": ["Learn spatial patterns efficiently from image data.", "CNNs remain useful for vision tasks and visual document systems.", ["Convolution", "Pooling", "Architectures", "Transfer learning"]],
+        "Sequence models": ["Model ordered information and temporal dependencies.", "Language, logs, audio, and time-series systems require sequence awareness.", ["RNNs", "LSTMs", "Sequence batching", "Temporal evaluation"]],
+        "Training and optimization": ["Stabilize and accelerate model learning.", "Training quality depends on optimization, regularization, and data.", ["Adam", "Learning-rate schedules", "Regularization", "Overfitting"]],
+        "Text preprocessing": ["Normalize text without destroying useful meaning.", "Downstream NLP quality depends on consistent and defensible input processing.", ["Cleaning", "Normalization", "N-grams", "Stop words"]],
+        "Tokenization": ["Convert text into units that a model can process.", "Token boundaries affect cost, context limits, and model behavior.", ["Subword tokenization", "Special tokens", "Vocabularies", "Context windows"]],
+        "Word embeddings": ["Represent semantic relationships in dense vector space.", "Embeddings power similarity search and retrieval systems.", ["Dense vectors", "Cosine similarity", "Pretrained embeddings", "Semantic search"]],
+        "Attention mechanisms": ["Let models selectively combine information across sequences.", "Attention enables language models to use context dynamically.", ["Query-key-value", "Scoring", "Softmax", "Context weighting"]],
+        "Transformer architecture": ["Understand the architecture behind modern foundation models.", "Transformers unify efficient scaling with strong multimodal and language capabilities.", ["Encoder-decoder", "Self-attention", "Positional encoding", "Feed-forward blocks"]],
+        "Hugging Face": ["Use established datasets, models, and training APIs.", "The ecosystem accelerates experimentation and deployment.", ["Transformers", "Datasets", "Pipelines", "Model Hub"]],
+        "Fine-tuning pretrained models": ["Adapt general models to a specific domain or task.", "Fine-tuning can improve quality while preserving broad capabilities.", ["Parameter-efficient tuning", "LoRA", "Datasets", "Evaluation"]],
+        "LLM fundamentals": ["Understand token prediction, context, sampling, and model limitations.", "Reliable LLM applications require mental models of probabilistic generation.", ["Next-token prediction", "Context", "Temperature", "Hallucinations"]],
+        "Prompt engineering": ["Write instructions that improve task reliability and output quality.", "Prompts are executable interfaces for LLM behavior.", ["Task decomposition", "Few-shot examples", "Constraints", "Prompt iteration"]],
+        "System prompts": ["Set durable role, policy, and behavior boundaries.", "System instructions keep applications consistent across user requests.", ["Persona", "Policies", "Tool boundaries", "Long-horizon behavior"]],
+        "Structured outputs": ["Make model responses machine-readable and validated.", "Reliable products depend on predictable schemas, not prose parsing.", ["JSON schemas", "Tool schemas", "Validation", "Retry strategies"]],
+        "LLM APIs": ["Integrate hosted models through robust application code.", "APIs turn model capabilities into scalable product features.", ["Chat completions", "Streaming", "Tokens", "Error handling"]],
+        "Embeddings": ["Represent text and media as searchable vector features.", "Semantic retrieval depends on embedding quality and domain fit.", ["Similarity", "Chunking", "Normalization", "Retrieval benchmarks"]],
+        "Vector databases": ["Store and query high-dimensional embeddings efficiently.", "Production RAG systems need indexed, filterable semantic search.", ["Approximate search", "Indexes", "Metadata filters", "Chunk lifecycle"]],
+        "Retrieval-Augmented Generation": ["Ground generated answers in relevant external knowledge.", "RAG reduces unsupported answers and enables private, changing data.", ["Ingestion", "Chunking", "Retrieval", "Answer grounding"]],
+        "Tool calling": ["Let models select typed actions and consume observations.", "Tool use transforms chat responses into functional workflows.", ["Function schemas", "Execution loops", "Validation", "Error recovery"]],
+        "Agent architectures": ["Compose models, tools, memory, and control flow.", "Agents solve multi-step tasks but require explicit boundaries.", ["Planner-executor", "ReAct", "State machines", "Human handoff"]],
+        "Workflow orchestration": ["Design deterministic sequences around probabilistic model steps.", "Orchestration adds reliability, retries, and observability.", ["Tasks and DAGs", "Retries", "Idempotency", "Queues"]],
+        "Memory concepts": ["Preserve useful context without exceeding limits or leaking data.", "Effective agents balance short-term state, history, and retrieval.", ["Working memory", "Session state", "Summaries", "Retention policies"]],
+        "Multi-step reasoning workflows": ["Coordinate planning, execution, validation, and recovery.", "Complex tasks need more structure than a single prompt.", ["Decomposition", "Verification", "Intermediate outputs", "Fallback paths"]],
+        "Agent evaluation": ["Measure task success, tool correctness, and failure modes.", "Qualitative demos do not reveal reliability across real inputs.", ["Success traces", "Tool metrics", "Rubrics", "Regression suites"]],
+        "Safety and guardrails": ["Reduce harmful, costly, and unauthorized actions.", "AI systems need defenses at model, tool, and system boundaries.", ["Permissions", "Input filtering", "Output checks", "Audit trails"]],
+        "FastAPI": ["Build typed asynchronous APIs for AI services.", "FastAPI provides a practical gateway between models and applications.", ["Pydantic", "Routes", "Async endpoints", "OpenAPI"]],
+        "Backend integration": ["Connect models to databases, queues, auth, and external services.", "AI features must fit existing system architecture.", ["Service boundaries", "Caching", "Authentication", "Observability"]],
+        "Docker": ["Package applications and dependencies consistently.", "Containers simplify model and service deployment across environments.", ["Images", "Layers", "Volumes", "Compose"]],
+        "Cloud deployment": ["Deploy scalable services with managed infrastructure.", "Production AI needs availability, secrets, networking, and autoscaling.", ["Compute", "Secrets", "Load balancing", "Autoscaling"]],
+        "CI/CD fundamentals": ["Automate testing and safe delivery.", "AI systems need repeated validation as prompts, models, and data change.", ["Build pipelines", "Tests", "Artifacts", "Rollbacks"]],
+        "Model monitoring": ["Observe quality, usage, drift, and failures after launch.", "Deployed models degrade as products and data distributions change.", ["Latency", "Data drift", "Quality signals", "Incident response"]],
+        "Evaluation pipelines": ["Run repeatable automated and human-quality checks.", "Benchmarks prevent regressions and make model decisions evidence-based.", ["Datasets", "Metrics", "LLM judges", "Human review"]],
+        "Cost and latency optimization": ["Control token, compute, and user-visible response costs.", "Unbounded costs and slow responses prevent useful production products.", ["Caching", "Batching", "Model routing", "Streaming"]],
+      };
+
+      const projectDetails = {
+        "Python Portfolio Project": ["Build a polished command-line application that solves a practical everyday problem.", ["Python", "Git", "Testing", "Documentation"], "A packaged, tested tool with clear usage instructions.", ["Choose a real problem", "Design the CLI", "Implement core logic", "Add tests and README"]],
+        "Exploratory Data Analysis": ["Clean a public dataset and turn findings into a reproducible analysis report.", ["Pandas", "NumPy", "Statistics", "Visualization"], "A documented notebook that identifies patterns and unanswered questions.", ["Define questions", "Clean data", "Analyze distributions", "Present findings"]],
+        "Machine Learning Prediction System": ["Train, evaluate, and package a model that predicts an outcome from real tabular data.", ["Feature engineering", "Scikit-learn", "Evaluation", "Pipelines"], "A versioned model and reproducible training pipeline with baseline comparisons.", ["Build a baseline", "Engineer features", "Tune and compare", "Package predictions"]],
+        "Deep Learning Application": ["Train a neural model for an image or sequence task and expose a usable interface.", ["PyTorch", "Datasets", "Training", "Evaluation"], "A working model demo with measured quality and error analysis.", ["Prepare the dataset", "Train a baseline network", "Improve and evaluate", "Publish a demo"]],
+        "NLP Application": ["Adapt a pretrained language model to a useful text classification or generation task.", ["Transformers", "Tokenization", "Hugging Face", "Fine-tuning"], "An evaluated NLP product with a repeatable inference path.", ["Select a model", "Prepare labeled data", "Fine-tune", "Test edge cases"]],
+        "Document Q&A Application": ["Build a retrieval system that answers questions from private documents with citations.", ["Embeddings", "Vector search", "RAG", "LLM APIs"], "A grounded document assistant that shows sources and handles missing answers.", ["Ingest documents", "Build the index", "Implement retrieval", "Ground and cite answers"]],
+        "AI Agent Application": ["Create a tool-using agent that completes a bounded multi-step workflow.", ["Tool schemas", "State", "Orchestration", "Guardrails"], "A monitored agent with validation, approval points, and failure handling.", ["Define the task", "Add typed tools", "Build the workflow", "Evaluate failure traces"]],
+        "Production-Ready AI Application": ["Ship a complete AI-powered product with an API, UI, deployment, and evaluation pipeline.", ["FastAPI", "Docker", "Cloud", "Monitoring"], "A deployed, observable AI product with reproducible delivery and a final demo.", ["Define the product", "Integrate the AI workflow", "Deploy and observe", "Run an evaluation gate"]]
+      };
+
+      function buildMilestones() {
+        const result = [];
+        phases.forEach((phase, phaseIndex) => {
+          phase.topics.forEach((topic, topicIndex) => {
+            result.push({
+              id: `p${phaseIndex + 1}-t${topicIndex + 1}`,
+              phase: phaseIndex,
+              title: topic,
+              type: "topic",
+              number: result.length + 1
+            });
+          });
+          result.push({
+            id: `p${phaseIndex + 1}-project`,
+            phase: phaseIndex,
+            title: phase.project,
+            type: "project",
+            number: result.length + 1
+          });
+        });
+        result.push({ id: "professional-ai-engineer", phase: 8, title: "Professional AI Engineer", type: "destination", number: result.length + 1 });
+        return result;
+      }
+
+      const milestones = buildMilestones();
+      const completed = new Set();
+      try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        stored.forEach(id => { if (milestones.some(m => m.id === id)) completed.add(id); });
+      } catch (_) {}
+
+      function saveProgress() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed]));
+      }
+
+      function getTopicDetail(topic) {
+        return topicDetails[topic] || [
+          `Understand ${topic} through focused study, hands-on implementation, and repeated evaluation.`,
+          `This topic is a practical component of the AI engineering stack and prepares you for more advanced project work.`,
+          [`Core concepts`, `Common implementation patterns`, `Trade-offs and failure modes`, `Production considerations`]
+        ];
+      }
+
+      function getMilestoneDetail(m) {
+        if (m.type === "destination") {
+          return {
+            explanation: "Complete and deploy an integrated AI product, then demonstrate disciplined engineering across data, models, APIs, evaluation, operations, and user experience.",
+            why: "The final milestone proves you can turn a vague problem into a measurable, maintainable, and deployable AI system.",
+            objectives: ["Integrate an end-to-end AI workflow", "Ship a reliable application", "Document trade-offs and limitations", "Demonstrate evaluation evidence"],
+            understand: ["System architecture", "Model and data lifecycle", "Reliability and safety", "Cost and performance"],
+            exercises: ["Build a capstone backlog", "Ship a versioned product", "Present an architecture walkthrough", "Write an incident and limitation review"],
+            time: "2–4 weeks",
+            criteria: "The capstone is deployed, reproducible, evaluated with measurable criteria, and documented as a complete product.",
+            project: "Capstone: build and deploy a complete AI-powered product.",
+            deliverables: ["Deployed application", "Source repository", "Architecture diagram", "Evaluation report", "Demo and README"]
+          };
+        }
+        if (m.type === "project") {
+          const pd = projectDetails[m.title] || ["Build a focused application that demonstrates the skills from this phase.", ["Core tools", "Testing", "Documentation"], "A working project with a clear outcome.", ["Plan the implementation", "Build the core workflow", "Test and document", "Present the result"]];
+          return {
+            explanation: pd[0],
+            why: "Projects convert isolated concepts into evidence of applied skill and prepare a portfolio artifact that communicates real capability.",
+            objectives: ["Design the solution", "Implement the core workflow", "Measure its quality", "Publish a clear demo"],
+            understand: pd[1],
+            exercises: pd[3],
+            time: "1–2 weeks",
+            criteria: "Source code is reproducible, the main workflow works end to end, tests cover important behavior, and the README explains setup and results.",
+            project: pd[2],
+            deliverables: ["Working implementation", "Source repository", "Test suite", "README and setup instructions", "Demo or screenshots"]
+          };
+        }
+        const td = getTopicDetail(m.title);
+        return {
+          explanation: td[0],
+          why: td[1],
+          objectives: ["Explain the core concepts", "Implement a small working example", "Recognize trade-offs", "Apply the idea in the next project"],
+          understand: td[2],
+          exercises: [`Study one official example of ${m.title.toLowerCase()}, then implement it without copying.`, `Create a small test or benchmark that exposes an edge case.`, `Explain the concept and one trade-off to a peer or in written notes.`],
+          time: m.phase < 2 ? "4–8 hours" : m.phase < 5 ? "6–12 hours" : "8–16 hours",
+          criteria: `You can implement ${m.title.toLowerCase()} independently, explain when to use it, and identify at least one failure mode or trade-off.`,
+          project: phases[m.phase].project
+        };
+      }
+
+
+      const road = document.getElementById("road");
+      let roadProgress = null, layoutPts = [], lastW = 0;
+      function seg(pts){ let d=`M ${pts[0].x} ${pts[0].y}`; for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],my=(a.y+b.y)/2; d+=` C ${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`;} return d; }
+      function renderRoad(){
+        const W = road.clientWidth || 1000; lastW = W;
+        const compact = W < 720;
+        road.classList.toggle("compact", compact);
+        const center = compact ? 50 : W/2, amp = compact ? 20 : Math.min(140, W*.13);
+        const step = compact ? 88 : 110, gap = compact ? 160 : 190, labelX = compact ? 104 : 0;
+        let y = 0, k = 0, html = "", mi = 0; const pts = [{x:center,y:10}];
+        phases.forEach((phase, pi) => {
+          y += gap;
+          const side = pi % 2 === 0 ? "left" : "right";
+          const hx = compact ? labelX : (side === "left" ? center-amp-80 : center+amp+80);
+          const hy = y - gap + (compact ? 4 : 14);
+          const style = compact ? `left:${hx}px;right:12px` : side === "left" ? `right:${W-hx}px` : `left:${hx}px`;
+          const items = milestones.filter(m => m.phase === pi);
+          const done = items.filter(m => completed.has(m.id)).length;
+          html += `<div class="road-phase ${compact?"":side}" id="phase-${pi+1}" style="top:${hy}px;${style};--phase:${accentByIndex[pi]}"><div class="phase-kicker">Phase ${String(pi+1).padStart(2,"0")} · <span data-phase-count="${pi}">${done}/${items.length}</span></div><h2>${phase.title}</h2><p>${phase.topics.length} topics · 1 project</p></div>`;
+          items.forEach(m => {
+            const s = k++ % 2 === 0 ? "left" : "right";
+            const x = center + (s === "left" ? -amp : amp);
+            pts.push({x, y});
+            const lab = compact ? `left:calc(${labelX - x}px + 50%);width:${W - labelX - 12}px;text-align:left` : s === "left" ? `left:auto;right:calc(100% + 18px);text-align:right` : `left:calc(100% + 18px);text-align:left`;
+            html += `<button type="button" class="milestone ${m.type==="project"?"project":""} ${completed.has(m.id)?"completed":""}" data-id="${m.id}" style="left:${x}px;top:${y}px;--accent:${accentByIndex[pi]}" aria-label="${m.title}"><span class="node-ring"><span>${m.type==="project"?"◆":String(m.number).padStart(2,"0")}</span></span><span class="node-label" style="${lab}"><strong>${m.title}</strong><small>${m.type==="project"?"Project checkpoint":phase.short}</small></span></button>`;
+            y += step;
+          });
+        });
+        const dest = {x:center, y:y + (compact ? 70 : 110)}; pts.push(dest); layoutPts = pts;
+        const H = dest.y + (compact ? 170 : 210);
+        road.style.height = H + "px";
+        const d = seg(pts);
+        const dStyle = compact ? `left:${dest.x}px;top:${dest.y}px` : `left:${dest.x}px;top:${dest.y}px`;
+        road.innerHTML = `<svg class="road-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><path class="road-edge" d="${d}" aria-hidden="true"></path><path class="road-base" d="${d}" aria-hidden="true"></path><path class="road-progress" id="roadProgress" d="" aria-hidden="true"></path><path class="road-center" d="${d}" aria-hidden="true"></path></svg>` + html +
+          `<button type="button" class="destination ${compact?"compact":""}" data-id="professional-ai-engineer" style="${dStyle}" aria-label="Professional AI Engineer, final destination"><div class="destination-core"><span aria-hidden="true">AI</span></div><div class="dest-text"><h2>Professional AI Engineer</h2><p>Final destination</p></div></button>`;
+        roadProgress = document.getElementById("roadProgress");
+        road.querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => openPanel(b.dataset.id)));
+      }
+      renderRoad();
+      function renderMobile() {
+        const mobile = document.getElementById("mobileRoad");
+        mobile.innerHTML = phases.map((phase, pi) => {
+          const phaseMilestones = milestones.filter(m => m.phase === pi);
+          return `<section class="mobile-phase" id="mobile-phase-${pi + 1}" style="--phase:${accentByIndex[pi]}">
+            <div class="mobile-phase-head"><div><span>Phase ${String(pi + 1).padStart(2, "0")}</span><h2>${phase.title}</h2></div></div>
+            <div class="mobile-list">${phaseMilestones.map(m => `
+              <button type="button" class="mobile-milestone ${m.type === "project" ? "project" : ""} ${completed.has(m.id) ? "completed" : ""}" data-id="${m.id}">
+                <span class="mobile-node"><span>${m.type === "project" ? "◆" : String(m.number).padStart(2, "0")}</span></span>
+                <span><strong>${m.title}</strong><small>${m.type === "project" ? "Project checkpoint" : phase.short}</small></span>
+                <span class="mobile-arrow" aria-hidden="true">›</span>
+              </button>`).join("")}</div>
+          </section>`;
+        }).join("") + `<section class="mobile-phase"><div class="mobile-phase-head"><div><span>Destination</span><h2>Professional AI Engineer</h2></div></div><div class="mobile-list"><button type="button" class="mobile-milestone project" data-id="professional-ai-engineer" style="--phase:${accentByIndex[7]}"><span class="mobile-node"><span>AI</span></span><span><strong>Capstone complete</strong><small>Build and deploy a complete AI-powered product</small></span><span class="mobile-arrow" aria-hidden="true">›</span></button></div></section>`;
+        mobile.querySelectorAll("[data-id]").forEach(button => button.addEventListener("click", () => openPanel(button.dataset.id)));
+      }
+
+      const phaseJump = document.getElementById("phaseJump");
+      phaseJump.innerHTML = phases.map((phase, i) => `<button type="button" data-phase="${i + 1}" aria-label="Jump to ${phase.title}">${String(i + 1).padStart(2, "0")}</button>`).join("");
+      phaseJump.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
+        const i = Number(button.dataset.phase) - 1;
+        const target = document.getElementById(`phase-${i + 1}`);
+        target?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      }));
+
+      function updateProgress() {
+        const learningMilestones = milestones.filter(m => m.type !== "destination");
+        const completedCount = learningMilestones.filter(m => completed.has(m.id)).length;
+        const percent = learningMilestones.length ? Math.round(completedCount / learningMilestones.length * 100) : 0;
+        document.getElementById("completedStat").textContent = completedCount;
+        document.getElementById("percentStat").textContent = `${percent}%`;
+        document.getElementById("remainingStat").textContent = learningMilestones.length - completedCount;
+        document.getElementById("overallBar").style.width = `${percent}%`;
+
+        let currentPhase = 0;
+        for (let pi = 0; pi < phases.length; pi++) {
+          const items = milestones.filter(m => m.phase === pi && m.type !== "destination");
+          if (items.some(m => !completed.has(m.id))) { currentPhase = pi; break; }
+          currentPhase = pi + 1;
+        }
+        const currentIndex = Math.min(currentPhase, phases.length - 1);
+        document.getElementById("phaseStat").textContent = String(currentIndex + 1).padStart(2, "0");
+        document.getElementById("currentLabel").textContent = phases[currentIndex].title;
+        document.querySelectorAll(".phase-jump button").forEach((button, i) => button.classList.toggle("active", i === currentIndex));
+
+        document.querySelectorAll("[data-id]").forEach(el => {
+          const m = milestones.find(item => item.id === el.dataset.id);
+          if (!m) return;
+          el.classList.toggle("completed", completed.has(m.id));
+          el.setAttribute("aria-label", `${m.title}${completed.has(m.id) ? ", completed" : ""}`);
+        });
+
+        const learn = milestones.filter(m => m.type !== "destination");
+        let reached = 0; while (reached < learn.length && completed.has(learn[reached].id)) reached++;
+        if (roadProgress) roadProgress.setAttribute("d", reached ? seg(layoutPts.slice(0, reached + 1 + (reached === learn.length ? 1 : 0))) : "");
+        phases.forEach((_, pi) => { const items = milestones.filter(m => m.phase === pi); const el = document.querySelector(`[data-phase-count="${pi}"]`); if (el) el.textContent = `${items.filter(m => completed.has(m.id)).length}/${items.length}`; });
+      }
+
+      const detailPanel = document.getElementById("detailPanel");
+      const detailBackdrop = document.getElementById("detailBackdrop");
+      const detailBody = document.getElementById("detailBody");
+      const detailIndex = document.getElementById("detailIndex");
+      let activeId = null;
+      let pageScrollY = 0;
+
+      function openPanel(id) {
+        const m = milestones.find(item => item.id === id);
+        if (!m) return;
+        activeId = id;
+        const detail = getMilestoneDetail(m);
+        const accent = m.phase < 8 ? accentByIndex[m.phase] : accentByIndex[7];
+        detailPanel.style.setProperty("--detail-accent", accent);
+        detailIndex.textContent = m.type === "destination" ? "Final Destination" : m.type === "project" ? `Project · Phase ${String(m.phase + 1).padStart(2, "0")}` : `Milestone ${String(m.number).padStart(2, "0")} · Phase ${String(m.phase + 1).padStart(2, "0")}`;
+        detailBody.innerHTML = `
+          <div class="detail-type ${m.type === "project" ? "project" : ""}">${m.type === "project" ? "Project checkpoint" : m.type === "destination" ? "Capstone destination" : "Learning milestone"}</div>
+          <h2 id="detailTitle">${m.title}</h2>
+          <p class="detail-lead">${detail.explanation}</p>
+          <div class="detail-meta">
+            <div><span>Estimated time</span><strong>${detail.time}</strong></div>
+            <div><span>Learning phase</span><strong>${m.phase < 8 ? phases[m.phase].title : "Professional AI Engineer"}</strong></div>
+          </div>
+          <section class="detail-section"><h3>Why this matters</h3><p>${detail.why}</p></section>
+          <section class="detail-section"><h3>Learning objectives</h3><ul>${detail.objectives.map(item => `<li>${item}</li>`).join("")}</ul></section>
+          <section class="detail-section"><h3>${m.type === "project" ? "Skills required" : "Topics to understand"}</h3><ul>${detail.understand.map(item => `<li>${item}</li>`).join("")}</ul></section>
+          <section class="detail-section"><h3>${m.type === "project" ? "Implementation tasks" : "Practical exercises"}</h3><ul>${detail.exercises.map(item => `<li>${item}</li>`).join("")}</ul></section>
+          <section class="detail-section"><h3>Recommended resources</h3><div class="resource-list">${resources.slice(m.phase % 5, m.phase % 5 + 3).map(r => `<a href="https://${r[1]}" target="_blank" rel="noopener noreferrer"><span>${r[0]}</span><span>↗</span></a>`).join("")}</div></section>
+          ${detail.project ? `<section class="detail-section"><h3>${m.type === "project" ? "Expected outcome" : "Related project"}</h3><p>${detail.project}</p></section>` : ""}
+          ${detail.deliverables ? `<section class="detail-section"><h3>Deliverables</h3><ul>${detail.deliverables.map(item => `<li>${item}</li>`).join("")}</ul></section>` : ""}
+          <section class="detail-section"><h3>Completion criteria</h3><p>${detail.criteria}</p></section>
+          <div class="completion-box"><strong>${completed.has(id) ? "Milestone completed" : "Ready to complete?"}</strong><button type="button" class="complete-btn ${completed.has(id) ? "undo" : ""}" id="completeBtn">${completed.has(id) ? "Undo completion" : "Mark milestone complete"}</button></div>`;
+        detailBody.querySelector("#completeBtn").addEventListener("click", toggleCompletion);
+        detailPanel.scrollTop = 0;
+
+        detailPanel.classList.add("open");
+        detailBackdrop.classList.add("open");
+        detailPanel.setAttribute("aria-hidden", "false");
+        detailBackdrop.setAttribute("aria-hidden", "false");
+        if (!document.body.classList.contains("panel-open")) {
+          pageScrollY = window.scrollY;
+          document.body.style.top = `-${pageScrollY}px`;
+          document.body.classList.add("panel-open");
+        }
+        document.getElementById("closePanel").focus();
+      }
+
+      function closePanel() {
+        detailPanel.classList.remove("open");
+        detailBackdrop.classList.remove("open");
+        detailPanel.setAttribute("aria-hidden", "true");
+        detailBackdrop.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("panel-open");
+        document.body.style.top = "";
+        window.scrollTo(0, pageScrollY);
+        document.querySelector(`[data-id="${activeId}"]`)?.focus({ preventScroll: true });
+        activeId = null;
+      }
+
+      function toggleCompletion() {
+        if (!activeId) return;
+        if (completed.has(activeId)) completed.delete(activeId);
+        else completed.add(activeId);
+        saveProgress();
+        updateProgress();
+        openPanel(activeId);
+      }
+
+      document.getElementById("closePanel").addEventListener("click", closePanel);
+      detailBackdrop.addEventListener("click", closePanel);
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && detailPanel.classList.contains("open")) closePanel();
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          const visibleNodes = [...document.querySelectorAll('.milestone, .destination')].filter(el => el.offsetParent !== null);
+          if (!visibleNodes.length) return;
+          const active = document.activeElement;
+          const index = visibleNodes.indexOf(active);
+          if (index < 0 && (event.key === "ArrowRight" || event.key === "ArrowLeft")) { visibleNodes[0].focus(); return; }
+          const next = event.key === "ArrowRight" ? Math.min(index + 1, visibleNodes.length - 1) : Math.max(index - 1, 0);
+          visibleNodes[next].focus();
+        }
+      });
+
+      updateProgress();
+      window.addEventListener("resize", () => { if (road.clientWidth !== lastW) { renderRoad(); updateProgress(); } });
+    })();
+  </script>
+</body>
+</html>

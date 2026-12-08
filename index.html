@@ -962,6 +962,7 @@ a.card:focus-visible { outline-offset: 4px; }
         <li><a class="nav-dropdown-link" href="ai-machine-learning/"><i data-lucide="brain-circuit" aria-hidden="true"></i><span class="nav-dropdown-copy"><strong>AI &amp; Machine Learning</strong><small>Explore artificial intelligence and machine learning.</small></span></a></li>
         <li><a class="nav-dropdown-link" href="architecture/index.html"><i data-lucide="boxes" aria-hidden="true"></i><span class="nav-dropdown-copy"><strong>Architecture Library</strong><small>Understand how software systems work internally.</small></span></a></li>
         <li><a class="nav-dropdown-link" href="backend-engineer-roadmap/"><i data-lucide="workflow" aria-hidden="true"></i><span class="nav-dropdown-copy"><strong>Backend Engineer Roadmap</strong><small>Follow the backend engineering learning path.</small></span></a></li>
+        <li><a class="nav-dropdown-link" href="ai-engineer-roadmap/"><i data-lucide="brain-circuit" aria-hidden="true"></i><span class="nav-dropdown-copy"><strong>AI Engineer Roadmap</strong><small>Follow the complete path from Python to production AI.</small></span></a></li>
         <li><a class="nav-dropdown-link" href="setup-guides/index.html"><i data-lucide="wrench" aria-hidden="true"></i><span class="nav-dropdown-copy"><strong>Setup Guides</strong><small>Configure development tools and environments.</small></span></a></li>
        </ul>
       </div>
@@ -1106,13 +1107,13 @@ a.card:focus-visible { outline-offset: 4px; }
      <p class="btr-desc">Follow 12 stages from programming and networking foundations through APIs, databases, production systems and senior engineering.</p>
      <span class="btr-arrow">Explore the roadmap <i data-lucide="arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="btr-card" href="setup-guides/index.html">
-     <span class="btr-ico" aria-hidden="true"><i data-lucide="terminal"></i></span>
-     <p class="btr-label">Practical development setup</p>
-     <h3>Setup Guides</h3>
-     <p class="btr-desc">Straightforward walkthroughs to install and configure the tools you'll use in your projects.</p>
-     <span class="btr-arrow">Browse setup guides <i data-lucide="arrow-right" aria-hidden="true"></i></span>
-    </a>
+     <a class="btr-card" href="ai-engineer-roadmap/">
+      <span class="btr-ico" aria-hidden="true"><i data-lucide="brain-circuit"></i></span>
+      <p class="btr-label">Interactive guided career path</p>
+      <h3>AI Engineer Roadmap</h3>
+      <p class="btr-desc">Follow eight immersive phases from Python and machine learning through LLM engineering, AI agents, deployment and a final capstone.</p>
+      <span class="btr-arrow">Explore the AI roadmap <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+     </a>
    </div>
   </div>
  </section>
@@ -1201,6 +1202,7 @@ a.card:focus-visible { outline-offset: 4px; }
     <p class="site-footer__label">Explore</p>
     <a class="site-footer__link" href="#roadmaps">Roadmaps</a>
     <a class="site-footer__link" href="ai-machine-learning/">AI &amp; Machine Learning</a>
+    <a class="site-footer__link" href="ai-engineer-roadmap/">AI Engineer Roadmap</a>
     <a class="site-footer__link" href="architecture/index.html">Architecture</a>
     <a class="site-footer__link" href="backend-engineer-roadmap/">Backend roadmap</a>
     <a class="site-footer__link" href="setup-guides/index.html">Setup guides</a>
@@ -1266,6 +1268,10 @@ const ROADMAPS=[
 
   desc:"Trace a connected path from programming and networking fundamentals through APIs, databases, security, cloud, system design, and senior engineering.",tags:["Backend","Beginner to Senior"]},
 
+ {slug:"ai-engineer-roadmap",key:"ai-engineer-roadmap",title:"AI Engineer Roadmap",icon:"brain-circuit",rgb:"116,215,208",status:"live",levels:8,topics:65,
+
+  desc:"Follow an interactive path from Python and data foundations through machine learning, deep learning, LLMs, agents, deployment, and a final capstone.",tags:["AI","Machine Learning","Beginner to Professional"]},
+
  {slug:"Auth-roadmap",key:"auth",title:"Authentication & Authorization",icon:"lock-keyhole",rgb:"251,191,36",status:"live",levels:6,topics:26,
   desc:"Learn how login, permissions, sessions, and identity systems work so you can build apps that keep accounts safe.",tags:["Backend","Security","Beginner to Senior"]},
 
@@ -1299,7 +1305,7 @@ const tagsAll=["All","Live","Coming soon",...[...new Set(ROADMAPS.flatMap(r=>r.t
 
 function roadmapHref(r){return r.href||r.slug+"/"}
 
-function progress(r){try{const key=r.key||r.slug;const saved=key==="backend-engineer-roadmap"?JSON.parse(localStorage.getItem("backend-roadmap:v1")||"{}"):null;const d=key==="backend-engineer-roadmap"?Object.values(saved&&saved.status||{}).filter(status=>status==="done"):JSON.parse(localStorage.getItem(key==="protocols"?"rm:protocols:done":"rm:"+key+":t")||"[]");return r.topics?Math.min(100,Math.round(d.length/r.topics*100)):0}catch(e){return 0}}
+function progress(r){try{const key=r.key||r.slug;const saved=key==="backend-engineer-roadmap"?JSON.parse(localStorage.getItem("backend-roadmap:v1")||"{}"):null;const d=key==="backend-engineer-roadmap"?Object.values(saved&&saved.status||{}).filter(status=>status==="done"):key==="ai-engineer-roadmap"?JSON.parse(localStorage.getItem("roadmap-hub-ai-engineer-progress-v1")||"[]"):JSON.parse(localStorage.getItem(key==="protocols"?"rm:protocols:done":"rm:"+key+":t")||"[]");return r.topics?Math.min(100,Math.round(d.length/r.topics*100)):0}catch(e){return 0}}
 
 const match=r=>{
 
