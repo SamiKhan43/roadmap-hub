@@ -590,19 +590,21 @@
     (() => {
       "use strict";
 
-      const STORAGE_KEY = "roadmap-hub-ai-engineer-progress-v3";
-      const PROJECT_TASKS_KEY = "roadmap-hub-ai-engineer-project-tasks-v1";
-      const accentByIndex = ["#c8f36a", "#74d7d0", "#78a9ff", "#b79cff", "#ef91ba", "#f2ad70", "#ef8d87", "#e6cd76"];
+      const STORAGE_KEY = "roadmap-hub-ai-engineer-progress-v4";
+      const PROJECT_TASKS_KEY = "roadmap-hub-ai-engineer-project-tasks-v2";
+      const accentByIndex = ["#c8f36a", "#74d7d0", "#78a9ff", "#b79cff", "#ef91ba", "#f2ad70", "#ef8d87", "#e6cd76", "#86b7e8", "#c5a6ef"];
 
       const phases = [
         { title: "Software Engineering Foundations", short: "Software", topics: ["Python fundamentals", "Data structures", "Functions and OOP", "Git and GitHub", "Virtual environments", "Basic problem solving"], project: "Python API Starter" },
-        { title: "AI and LLM Foundations", short: "AI Basics", topics: ["Probability and statistics", "Linear algebra", "Neural networks", "LLM fundamentals", "Tokenization", "Attention mechanisms", "Transformer architecture", "Hugging Face"], project: "LLM Foundations Lab" },
+        { title: "Mathematics and Data Foundations", short: "Math & Data", topics: ["Probability and statistics", "Linear algebra", "Calculus fundamentals", "NumPy", "Pandas", "Data visualization"], project: "Data Analysis Notebook" },
+        { title: "Machine Learning Foundations", short: "Machine Learning", topics: ["What is Machine Learning?", "The machine learning workflow", "Supervised learning", "Unsupervised learning", "Regression", "Classification", "Decision trees", "Random forests", "Feature engineering and preprocessing", "Training, validation and test sets", "Overfitting and regularization", "Model evaluation metrics", "Scikit-learn pipelines"], project: "ML Prediction Pipeline" },
+        { title: "Deep Learning and LLM Foundations", short: "Deep Learning", topics: ["Neural networks", "Activation functions", "Loss functions", "Gradient descent", "Backpropagation", "PyTorch", "Training and optimization", "LLM fundamentals", "Tokenization", "Embeddings", "Attention mechanisms", "Transformer architecture", "Hugging Face"], project: "Deep Learning and LLM Lab" },
         { title: "Building LLM Applications", short: "LLM Apps", topics: ["Model selection and routing", "Prompt engineering", "System prompts", "Context management", "Structured outputs", "LLM APIs"], project: "LLM Application" },
-        { title: "Retrieval-Augmented Generation", short: "RAG", topics: ["Embeddings", "Vector databases", "Retrieval-Augmented Generation", "Hybrid search and reranking"], project: "Document Intelligence with RAG" },
-        { title: "AI Agents and Workflows", short: "Agents", topics: ["Tool calling", "MCP fundamentals", "Agent architectures", "Workflow orchestration", "Memory concepts", "Multi-step reasoning workflows"], project: "Tool-Using AI Workflow" },
-        { title: "Evaluation, Reliability and Safety", short: "Quality", topics: ["LLM evaluation fundamentals", "Agent evaluation", "Evaluation pipelines", "Safety and guardrails"], project: "AI Quality and Safety Test Suite" },
-        { title: "Production AI Engineering", short: "Production", topics: ["FastAPI", "Backend integration", "Docker", "Cloud deployment", "CI/CD fundamentals", "AI observability", "Cost and latency optimization"], project: "Production AI Service" },
-        { title: "Advanced Topics and Capstone", short: "Advanced", topics: ["Fine-tuning pretrained models", "Multimodal AI", "Inference optimization"], project: "Capstone AI Product" }
+        { title: "RAG and Knowledge Systems", short: "RAG", topics: ["Document ingestion", "Chunking strategies", "Embeddings for retrieval", "Vector databases", "Retrieval-Augmented Generation", "Hybrid search and reranking", "RAG evaluation and citations"], project: "Document Intelligence with RAG" },
+        { title: "AI Agents and Workflows", short: "Agents", topics: ["Tool calling", "MCP fundamentals", "Agent architectures", "Workflow orchestration", "Memory concepts", "Multi-step reasoning workflows", "Human approval and handoffs"], project: "Tool-Using AI Workflow" },
+        { title: "Evaluation, Reliability and AI Safety", short: "Quality & Safety", topics: ["LLM evaluation fundamentals", "RAG evaluation", "Agent evaluation", "Evaluation pipelines", "Safety and guardrails", "Prompt injection and data privacy"], project: "AI Quality and Safety Test Suite" },
+        { title: "Production AI Engineering", short: "Production", topics: ["FastAPI", "Backend integration", "Databases and persistence", "Docker", "Cloud deployment", "CI/CD fundamentals", "AI observability", "Cost and latency optimization"], project: "Production AI Service" },
+        { title: "Advanced Topics and Capstone", short: "Advanced", topics: ["Fine-tuning pretrained models", "Parameter-efficient fine-tuning with LoRA", "Multimodal AI", "Inference optimization"], project: "Capstone AI Product" }
       ];
 
       const resources = [
@@ -678,6 +680,24 @@
         "AI observability": ["Trace model calls, retrieval, tool execution, latency, token usage, and errors across an AI request.", "AI applications need traces to debug failures and improve quality.", ["Traces and spans", "Prompt and response logging", "Latency and cost metrics", "Privacy-aware monitoring"]],
         "Multimodal AI": ["Build applications that accept or produce multiple modalities, such as text, images, and audio.", "Useful AI products often need to understand documents, screenshots, speech, and other media—not just text.", ["Image inputs and vision", "Audio input and output", "Mixed-modality prompts", "Evaluation and modality limits"]],
         "Inference optimization": ["Improve serving efficiency while preserving the quality required by the application.", "Production systems balance throughput, latency, memory use, and output quality.", ["Streaming and batching", "Caching", "Quantization concepts", "Load and latency measurement"]],
+
+        "What is Machine Learning?": ["Understand how systems learn patterns from examples and use those patterns to make predictions or decisions.", "This is the conceptual foundation for choosing, training, and evaluating models rather than treating them as black boxes.", ["Data, features, and labels", "Training versus inference", "Types of learning", "Generalization"]],
+        "The machine learning workflow": ["Follow the full path from defining a problem and preparing data to training, evaluating, and improving a model.", "A repeatable workflow prevents data leakage and makes model results trustworthy.", ["Problem framing", "Data collection and inspection", "Baseline model", "Evaluation and iteration"]],
+        "Training, validation and test sets": ["Separate data so model fitting, model selection, and final evaluation use different evidence.", "Careful splitting gives a more honest estimate of how a model performs on unseen examples.", ["Training set", "Validation set", "Test set", "Data leakage"]],
+        "Overfitting and regularization": ["Recognize when a model memorizes training examples and use suitable techniques to improve generalization.", "Generalization matters more than a perfect score on examples the model has already seen.", ["Underfitting and overfitting", "Model complexity", "L1 and L2 regularization", "Cross-validation"]],
+        "Model evaluation metrics": ["Choose metrics that match the prediction task and the cost of different errors.", "Accuracy alone can be misleading, especially with imbalanced classes or unequal error costs.", ["MAE and RMSE", "Precision and recall", "F1 and ROC-AUC", "Confusion matrix"]],
+        "Scikit-learn pipelines": ["Combine preprocessing and model steps into a repeatable estimator that can be trained and evaluated safely.", "Pipelines reduce leakage and make experiments easier to reproduce and deploy.", ["Estimators and transformers", "ColumnTransformer", "Pipeline", "Cross-validation"]],
+        "Loss functions": ["Understand how a model's predictions are compared with target values during training.", "The loss defines what the learning process is trying to improve.", ["Regression loss", "Cross-entropy", "Loss landscapes", "Task-specific objectives"]],
+        "Gradient descent": ["Understand how parameters are updated by following gradients that reduce a loss function.", "Gradient-based optimization is central to training neural networks.", ["Learning rate", "Batch and mini-batch updates", "Gradient direction", "Convergence"]],
+        "Document ingestion": ["Load documents from files or sources, extract useful text, and preserve metadata for later retrieval.", "RAG quality begins with reliable source ingestion and traceable metadata.", ["File parsing", "Metadata extraction", "Deduplication", "Ingestion errors"]],
+        "Chunking strategies": ["Split documents into useful passages while preserving enough context for retrieval.", "Chunk size and overlap affect retrieval relevance, context quality, and cost.", ["Fixed-size chunks", "Semantic boundaries", "Overlap", "Parent-child chunks"]],
+        "Embeddings for retrieval": ["Choose and use embedding models to represent document passages and queries in a shared vector space.", "Embedding quality and model choice directly affect which evidence a RAG system can retrieve.", ["Embedding models", "Query-document compatibility", "Similarity measures", "Embedding evaluation"]],
+        "RAG evaluation and citations": ["Measure whether retrieval finds relevant evidence and whether generated answers accurately cite it.", "A RAG demo can sound convincing while retrieving irrelevant passages or citing unsupported claims.", ["Recall@k and precision@k", "Faithfulness", "Answer relevance", "Citation verification"]],
+        "Human approval and handoffs": ["Design checkpoints where a person reviews, approves, or takes over before an agent performs sensitive or uncertain work.", "Human oversight keeps automation bounded and makes failures easier to recover from.", ["Approval gates", "Escalation rules", "Audit trails", "Resume and cancellation"]],
+        "RAG evaluation": ["Evaluate retrieval relevance, answer grounding, completeness, and citation correctness with representative test cases.", "RAG systems have separate retrieval and generation failure modes that need separate measurements.", ["Retrieval recall", "Context precision", "Faithfulness", "Citation checks"]],
+        "Prompt injection and data privacy": ["Identify untrusted instructions and protect sensitive information across prompts, retrieved content, tools, and logs.", "AI applications process user-controlled content and need security boundaries beyond prompt wording.", ["Untrusted input", "Indirect prompt injection", "Least privilege", "Data minimization"]],
+        "Databases and persistence": ["Store application data, user state, conversation records, and job metadata with clear lifecycle and access rules.", "Production AI products need reliable persistence around model calls, not just the model API itself.", ["Relational data modeling", "Transactions", "Migrations", "Retention and access control"]],
+        "Parameter-efficient fine-tuning with LoRA": ["Adapt pretrained models by training a small number of additional parameters instead of updating every model weight.", "Parameter-efficient methods can make adaptation more practical when prompting alone is insufficient.", ["Low-rank adapters", "Training data quality", "Adapter management", "Evaluation before and after tuning"]
       };
       const topicResources = {
   "Python fundamentals": {
@@ -1710,9 +1730,25 @@
     "project": {"title":"Inference performance report","objective":"Measure a small model-serving workflow before and after one optimization such as batching, caching, or quantization.","outcome":"A reproducible report comparing latency, throughput, resource use, and output quality."}
   },
 };
-      function renderTopicResources(topic) {
-        const r = topicResources[topic];
-        if (!r) return "";
+      function renderTopicResources(topic, phaseIndex) {
+        const docByPhase = [
+          ["Python Tutorial", "https://docs.python.org/3/tutorial/"],
+          ["NumPy and Pandas tutorials", "https://pandas.pydata.org/docs/getting_started/intro_tutorials/"],
+          ["Scikit-learn User Guide", "https://scikit-learn.org/stable/user_guide.html"],
+          ["PyTorch and Hugging Face tutorials", "https://pytorch.org/tutorials/"],
+          ["Model API guides", "https://platform.openai.com/docs/guides"],
+          ["LlamaIndex RAG documentation", "https://docs.llamaindex.ai/"],
+          ["LangGraph documentation", "https://docs.langchain.com/oss/python/langgraph/overview"],
+          ["OpenAI evaluation and safety guides", "https://platform.openai.com/docs/guides/evals"],
+          ["FastAPI documentation", "https://fastapi.tiangolo.com/tutorial/"],
+          ["Hugging Face PEFT documentation", "https://huggingface.co/docs/peft/index"]
+        ];
+        const fallbackDoc = docByPhase[phaseIndex] || docByPhase[4];
+        const r = topicResources[topic] || {
+          video: { title: `${topic}: concepts and practical tutorial`, creator: "YouTube learning search", url: `https://www.youtube.com/results?search_query=${encodeURIComponent(topic + " tutorial")}` },
+          guide: { title: fallbackDoc[0], label: "Official documentation", url: fallbackDoc[1] },
+          project: { title: `${topic} mini exercise`, objective: `Build a small, focused example that demonstrates ${topic.toLowerCase()} using the tools from this phase. Include at least one realistic input and test an edge case.`, outcome: "A runnable example, a short explanation of the result, and notes about one limitation or trade-off." }
+        };
         return `
           <div class="topic-resource-grid">
             <article class="topic-resource">
@@ -1742,10 +1778,12 @@
       }
 
       const projectDetails = {
-        "Python API Starter": ["Build a small Python service that solves a clear problem and exposes it through a documented API.", ["Python", "Functions and classes", "Git", "Testing", "FastAPI basics"], "A tested API with clear setup instructions and a useful README.", ["Choose a small problem", "Design the data flow", "Implement and test the service", "Document how to run it"]],
-        "LLM Foundations Lab": ["Explore how language models process text and generate responses, then compare model behavior with a small repeatable set of prompts.", ["Tokens", "Context windows", "Embeddings", "Attention", "Transformer architecture"], "A small notebook or application that explains the LLM request-to-response flow.", ["Inspect tokenization", "Compare prompt and context changes", "Use a pretrained model", "Write down limitations and observations"]],
+        "Python API Starter": ["Build a small Python service that solves a clear problem and exposes it through a documented API.", ["Python", "Functions and classes", "Git", "Testing", "API basics"], "A tested API with clear setup instructions and a useful README.", ["Choose a small problem", "Design the data flow", "Implement and test the service", "Document how to run it"]],
+        "Data Analysis Notebook": ["Explore a real dataset, clean it, calculate descriptive statistics, and communicate patterns with clear visualizations.", ["NumPy", "Pandas", "Missing values", "Descriptive statistics", "Data visualization"], "A reproducible notebook with a cleaned dataset, charts, and evidence-based findings.", ["Choose a small public dataset", "Inspect and clean the data", "Calculate summary statistics", "Create and explain useful charts"]],
+        "ML Prediction Pipeline": ["Build a complete classical machine-learning workflow using Scikit-learn, from raw data to evaluated predictions.", ["Features and labels", "Train/validation/test split", "Preprocessing pipelines", "Regression or classification", "Evaluation metrics"], "A reproducible ML project with a baseline, trained model, evaluation report, and documented limitations.", ["Choose a suitable public dataset", "Create a baseline and split the data", "Build preprocessing and model pipelines", "Evaluate on held-out data and explain errors"]],
+        "Deep Learning and LLM Lab": ["Explore how neural networks learn and how transformer-based language models process and generate text, using small experiments and pretrained models.", ["Tensors and gradients", "Neural network layers", "Loss and optimization", "Tokenization", "Attention and transformers"], "A notebook or small application demonstrating a training loop and an inspectable pretrained-model workflow.", ["Build a tiny neural network with PyTorch", "Track loss during training", "Inspect tokens and embeddings", "Run a pretrained transformer and document its limits"]],
         "LLM Application": ["Build a useful application on top of an existing model API, with validated outputs and clear error handling.", ["Prompt design", "Structured outputs", "Model APIs", "Streaming", "Validation"], "A working LLM-powered feature exposed through a clean interface or API.", ["Define one user task", "Connect a model API", "Validate the response", "Handle timeouts and errors"]],
-        "Document Intelligence with RAG": ["Build a document assistant that retrieves relevant passages and answers with citations instead of relying only on model memory.", ["Document ingestion", "Chunking", "Embeddings", "Vector search", "Retrieval evaluation"], "A RAG application that cites source passages and can say when the documents do not contain an answer.", ["Load and split documents", "Index and retrieve passages", "Generate grounded answers", "Test retrieval and answer quality"]],
+        "Document Intelligence with RAG": ["Build a document assistant that retrieves relevant passages and answers with citations instead of relying only on model memory.", ["Document ingestion", "Chunking", "Embeddings", "Vector search", "Hybrid retrieval", "Evaluation"], "A RAG application that cites source passages and can say when the documents do not contain an answer.", ["Load and split documents", "Index and retrieve passages", "Generate grounded answers", "Measure retrieval and answer quality"]],
         "Tool-Using AI Workflow": ["Build a bounded AI workflow that calls a small set of typed tools and verifies the result before returning it.", ["Tool schemas", "Execution loops", "Workflow orchestration", "State", "Human approval"], "A tool-using assistant with visible steps, validation, and safe stop conditions.", ["Choose a narrow task", "Define tools and permissions", "Implement the workflow", "Test tool errors and edge cases"]],
         "AI Quality and Safety Test Suite": ["Create repeatable tests that measure an AI application's quality, security boundaries, and failure behavior.", ["Golden test sets", "Evaluation metrics", "Regression tests", "Prompt injection awareness", "Guardrails"], "A report that shows where the application succeeds, fails, and needs improvement.", ["Write representative test cases", "Define success criteria", "Run quality and safety checks", "Document and fix failures"]],
         "Production AI Service": ["Turn an AI feature into a maintainable service with an API, persistence, deployment, monitoring, and cost controls.", ["FastAPI", "PostgreSQL", "Docker", "CI/CD", "Logging and monitoring"], "A deployed service with tests, operational logs, and documented limitations.", ["Design the service architecture", "Integrate model and data services", "Containerize and deploy", "Monitor latency, errors, and usage"]],
@@ -1755,51 +1793,63 @@
       const phaseQuizzes = [
         [
           { q: "Which Python structure is best for looking up a value by a unique key?", options: ["List", "Dictionary", "Tuple", "String"], answer: 1, why: "A dictionary maps keys to values and is designed for keyed lookup." },
-          { q: "What is the main purpose of a virtual environment?", options: ["Make Python run without an interpreter", "Keep project dependencies isolated", "Automatically deploy an application", "Replace Git"], answer: 1, why: "A virtual environment isolates a project's installed packages from other projects." },
+          { q: "What is the main purpose of a virtual environment?", options: ["Make Python run without an interpreter", "Keep project dependencies isolated", "Automatically deploy an application", "Replace Git"], answer: 1, why: "A virtual environment isolates a project's installed packages." },
           { q: "What does a Git commit represent?", options: ["A saved snapshot of tracked changes", "A deployed website", "A Python package", "A database backup"], answer: 0, why: "A commit records a versioned snapshot of the repository." },
-          { q: "Why split a program into functions?", options: ["To remove the need for testing", "To make every variable global", "To organize reusable units of behavior", "To make code execute in parallel"], answer: 2, why: "Functions give code clear responsibilities and make it easier to reuse and test." }
+          { q: "Why split a program into functions?", options: ["Remove testing", "Make every variable global", "Organize reusable units of behavior", "Force parallel execution"], answer: 2, why: "Functions make code easier to reuse, understand, and test." }
         ],
         [
-          { q: "What does a tokenizer do before text enters a language model?", options: ["Converts text into token IDs", "Deploys the model", "Stores data in SQL", "Measures network latency"], answer: 0, why: "Tokenizers split input into tokens and map them to numerical IDs." },
-          { q: "What is the key idea behind attention?", options: ["Every token is ignored equally", "The model weighs relevant information from other tokens", "The model permanently stores every conversation", "It replaces all training data"], answer: 1, why: "Attention lets a model calculate how strongly different tokens should influence one another." },
-          { q: "What is an embedding?", options: ["A database password", "A compressed image file", "A vector representation of information", "A system prompt"], answer: 2, why: "Embeddings represent items as vectors so similarity and relationships can be calculated." },
-          { q: "Why learn the transformer architecture?", options: ["To understand the basic design behind many modern LLMs", "To avoid writing application code", "To guarantee every answer is correct", "To replace APIs with spreadsheets"], answer: 0, why: "Transformers are the architecture behind many widely used language models." }
+          { q: "What does standard deviation describe?", options: ["The middle value", "How spread out values are around the mean", "The most frequent value", "The number of columns"], answer: 1, why: "Standard deviation measures the typical spread of values around the mean." },
+          { q: "What does a dot product help calculate?", options: ["A relationship between two vectors", "A database index", "A missing CSV value", "A model's accuracy directly"], answer: 0, why: "The dot product combines corresponding vector values and is used in projections and similarity calculations." },
+          { q: "Why use NumPy arrays?", options: ["To replace all Python code", "For efficient numerical operations and vectorization", "To host an API", "To store passwords"], answer: 1, why: "NumPy provides efficient array operations that are foundational to scientific Python." },
+          { q: "Why inspect missing values before modeling?", options: ["They always mean the row is useless", "They can affect preprocessing and model behavior", "They improve every model", "They are automatically harmless"], answer: 1, why: "Missing data needs deliberate handling; blindly ignoring it can distort results." }
         ],
         [
-          { q: "What is model routing?", options: ["Sending every request to the same model", "Selecting a model based on task requirements", "Moving a model's files between folders", "Converting prompts into SQL"], answer: 1, why: "Routing chooses a suitable model using factors such as quality, cost, and latency." },
-          { q: "What belongs in a system prompt?", options: ["Stable instructions and behavior boundaries", "A user's private API key", "The entire database backup", "Only the model's price"], answer: 0, why: "System prompts define durable instructions and constraints for the assistant." },
-          { q: "Why use structured outputs?", options: ["To make responses longer", "To remove input validation", "To receive data in a predictable schema", "To make model responses deterministic"], answer: 2, why: "Schemas make model output easier to validate and safely use in application code." },
-          { q: "What is context management concerned with?", options: ["Managing the information and token budget sent to the model", "Changing a user's browser theme", "Training a model from scratch", "Replacing application logs"], answer: 0, why: "Context management decides what conversation, instructions, and retrieved information fit into a request." }
+          { q: "What is the main difference between supervised and unsupervised learning?", options: ["Supervised learning uses labeled examples; unsupervised learning looks for structure without labels", "Supervised learning never uses data", "Unsupervised learning always predicts prices", "There is no difference"], answer: 0, why: "The key distinction is whether training examples include target labels." },
+          { q: "Which task is regression designed for?", options: ["Predicting a continuous value", "Grouping documents without labels", "Generating an image", "Sorting files"], answer: 0, why: "Regression predicts numeric quantities such as prices or demand." },
+          { q: "Why keep a test set separate until final evaluation?", options: ["To make training faster", "To estimate performance on unseen data", "To tune every hyperparameter against it", "To increase the number of features"], answer: 1, why: "Repeatedly using test data for tuning leaks information and makes the final score over-optimistic." },
+          { q: "What is overfitting?", options: ["A model performs well on training data but poorly on unseen data", "A model has no parameters", "A dataset has no labels", "A model always predicts the mean"], answer: 0, why: "Overfitting occurs when a model learns training-specific patterns that do not generalize." }
         ],
         [
-          { q: "What is the purpose of embeddings in a RAG system?", options: ["To encrypt user accounts", "To represent content as vectors for similarity search", "To run a web server", "To replace source documents"], answer: 1, why: "Embeddings allow semantically similar content to be retrieved using vector similarity." },
-          { q: "What does a vector database help with?", options: ["Storing and searching vector representations", "Compiling Python", "Rendering HTML", "Managing Git branches"], answer: 0, why: "Vector databases index embeddings and retrieve nearby vectors efficiently." },
-          { q: "Why combine keyword and vector search?", options: ["To avoid evaluating retrieval", "To guarantee perfect answers", "To capture both exact terms and semantic similarity", "To remove the need for documents"], answer: 2, why: "Hybrid search can combine exact lexical matching with semantic retrieval." },
-          { q: "What makes an answer grounded in RAG?", options: ["It is always very confident", "It is supported by retrieved source material", "It contains no citations", "It ignores retrieval results"], answer: 1, why: "Grounded answers use retrieved evidence and should identify when evidence is insufficient." }
+          { q: "What does backpropagation calculate?", options: ["Gradients used to update model parameters", "The number of rows in a dataset", "The API response time", "A vector database index"], answer: 0, why: "Backpropagation applies the chain rule to calculate gradients through a neural network." },
+          { q: "What is the purpose of a loss function?", options: ["Measure how far predictions are from target values", "Store model weights", "Split a dataset", "Convert text into tokens"], answer: 0, why: "A loss function gives training an objective to minimize." },
+          { q: "What does a tokenizer do?", options: ["Converts text into token IDs", "Deploys a model", "Stores SQL rows", "Measures GPU temperature"], answer: 0, why: "Tokenizers split text into tokens and map them to numerical IDs." },
+          { q: "What is the key idea behind attention?", options: ["The model weighs relevant information from other tokens", "Every token is ignored equally", "It permanently stores every conversation", "It replaces training data"], answer: 0, why: "Attention lets a model calculate how strongly different tokens should influence one another." }
         ],
         [
-          { q: "What should a tool schema describe?", options: ["The tool's name, purpose, and input structure", "The user's browser history", "A model's training weights", "The whole application's CSS"], answer: 0, why: "A clear schema tells the model what the tool does and which arguments it accepts." },
-          { q: "What does MCP provide?", options: ["A programming language", "A standard way to connect AI applications with tools and context", "A replacement for databases", "A model training algorithm"], answer: 1, why: "MCP defines a common protocol for connecting applications to external tools and context sources." },
-          { q: "When is a deterministic workflow often preferable to an autonomous agent?", options: ["When steps are known and predictable", "Whenever a task has no clear goal", "When permissions should be skipped", "When results should never be checked"], answer: 0, why: "Known processes are often easier to test and control as explicit workflows." },
-          { q: "What is the purpose of agent memory?", options: ["To make every conversation public", "To keep useful state or context across steps", "To eliminate authorization", "To guarantee perfect recall"], answer: 1, why: "Memory stores selected context or state; it still needs limits, privacy controls, and retrieval." }
+          { q: "What is model routing?", options: ["Sending every request to one fixed model", "Selecting a model based on task requirements", "Moving model files between folders", "Converting prompts into SQL"], answer: 1, why: "Routing chooses a suitable model using quality, cost, latency, context, and capability." },
+          { q: "What belongs in a system prompt?", options: ["Stable instructions and behavior boundaries", "A user's private API key", "A full database backup", "Only model pricing"], answer: 0, why: "System instructions define durable behavior and constraints for the application." },
+          { q: "Why use structured outputs?", options: ["To make responses longer", "To remove validation", "To receive data in a predictable schema", "To guarantee factual accuracy"], answer: 2, why: "Schemas make output easier to validate and safely use in application code." },
+          { q: "What is context management concerned with?", options: ["Managing the information and token budget sent to the model", "Changing a browser theme", "Training from scratch", "Replacing logs"], answer: 0, why: "It controls which instructions, history, and retrieved information fit into a request." }
         ],
         [
-          { q: "Why create an evaluation dataset for an LLM application?", options: ["To replace all user feedback", "To repeatedly measure behavior on representative cases", "To make prompts secret", "To guarantee zero hallucinations"], answer: 1, why: "A stable dataset helps detect regressions and compare changes consistently." },
-          { q: "What should agent evaluation measure?", options: ["Only the final answer's length", "Only the model's name", "Task success, tool choices, and execution behavior", "The number of CSS classes"], answer: 2, why: "Agent quality includes whether it completes tasks and uses tools correctly." },
-          { q: "What is a guardrail?", options: ["A control that limits or checks system behavior", "A faster vector index", "A type of embedding", "A deployment region"], answer: 0, why: "Guardrails enforce checks and boundaries around inputs, outputs, and actions." },
-          { q: "What is a regression test used for?", options: ["To make a model larger", "To verify a change did not break previously working behavior", "To remove test cases", "To increase token usage"], answer: 1, why: "Regression tests catch behavior that used to work but breaks after a change." }
+          { q: "What is chunking in a RAG pipeline?", options: ["Splitting source content into retrievable pieces", "Encrypting model weights", "Deploying an API", "Removing all metadata"], answer: 0, why: "Chunking divides documents into passages that can be embedded and retrieved." },
+          { q: "What is the purpose of embeddings in RAG?", options: ["To represent content as vectors for similarity search", "To encrypt user accounts", "To replace source documents", "To host a web server"], answer: 0, why: "Embeddings let systems retrieve content based on semantic similarity." },
+          { q: "Why combine keyword and vector search?", options: ["To guarantee perfect answers", "To capture exact terms and semantic similarity", "To avoid evaluation", "To remove documents"], answer: 1, why: "Hybrid retrieval can combine lexical matching with semantic matching." },
+          { q: "What makes an answer grounded?", options: ["It sounds confident", "It is supported by retrieved source material", "It has no citations", "It ignores retrieval"], answer: 1, why: "Grounded answers use evidence and should acknowledge when evidence is insufficient." }
         ],
         [
-          { q: "What role does FastAPI play in an AI application?", options: ["It provides a way to expose application functionality through APIs", "It trains a foundation model", "It stores all embeddings automatically", "It replaces Docker"], answer: 0, why: "FastAPI can expose model-backed features through HTTP endpoints." },
-          { q: "Why package an application with Docker?", options: ["To make prompts more accurate", "To provide a repeatable application environment", "To replace source control", "To remove dependency management"], answer: 1, why: "Containers package code and dependencies in a consistent runtime environment." },
-          { q: "What is CI/CD used for?", options: ["Automating checks and software delivery", "Writing system prompts", "Searching vector databases", "Choosing embedding dimensions"], answer: 0, why: "CI/CD automates validation and repeatable delivery steps." },
-          { q: "What does AI observability help an engineer inspect?", options: ["Only the page background", "Model calls, traces, latency, token use, and failures", "Only Git commit messages", "The model's private training data"], answer: 1, why: "Observability provides evidence about how an AI request moved through the system and where it failed." }
+          { q: "What should a tool schema describe?", options: ["The tool's purpose and input structure", "The user's browser history", "A model's training weights", "The application's CSS"], answer: 0, why: "A clear schema tells the model what a tool does and which arguments it accepts." },
+          { q: "What does MCP provide?", options: ["A programming language", "A standard way to connect AI applications with tools and context", "A database replacement", "A training algorithm"], answer: 1, why: "MCP defines a common protocol for connecting applications to external tools and context." },
+          { q: "When is a deterministic workflow often preferable to an autonomous agent?", options: ["When steps are known and predictable", "When goals are unclear", "When permissions should be skipped", "When results should never be checked"], answer: 0, why: "Known processes are often easier to test and control as explicit workflows." },
+          { q: "Why add human approval to sensitive actions?", options: ["To remove accountability", "To keep consequential actions under appropriate human control", "To make tools invisible", "To avoid logging"], answer: 1, why: "Human approval provides a checkpoint before actions with meaningful consequences." }
         ],
         [
-          { q: "When should fine-tuning be considered?", options: ["Before defining the task", "When prompting or RAG cannot meet a measured requirement and suitable data exists", "For every simple chatbot", "Whenever an API returns an error"], answer: 1, why: "Fine-tuning is a specialized option, not the default; first measure whether simpler approaches are enough." },
-          { q: "What does multimodal mean?", options: ["A system works with more than one data modality", "A model only accepts plain text", "An application has multiple pages", "A database has multiple tables"], answer: 0, why: "Multimodal systems can work with combinations such as text, images, and audio." },
-          { q: "What is a useful goal of inference optimization?", options: ["Increase latency without measuring quality", "Balance speed, resource use, cost, and output quality", "Remove all monitoring", "Avoid testing"], answer: 1, why: "Optimization should improve serving efficiency without unacceptable quality loss." },
-          { q: "What should a capstone demonstrate?", options: ["Only a prompt in a notebook", "A complete, tested, evaluated, and documented AI product", "A list of model names", "An untested API endpoint"], answer: 1, why: "A capstone should demonstrate an end-to-end product and explain its trade-offs." }
+          { q: "Why create an evaluation dataset for an LLM application?", options: ["To replace all user feedback", "To repeatedly measure behavior on representative cases", "To make prompts longer", "To guarantee zero errors"], answer: 1, why: "A representative dataset makes quality checks repeatable and comparable." },
+          { q: "What does RAG faithfulness measure?", options: ["Whether an answer is supported by retrieved context", "How fast a database starts", "How many tools an agent has", "The size of a prompt"], answer: 0, why: "Faithfulness checks whether generated claims are grounded in the provided evidence." },
+          { q: "What is prompt injection?", options: ["An attempt to manipulate model instructions through untrusted content", "A model compression method", "A vector index", "A deployment strategy"], answer: 0, why: "Prompt injection uses untrusted input or retrieved content to try to override intended instructions." },
+          { q: "Why use regression tests after changing a prompt?", options: ["To check whether previously working behaviors have broken", "To increase token prices", "To remove monitoring", "To guarantee the model never changes"], answer: 0, why: "Regression tests detect unintended behavior changes across versions." }
+        ],
+        [
+          { q: "What is the purpose of Docker?", options: ["Package an application and its dependencies into containers", "Train a language model", "Replace source control", "Measure semantic similarity"], answer: 0, why: "Containers make application environments more consistent across development and deployment." },
+          { q: "Why use CI/CD?", options: ["Automate checks and delivery steps", "Avoid testing", "Store model prompts in RAM only", "Replace monitoring"], answer: 0, why: "CI/CD automates validation and controlled release workflows." },
+          { q: "What should AI observability capture?", options: ["Only the final answer", "Traces, latency, errors, token usage, and relevant system events", "Users' passwords", "Only server uptime"], answer: 1, why: "Useful observability connects model, retrieval, tool, and infrastructure behavior without collecting unnecessary sensitive data." },
+          { q: "Why measure latency and cost per request?", options: ["To understand operational performance and usage trade-offs", "To make answers longer", "To remove rate limits", "To replace evaluation"], answer: 0, why: "Per-request measurements help identify expensive or slow paths and guide optimization." }
+        ],
+        [
+          { q: "What is LoRA used for?", options: ["Parameter-efficient adaptation of pretrained models", "Database replication", "Text chunking", "API authentication"], answer: 0, why: "LoRA trains a small set of adapter parameters instead of updating all model weights." },
+          { q: "What does multimodal AI mean?", options: ["Working with more than one data modality, such as text and images", "Using many databases", "Running multiple servers", "Only processing spreadsheets"], answer: 0, why: "Multimodal systems can accept or produce combinations of text, images, audio, and other modalities." },
+          { q: "What should be checked after an inference optimization?", options: ["Only model file size", "Latency, throughput, resource use, and output quality", "Only the color of the interface", "Nothing if it runs"], answer: 1, why: "An optimization is useful only if its efficiency gains preserve the quality needed by the application." },
+          { q: "What makes a strong capstone?", options: ["A polished demo with no tests", "A deployed product with evaluation, documentation, and clear limitations", "A large prompt", "A copied tutorial"], answer: 1, why: "A capstone should demonstrate the full engineering lifecycle, not just a working demo." }
         ]
       ];
 
@@ -1870,7 +1920,7 @@
             number: result.length + 1
           });
         });
-        result.push({ id: "professional-ai-engineer", phase: 8, title: "Professional AI Engineer", type: "destination", number: result.length + 1 });
+        result.push({ id: "professional-ai-engineer", phase: phases.length, title: "Professional AI Engineer", type: "destination", number: result.length + 1 });
         return result;
       }
 
@@ -1991,7 +2041,7 @@
                 <span class="mobile-arrow" aria-hidden="true">›</span>
               </button>`).join("")}</div>
           </section>`;
-        }).join("") + `<section class="mobile-phase"><div class="mobile-phase-head"><div><span>Destination</span><h2>Professional AI Engineer</h2></div></div><div class="mobile-list"><button type="button" class="mobile-milestone project" data-id="professional-ai-engineer" style="--phase:${accentByIndex[7]}"><span class="mobile-node"><span>AI</span></span><span><strong>Capstone complete</strong><small>Build and deploy a complete AI-powered product</small></span><span class="mobile-arrow" aria-hidden="true">›</span></button></div></section>`;
+        }).join("") + `<section class="mobile-phase"><div class="mobile-phase-head"><div><span>Destination</span><h2>Professional AI Engineer</h2></div></div><div class="mobile-list"><button type="button" class="mobile-milestone project" data-id="professional-ai-engineer" style="--phase:${accentByIndex[accentByIndex.length - 1]}"><span class="mobile-node"><span>AI</span></span><span><strong>Capstone complete</strong><small>Build and deploy a complete AI-powered product</small></span><span class="mobile-arrow" aria-hidden="true">›</span></button></div></section>`;
         mobile.querySelectorAll("[data-id]").forEach(button => button.addEventListener("click", () => openPanel(button.dataset.id)));
       }
 
@@ -2048,7 +2098,7 @@
         if (!m) return;
         activeId = id;
         const detail = getMilestoneDetail(m);
-        const accent = m.phase < 8 ? accentByIndex[m.phase] : accentByIndex[7];
+        const accent = m.type === "destination" ? accentByIndex[accentByIndex.length - 1] : accentByIndex[m.phase];
         detailPanel.style.setProperty("--detail-accent", accent);
         detailIndex.textContent = m.type === "destination" ? "Final Destination" : m.type === "project" ? `Project · Phase ${String(m.phase + 1).padStart(2, "0")}` : `Milestone ${String(m.number).padStart(2, "0")} · Phase ${String(m.phase + 1).padStart(2, "0")}`;
         detailBody.innerHTML = `
@@ -2057,13 +2107,13 @@
           <p class="detail-lead">${detail.explanation}</p>
           <div class="detail-meta">
             <div><span>Estimated time</span><strong>${detail.time}</strong></div>
-            <div><span>Learning phase</span><strong>${m.phase < 8 ? phases[m.phase].title : "Professional AI Engineer"}</strong></div>
+            <div><span>Learning phase</span><strong>${m.type === "destination" ? "Professional AI Engineer" : phases[m.phase].title}</strong></div>
           </div>
           <section class="detail-section"><h3>Why this matters</h3><p>${detail.why}</p></section>
           <section class="detail-section"><h3>Learning objectives</h3><ul>${detail.objectives.map(item => `<li>${item}</li>`).join("")}</ul></section>
           <section class="detail-section"><h3>${m.type === "project" ? "Skills required" : "Topics to understand"}</h3><ul>${detail.understand.map(item => `<li>${item}</li>`).join("")}</ul></section>
           <section class="detail-section"><h3>${m.type === "project" ? "Project checklist" : "Practical exercises"}</h3>${m.type === "project" ? renderProjectChecklist(id, detail.exercises) : `<ul>${detail.exercises.map(item => `<li>${item}</li>`).join("")}</ul>`}</section>
-          <section class="detail-section"><h3>Learn and build</h3>${m.type === "topic" ? renderTopicResources(m.title) : `<div class="resource-list"><a href="${m.phase === 0 ? "https://docs.python.org/3/tutorial/" : m.phase === 1 ? "https://pandas.pydata.org/docs/getting_started/intro_tutorials/" : m.phase === 2 ? "https://scikit-learn.org/stable/tutorial/index.html" : m.phase === 3 ? "https://pytorch.org/tutorials/" : m.phase === 4 ? "https://huggingface.co/learn/nlp-course/" : m.phase === 5 ? "https://platform.openai.com/docs/guides/" : m.phase === 6 ? "https://huggingface.co/learn/agents-course/" : "https://fastapi.tiangolo.com/tutorial/"}" target="_blank" rel="noopener noreferrer"><span>Open phase learning resources</span><span>↗</span></a></div>`}</section>
+          <section class="detail-section"><h3>Learn and build</h3>${m.type === "topic" ? renderTopicResources(m.title, m.phase) : `<div class="resource-list"><a href="${m.phase === 0 ? "https://docs.python.org/3/tutorial/" : m.phase === 1 ? "https://pandas.pydata.org/docs/getting_started/intro_tutorials/" : m.phase === 2 ? "https://scikit-learn.org/stable/tutorial/index.html" : m.phase === 3 ? "https://pytorch.org/tutorials/" : m.phase === 4 ? "https://huggingface.co/learn/nlp-course/" : m.phase === 5 ? "https://platform.openai.com/docs/guides/" : m.phase === 6 ? "https://huggingface.co/learn/agents-course/" : "https://fastapi.tiangolo.com/tutorial/"}" target="_blank" rel="noopener noreferrer"><span>Open phase learning resources</span><span>↗</span></a></div>`}</section>
           ${detail.project ? `<section class="detail-section"><h3>${m.type === "project" ? "Expected outcome" : "Related project"}</h3><p>${detail.project}</p></section>` : ""}
           ${detail.deliverables ? `<section class="detail-section"><h3>Deliverables</h3><ul>${detail.deliverables.map(item => `<li>${item}</li>`).join("")}</ul></section>` : ""}
           <section class="detail-section"><h3>Completion criteria</h3><p>${detail.criteria}</p></section>
