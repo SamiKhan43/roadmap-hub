@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn the foundations of machine learning: learning types, regression, classification, clustering, datasets, model evaluation and common algorithms.">
+<meta name="theme-color" content="#0d0f0e">
+<title>Machine Learning Fundamentals | Roadmap Hub</title>
+<link rel="icon" type="image/svg+xml" href="../../logos/favicon.svg">
+<link rel="stylesheet" href="../../assets/tailwind-hub.css">
+<link rel="stylesheet" href="../../assets/roadmap-hub-theme.css">
+<link rel="stylesheet" href="../../assets/hub-nav.css">
+<link rel="stylesheet" href="../how-ai-works/how-ai-works.css">
+<style>
+.ml-intro{max-width:790px;margin:0 0 1.5rem;color:var(--hub-muted);line-height:1.75}
+.ml-lesson{scroll-margin-top:6rem}
+.ml-lesson h2{margin-top:3rem}
+.ml-think{margin:1.1rem 0;border:1px solid var(--hub-border);border-radius:7px;background:var(--hub-surface);padding:.85rem 1rem}
+.ml-think summary{color:var(--hub-accent);font-weight:650;cursor:pointer}
+.ml-think p{margin:.75rem 0 .1rem}
+.ml-callout{margin:1.2rem 0;border-left:3px solid var(--hub-accent);background:var(--hub-surface);padding:.8rem 1rem;color:#cbd1c5}
+.ml-next{display:flex;flex-wrap:wrap;gap:.75rem;margin:2rem 0;padding:1rem;border:1px solid var(--hub-border);border-radius:8px;background:var(--hub-surface)}
+.ml-next a{color:var(--hub-accent);text-decoration:none}
+</style>
+</head>
+<body>
+<script src="../../assets/hub-nav.js"></script>
+<a class="skip-link" href="#lesson-content">Skip to module content</a>
+<main id="hn-main" class="lesson-shell">
+<header class="lesson-hero">
+<nav class="lesson-breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Roadmap Hub</a><span>/</span><a href="../index.html">AI &amp; Machine Learning</a><span>/</span><span aria-current="page">Machine Learning Fundamentals</span></nav>
+<p class="lesson-eyebrow">Module 03 · Machine Learning Fundamentals</p>
+<h1 class="lesson-title">How machines learn from data</h1>
+<div class="lesson-meta"><span>Beginner</span><span>12 topics</span><span>Estimated study time: 2–3 hours</span><span>No coding required</span></div>
+</header>
+<p class="ml-intro">Machine learning is one of the main ways modern AI systems find patterns and make predictions. This module explains the central ideas using everyday examples. You do not need to build models or know advanced mathematics; focus on understanding what each method is for, what information it needs and where it can go wrong.</p>
+<div class="lesson-layout">
+<aside class="lesson-toc"><details open><summary>On this page</summary><nav aria-label="Module contents">
+<a href="#what-is-ml">01 · What is machine learning?</a><a href="#types">02 · Types of machine learning</a><a href="#supervised">03 · Supervised learning</a><a href="#regression">04 · Regression</a><a href="#classification">05 · Classification</a><a href="#unsupervised">06 · Unsupervised learning</a><a href="#clustering">07 · Clustering</a><a href="#datasets">08 · Training, validation and test data</a><a href="#fit">09 · Overfitting and underfitting</a><a href="#bias-variance">10 · Bias and variance</a><a href="#evaluation">11 · Evaluating a model</a><a href="#algorithms">12 · Common ML algorithms</a>
+</nav></details></aside>
+<article id="lesson-content" class="lesson-content">
+<section class="ml-lesson" id="what-is-ml">
+<h2>01. What is Machine Learning?</h2>
+<p><strong>Machine learning (ML)</strong> is a field of AI in which computers use data to learn patterns that help them make predictions or decisions. Instead of a developer writing a separate rule for every possible situation, a learning algorithm finds useful relationships in examples.</p>
+<p>Imagine building a system that estimates house prices. It receives examples containing details such as area, location and number of rooms, along with known sale prices. During training, the algorithm adjusts a model to capture relationships between those details and the prices. Later, the model can estimate the price of a house it has not seen before.</p>
+<p>Machine learning does not mean that a computer learns exactly like a person. It means that a mathematical model is adjusted using data and a learning procedure. Its usefulness depends on the quality of the examples, the task and how well it handles new situations.</p>
+<div class="ml-callout"><strong>Keep in mind:</strong> Machine learning is not magic. It learns statistical patterns from examples; it does not automatically understand the world or guarantee correct answers.</div>
+<details class="ml-think"><summary>Think about it: Why might ML be useful for spam detection?</summary><p>Spam messages change constantly and can use many different word combinations. A model can learn patterns from previously labelled messages, rather than relying only on a long list of manually written rules.</p></details>
+</section>
+<section class="ml-lesson" id="types">
+<h2>02. Types of Machine Learning</h2>
+<p>Machine learning is commonly grouped by the kind of feedback or information available during learning. The main categories are <strong>supervised learning</strong>, <strong>unsupervised learning</strong> and <strong>reinforcement learning</strong>. Semi-supervised learning combines labelled and unlabelled examples.</p>
+<ul><li><strong>Supervised learning:</strong> learns from examples that include the correct target, such as photos labelled “cat” or “dog”.</li><li><strong>Unsupervised learning:</strong> looks for structure in data without supplied target labels, such as grouping customers with similar activity.</li><li><strong>Reinforcement learning:</strong> an agent learns which actions are useful by interacting with an environment and receiving rewards or penalties.</li><li><strong>Semi-supervised learning:</strong> uses a small amount of labelled data together with a larger amount of unlabelled data.</li></ul>
+<p>These categories describe learning setups, not a ranking from simple to advanced. The right approach depends on the goal and the kind of data or feedback available.</p>
+<details class="ml-think"><summary>Think about it: You have thousands of customer records but no categories. Which approach could help find groups?</summary><p>Unsupervised learning is a natural starting point because the records do not come with known group labels.</p></details>
+</section>
+<section class="ml-lesson" id="supervised">
+<h2>03. Supervised Learning</h2>
+<p>In <strong>supervised learning</strong>, a model is trained using examples that contain both inputs and a known answer. The known answer is called the <strong>label</strong> or target. The model learns a relationship between the input features and that target.</p>
+<p>For example, an email may be represented by features such as its text and sender information. A human-reviewed label tells the system whether it is spam or legitimate. After training on many examples, the model can estimate the label for a new email.</p>
+<p>Two major supervised tasks are regression, which predicts a number, and classification, which predicts a category. The labels must be meaningful and reasonably accurate; incorrect labels can teach the model the wrong patterns.</p>
+<div class="ml-callout"><strong>Vocabulary:</strong> Features are the information supplied to the model. A label is the correct target the model is learning to predict.</div>
+<details class="ml-think"><summary>Think about it: In a dataset of house details and sale prices, what is the label?</summary><p>The sale price is the label. House size, location and number of rooms are input features.</p></details>
+</section>
+<section class="ml-lesson" id="regression">
+<h2>04. Regression</h2>
+<p><strong>Regression</strong> is a supervised learning task used to predict a numerical value. The output is a quantity, not a category.</p>
+<p>Examples include estimating a house price, predicting tomorrow's electricity demand, forecasting delivery time or estimating a vehicle's fuel consumption. A model learns how input features relate to known numerical targets in its training examples.</p>
+<p>A regression prediction is an estimate, not a promise. If the training data is incomplete or the real-world situation changes, predictions may be inaccurate. The model should be evaluated on examples it did not train on.</p>
+<details class="ml-think"><summary>Think about it: Is predicting a student's exam score regression or classification?</summary><p>If the model predicts a numerical score such as 78 marks, it is regression. If it predicts a category such as “pass” or “fail”, it is classification.</p></details>
+</section>
+<section class="ml-lesson" id="classification">
+<h2>05. Classification</h2>
+<p><strong>Classification</strong> is a supervised learning task in which a model predicts which category an input belongs to. Examples include spam or not spam, fraudulent or legitimate transaction, and identifying an animal as a cat, dog or bird.</p>
+<p>A classifier may produce a score or probability for each category. A decision rule then selects a label, often by choosing the highest score or applying a threshold. The threshold can affect the balance between different kinds of mistakes.</p>
+<p>Binary classification has two possible classes. Multiclass classification has more than two classes. Multi-label classification allows one item to belong to several categories at the same time.</p>
+<details class="ml-think"><summary>Think about it: A photo app assigns one main label from “cat”, “dog” or “bird”. What task is this?</summary><p>It is multiclass classification because the model chooses among more than two possible categories.</p></details>
+</section>
+<section class="ml-lesson" id="unsupervised">
+<h2>06. Unsupervised Learning</h2>
+<p><strong>Unsupervised learning</strong> works with data that does not include a supplied target label. Instead of being told the correct answer for every example, the algorithm looks for structure, similarities or unusual patterns in the data.</p>
+<p>A retailer might explore purchase records to discover groups of customers with similar shopping habits. A team might reduce a large set of measurements to a smaller representation that is easier to inspect. These are examples of finding structure rather than predicting a known answer.</p>
+<p>Because there may be no single correct label, results require interpretation. A discovered group is not automatically meaningful; people must check whether it is useful and supported by the data.</p>
+<details class="ml-think"><summary>Think about it: Why can't a clustering result automatically tell a business what each group means?</summary><p>The algorithm finds similarities based on the selected data and method. A person still needs to examine the groups and determine whether the patterns have a useful interpretation.</p></details>
+</section>
+<section class="ml-lesson" id="clustering">
+<h2>07. Clustering</h2>
+<p><strong>Clustering</strong> is an unsupervised learning technique that groups data points according to similarity. The goal is usually to place similar items in the same group and less similar items in different groups.</p>
+<p>For example, a music service could group songs using characteristics such as tempo, energy and instrumentation. A customer dataset might be grouped by purchasing patterns. The groups are created from the data; they are not provided as correct labels beforehand.</p>
+<p>Different clustering methods define similarity in different ways and can produce different results. The number and shape of groups may depend on the algorithm and its settings. Clusters should be checked for stability and usefulness before decisions are based on them.</p>
+<details class="ml-think"><summary>Think about it: Is clustering the same as classification?</summary><p>No. Classification learns to assign examples to known categories using labelled examples. Clustering discovers groups without being given those category labels.</p></details>
+</section>
+<section class="ml-lesson" id="datasets">
+<h2>08. Training, Validation and Test Data</h2>
+<p>To understand whether a model can handle new examples, a dataset is commonly divided into separate parts. Each part has a different purpose.</p>
+<ul><li><strong>Training data:</strong> used by the learning algorithm to fit the model's parameters.</li><li><strong>Validation data:</strong> used during development to compare approaches, tune settings and make model choices.</li><li><strong>Test data:</strong> held aside for a final evaluation after development decisions are made.</li></ul>
+<p>Keeping these roles separate helps reveal whether a model has simply memorized its training examples. If test results influence repeated model adjustments, the test set is no longer an independent final check.</p>
+<p>Data should also represent the situations in which the model will be used. A random split is not always suitable: time-based data, repeated users or related records may require a more careful split to avoid information leaking between sets.</p>
+<details class="ml-think"><summary>Think about it: Which dataset should provide the final, independent estimate of model performance?</summary><p>The test dataset, provided it has been kept separate from training and model selection.</p></details>
+</section>
+<section class="ml-lesson" id="fit">
+<h2>09. Overfitting and Underfitting</h2>
+<p><strong>Underfitting</strong> happens when a model is too limited to capture important patterns. It usually performs poorly on both training data and new data. A model with high bias often underfits.</p>
+<p><strong>Overfitting</strong> happens when a model learns the training examples too closely, including noise or accidental details that do not generalize. It may perform very well on training data but poorly on unseen data. High variance is often associated with overfitting.</p>
+<p>The goal is not to make a model as complex as possible. The goal is to learn patterns that continue to work on new examples. More representative data, suitable model complexity and regularization can help, depending on the cause.</p>
+<div class="ml-callout"><strong>Quick distinction:</strong> Underfitting = the model has not learned enough. Overfitting = the model has learned the training data too specifically.</div>
+<details class="ml-think"><summary>Think about it: Training results improve, but validation results get worse. What might this indicate?</summary><p>It may indicate overfitting: the model is adapting to the training data without improving its ability to generalize.</p></details>
+</section>
+<section class="ml-lesson" id="bias-variance">
+<h2>10. Bias and Variance</h2>
+<p><strong>Bias</strong> describes error caused by assumptions that are too simple or restrictive. A high-bias model may miss important relationships in the data. <strong>Variance</strong> describes how much a model's learned behavior changes when it is trained on different samples of data. A high-variance model can be overly sensitive to the particular training examples.</p>
+<p>These ideas are connected to the balance between underfitting and overfitting. A very simple model may have high bias. A model that is too sensitive to training details may have high variance. The best balance depends on the problem, the available data and the cost of different errors.</p>
+<p>Bias in this context is a technical term about model assumptions. It is different from social or dataset bias, where data or system design can lead to unfair performance for particular groups. Both matter, but they describe different concerns.</p>
+<details class="ml-think"><summary>Think about it: A simple model misses a curved relationship in the data. Is this more like high bias or high variance?</summary><p>High bias. The model's assumptions are too simple to represent the relationship.</p></details>
+</section>
+<section class="ml-lesson" id="evaluation">
+<h2>11. Evaluating a Model</h2>
+<p>Model evaluation measures how well a model performs on data it has not used to learn its parameters. The right metric depends on the task and the consequences of different mistakes.</p>
+<p>For classification, <strong>accuracy</strong> is the share of predictions that are correct. <strong>Precision</strong> asks: of the examples predicted positive, how many really were positive? <strong>Recall</strong> asks: of all actual positive examples, how many did the model find? The <strong>F1-score</strong> combines precision and recall using their harmonic mean.</p>
+<p>Accuracy can be misleading when classes are imbalanced. For example, if only 1 in 100 transactions is fraudulent, a model that always predicts “legitimate” would be 99% accurate but would find no fraud. Precision, recall, confusion matrices and the business context provide a fuller picture.</p>
+<p>For regression, common metrics include mean absolute error (MAE), which averages the absolute size of errors, and mean squared error (MSE), which squares errors before averaging. Squaring gives larger errors more influence.</p>
+<details class="ml-think"><summary>Think about it: In a medical screening system, why might recall be especially important?</summary><p>Missing a person who truly has the condition may be costly. High recall means the system finds a large share of actual positive cases, although precision and follow-up checks still matter.</p></details>
+</section>
+<section class="ml-lesson" id="algorithms">
+<h2>12. Common Machine Learning Algorithms</h2>
+<p>An <strong>algorithm</strong> is a method used to learn patterns or make predictions. Different algorithms suit different data, tasks and constraints. Knowing their basic purpose is more important at this stage than memorizing their mathematics.</p>
+<ul><li><strong>Linear regression:</strong> predicts a numerical value using a weighted combination of input features.</li><li><strong>Logistic regression:</strong> commonly used for classification by estimating class probabilities.</li><li><strong>Decision tree:</strong> makes predictions through a sequence of feature-based questions or splits.</li><li><strong>Random forest:</strong> combines predictions from many decision trees to improve robustness.</li><li><strong>K-nearest neighbors (KNN):</strong> predicts using nearby examples in the feature space.</li><li><strong>Support vector machine (SVM):</strong> finds a decision boundary that separates classes, with extensions for more complex patterns.</li><li><strong>K-means:</strong> groups data into a chosen number of clusters by repeatedly updating cluster centers.</li><li><strong>Neural networks:</strong> use connected layers of computations to learn complex relationships; deep learning uses networks with multiple layers.</li></ul>
+<p>No algorithm is best for every problem. Model choice depends on the amount and type of data, interpretability, performance, computing cost and how the model will be used. A simple baseline is often a useful first comparison.</p>
+<details class="ml-think"><summary>Think about it: Which algorithm is a natural starting point when you want to group unlabelled records into a chosen number of groups?</summary><p>K-means is one common clustering algorithm for this situation. It is not suitable for every dataset, but it is a useful example to recognize.</p></details>
+</section>
+<div class="ml-next"><div><strong>Module complete?</strong><p>Check what you have understood with the module knowledge test.</p><a href="../knowledge-test.html?module=machine-learning-fundamentals">Take the Machine Learning Fundamentals test →</a></div></div>
+</article>
+</div>
+</main>
+<footer class="mx-auto max-w-6xl px-4 pb-10"><nav class="editorial-footer" aria-label="Related navigation"><div class="editorial-footer__item"><span class="editorial-footer__label">Go back</span><a class="editorial-footer__link" href="../index.html">← AI &amp; Machine Learning</a></div><div class="editorial-footer__item"><span class="editorial-footer__label">Explore more</span><a class="editorial-footer__link" href="../../index.html">Roadmap Hub ↗</a></div></nav></footer>
+</body></html>
