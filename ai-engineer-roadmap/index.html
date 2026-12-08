@@ -359,65 +359,74 @@
     .resource-list a { display:flex; justify-content:space-between; padding:10px 12px; border:1px solid var(--line); border-radius:8px; text-decoration:none; background:var(--panel); }
     .resource-list a:hover { border-color:var(--detail-accent,var(--lime)); }
 
-    .topic-resource-grid { display:grid; gap:12px; }
+    .topic-resource-grid {
+      display:grid;
+      gap:10px;
+    }
     .topic-resource {
-      position:relative;
-      overflow:hidden;
-      padding:17px;
+      padding:16px;
       border:1px solid var(--line);
-      border-radius:13px;
-      background:linear-gradient(135deg, rgba(255,255,255,.035), transparent 58%), var(--panel);
-      transition:border-color .18s ease, transform .18s ease, background .18s ease;
+      border-radius:9px;
+      background:var(--panel);
     }
-    .topic-resource:hover { border-color:var(--line-strong); transform:translateY(-2px); }
-    .topic-resource.video-resource { border-left:3px solid var(--detail-accent,var(--lime)); }
-    .topic-resource.guide-resource { border-left:3px solid var(--cyan); }
-    .topic-resource.project-resource { border-left:3px solid var(--orange); }
-    .resource-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
-    .resource-kind {
-      display:inline-flex;
-      align-items:center;
-      min-height:23px;
-      margin:0;
-      padding:4px 8px;
-      border:1px solid color-mix(in srgb,var(--detail-accent,var(--lime)) 28%,var(--line));
-      border-radius:6px;
-      background:color-mix(in srgb,var(--detail-accent,var(--lime)) 8%,transparent);
-      color:var(--detail-accent,var(--lime));
-      font:750 10px "SFMono-Regular",Consolas,monospace;
-      letter-spacing:.1em;
-    }
-    .guide-resource .resource-kind { color:var(--cyan); border-color:rgba(116,215,208,.22); background:rgba(116,215,208,.07); }
-    .project-resource .resource-kind { color:var(--orange); border-color:rgba(242,173,112,.22); background:rgba(242,173,112,.07); }
-    .resource-provider { color:var(--quiet); font-size:11px; font-weight:650; text-align:right; }
-    .topic-resource h4 { margin:0 0 8px; color:var(--text); font-size:16px; line-height:1.4; letter-spacing:-.015em; }
-    .topic-resource p { margin:8px 0; color:var(--muted); font-size:13px; line-height:1.65; }
-    .topic-resource p strong { display:block; margin-bottom:3px; color:var(--text); font-size:11px; letter-spacing:.04em; text-transform:uppercase; }
-    .topic-resource a {
+    .resource-card-top {
       display:flex;
       align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      min-height:42px;
-      margin-top:14px;
-      padding:0 12px;
-      border:1px solid var(--line-strong);
-      border-radius:8px;
-      background:rgba(255,255,255,.025);
+      gap:9px;
+      margin-bottom:9px;
+    }
+    .resource-kind {
+      margin:0;
+      color:var(--muted);
+      font-size:11px;
+      font-weight:650;
+      letter-spacing:.02em;
+    }
+    .resource-provider {
+      color:var(--quiet);
+      font-size:11px;
+    }
+    .resource-provider::before {
+      content:"·";
+      margin-right:9px;
+    }
+    .topic-resource h4 {
+      margin:0 0 6px;
+      color:var(--text);
+      font-size:15px;
+      font-weight:650;
+      line-height:1.45;
+    }
+    .topic-resource p {
+      margin:7px 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+    }
+    .topic-resource p strong {
+      color:var(--text);
+      font-weight:600;
+    }
+    .topic-resource a {
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      margin-top:9px;
       color:var(--detail-accent,var(--lime));
       font-size:12px;
-      font-weight:750;
+      font-weight:650;
       text-decoration:none;
-      transition:background .18s ease,border-color .18s ease;
     }
-    .topic-resource a:hover { border-color:var(--detail-accent,var(--lime)); background:color-mix(in srgb,var(--detail-accent,var(--lime)) 8%,transparent); }
-    .topic-resource a span { flex:none; }
-    .build-note { display:block; margin-top:13px; padding-top:12px; border-top:1px solid var(--line); color:var(--orange); font-size:11px; font-weight:700; line-height:1.5; }
+    .topic-resource a:hover { text-decoration:underline; }
+    .topic-resource a span:last-child { font-size:14px; }
+    .build-note {
+      display:block;
+      margin-top:10px;
+      color:var(--muted);
+      font-size:12px;
+    }
     @media (max-width:560px) {
       .topic-resource { padding:14px; }
-      .topic-resource h4 { font-size:15px; }
-      .resource-card-top { align-items:flex-start; }
-      .resource-provider { max-width:48%; }
     }
 
     .resource-list a span:last-child { color:var(--detail-accent,var(--lime)); }
@@ -1716,33 +1725,28 @@
         if (!r) return "";
         return `
           <div class="topic-resource-grid">
-            <article class="topic-resource video-resource">
+            <article class="topic-resource">
               <div class="resource-card-top">
-                <span class="resource-kind">01 · VIDEO</span>
+                <span class="resource-kind">Video</span>
                 <span class="resource-provider">${r.video.creator}</span>
               </div>
               <h4>${r.video.title}</h4>
-              <p>A suggested video lesson selected for this topic. The YouTube link searches for this title and creator.</p>
-              <a href="${r.video.url}" target="_blank" rel="noopener noreferrer"><span>Find this video on YouTube</span><span aria-hidden="true">↗</span></a>
+              <a href="${r.video.url}" target="_blank" rel="noopener noreferrer"><span>Find on YouTube</span><span aria-hidden="true">↗</span></a>
             </article>
-            <article class="topic-resource guide-resource">
+            <article class="topic-resource">
               <div class="resource-card-top">
-                <span class="resource-kind">02 · DOCUMENTATION</span>
-                <span class="resource-provider">Written resource</span>
+                <span class="resource-kind">Documentation</span>
               </div>
               <h4>${r.guide.title}</h4>
-              <p>Use this guide as your written reference while learning the topic.</p>
-              <a href="${r.guide.url}" target="_blank" rel="noopener noreferrer"><span>Read the guide</span><span aria-hidden="true">↗</span></a>
+              <a href="${r.guide.url}" target="_blank" rel="noopener noreferrer"><span>Read documentation</span><span aria-hidden="true">↗</span></a>
             </article>
-            <article class="topic-resource project-resource">
+            <article class="topic-resource">
               <div class="resource-card-top">
-                <span class="resource-kind">03 · BUILD</span>
-                <span class="resource-provider">Hands-on practice</span>
+                <span class="resource-kind">Build</span>
               </div>
               <h4>${r.project.title}</h4>
-              <p><strong>Objective</strong>${r.project.objective}</p>
-              <p><strong>Expected outcome</strong>${r.project.outcome}</p>
-              <span class="build-note">Build it yourself · Add the result to your portfolio</span>
+              <p><strong>Goal:</strong> ${r.project.objective}</p>
+              <p><strong>Result:</strong> ${r.project.outcome}</p>
             </article>
           </div>`;
       }
