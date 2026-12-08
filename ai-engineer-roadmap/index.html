@@ -430,6 +430,25 @@
     }
 
     .resource-list a span:last-child { color:var(--detail-accent,var(--lime)); }
+    .phase-quiz { margin-top:26px; padding:18px; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+    .quiz-heading > span { color:var(--detail-accent,var(--lime)); font:700 10px/1.4 "SFMono-Regular",Consolas,monospace; letter-spacing:.13em; }
+    .quiz-heading h3 { margin:8px 0 5px; font-size:20px; }
+    .quiz-heading p { margin:0 0 18px; color:var(--muted); font-size:13px; line-height:1.6; }
+    .quiz-question { min-width:0; margin:0; padding:16px 0; border:0; border-top:1px solid var(--line); }
+    .quiz-question legend { width:100%; padding:0 0 12px; font-size:14px; font-weight:700; line-height:1.55; }
+    .quiz-question legend span { display:inline-block; margin-right:9px; color:var(--detail-accent,var(--lime)); font:700 11px/1.5 "SFMono-Regular",Consolas,monospace; }
+    .quiz-options { display:grid; gap:8px; }
+    .quiz-option { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--bg); cursor:pointer; font-size:13px; line-height:1.5; }
+    .quiz-option:has(input:checked) { border-color:var(--detail-accent,var(--lime)); background:color-mix(in srgb,var(--detail-accent,var(--lime)) 7%,var(--bg)); }
+    .quiz-option input { flex:0 0 auto; margin:3px 0 0; accent-color:var(--detail-accent,var(--lime)); }
+    .quiz-feedback { display:none; margin:10px 0 0; font-size:12px; line-height:1.6; }
+    .quiz-feedback.visible { display:block; }
+    .quiz-feedback.correct { color:#9bdc83; }
+    .quiz-feedback.incorrect { color:#e8ad82; }
+    .quiz-submit { width:100%; min-height:44px; margin-top:8px; border:1px solid var(--line-strong); border-radius:8px; background:transparent; color:var(--text); font-weight:700; cursor:pointer; }
+    .quiz-submit:hover { border-color:var(--detail-accent,var(--lime)); }
+    .quiz-result { min-height:0; margin:12px 0 0; font-size:13px; line-height:1.6; font-weight:650; }
+    .quiz-result.incomplete { color:#e8ad82; }
     .completion-box { margin-top:26px; padding:18px; border:1px solid color-mix(in srgb,var(--detail-accent,var(--lime)) 30%,var(--line)); border-radius:12px; background:color-mix(in srgb,var(--detail-accent,var(--lime)) 6%,var(--panel)); }
     .completion-box strong { display:block; margin-bottom:12px; }
     .complete-btn {
@@ -1728,6 +1747,98 @@
         "Capstone AI Product": ["Build and deploy a complete AI product that solves a real user problem and demonstrates sound engineering decisions.", ["LLM application design", "RAG or tool use", "Evaluation", "Security", "Production operations"], "A public demo, source repository, architecture diagram, evaluation report, and clear README.", ["Choose and scope a real problem", "Build the smallest useful product", "Evaluate and improve it", "Deploy and present the system"]]
       };
 
+      const phaseQuizzes = [
+        [
+          { q: "Which Python structure is best for looking up a value by a unique key?", options: ["List", "Dictionary", "Tuple", "String"], answer: 1, why: "A dictionary maps keys to values and is designed for keyed lookup." },
+          { q: "What is the main purpose of a virtual environment?", options: ["Make Python run without an interpreter", "Keep project dependencies isolated", "Automatically deploy an application", "Replace Git"], answer: 1, why: "A virtual environment isolates a project's installed packages from other projects." },
+          { q: "What does a Git commit represent?", options: ["A saved snapshot of tracked changes", "A deployed website", "A Python package", "A database backup"], answer: 0, why: "A commit records a versioned snapshot of the repository." },
+          { q: "Why split a program into functions?", options: ["To remove the need for testing", "To make every variable global", "To organize reusable units of behavior", "To make code execute in parallel"], answer: 2, why: "Functions give code clear responsibilities and make it easier to reuse and test." }
+        ],
+        [
+          { q: "What does a tokenizer do before text enters a language model?", options: ["Converts text into token IDs", "Deploys the model", "Stores data in SQL", "Measures network latency"], answer: 0, why: "Tokenizers split input into tokens and map them to numerical IDs." },
+          { q: "What is the key idea behind attention?", options: ["Every token is ignored equally", "The model weighs relevant information from other tokens", "The model permanently stores every conversation", "It replaces all training data"], answer: 1, why: "Attention lets a model calculate how strongly different tokens should influence one another." },
+          { q: "What is an embedding?", options: ["A database password", "A compressed image file", "A vector representation of information", "A system prompt"], answer: 2, why: "Embeddings represent items as vectors so similarity and relationships can be calculated." },
+          { q: "Why learn the transformer architecture?", options: ["To understand the basic design behind many modern LLMs", "To avoid writing application code", "To guarantee every answer is correct", "To replace APIs with spreadsheets"], answer: 0, why: "Transformers are the architecture behind many widely used language models." }
+        ],
+        [
+          { q: "What is model routing?", options: ["Sending every request to the same model", "Selecting a model based on task requirements", "Moving a model's files between folders", "Converting prompts into SQL"], answer: 1, why: "Routing chooses a suitable model using factors such as quality, cost, and latency." },
+          { q: "What belongs in a system prompt?", options: ["Stable instructions and behavior boundaries", "A user's private API key", "The entire database backup", "Only the model's price"], answer: 0, why: "System prompts define durable instructions and constraints for the assistant." },
+          { q: "Why use structured outputs?", options: ["To make responses longer", "To remove input validation", "To receive data in a predictable schema", "To make model responses deterministic"], answer: 2, why: "Schemas make model output easier to validate and safely use in application code." },
+          { q: "What is context management concerned with?", options: ["Managing the information and token budget sent to the model", "Changing a user's browser theme", "Training a model from scratch", "Replacing application logs"], answer: 0, why: "Context management decides what conversation, instructions, and retrieved information fit into a request." }
+        ],
+        [
+          { q: "What is the purpose of embeddings in a RAG system?", options: ["To encrypt user accounts", "To represent content as vectors for similarity search", "To run a web server", "To replace source documents"], answer: 1, why: "Embeddings allow semantically similar content to be retrieved using vector similarity." },
+          { q: "What does a vector database help with?", options: ["Storing and searching vector representations", "Compiling Python", "Rendering HTML", "Managing Git branches"], answer: 0, why: "Vector databases index embeddings and retrieve nearby vectors efficiently." },
+          { q: "Why combine keyword and vector search?", options: ["To avoid evaluating retrieval", "To guarantee perfect answers", "To capture both exact terms and semantic similarity", "To remove the need for documents"], answer: 2, why: "Hybrid search can combine exact lexical matching with semantic retrieval." },
+          { q: "What makes an answer grounded in RAG?", options: ["It is always very confident", "It is supported by retrieved source material", "It contains no citations", "It ignores retrieval results"], answer: 1, why: "Grounded answers use retrieved evidence and should identify when evidence is insufficient." }
+        ],
+        [
+          { q: "What should a tool schema describe?", options: ["The tool's name, purpose, and input structure", "The user's browser history", "A model's training weights", "The whole application's CSS"], answer: 0, why: "A clear schema tells the model what the tool does and which arguments it accepts." },
+          { q: "What does MCP provide?", options: ["A programming language", "A standard way to connect AI applications with tools and context", "A replacement for databases", "A model training algorithm"], answer: 1, why: "MCP defines a common protocol for connecting applications to external tools and context sources." },
+          { q: "When is a deterministic workflow often preferable to an autonomous agent?", options: ["When steps are known and predictable", "Whenever a task has no clear goal", "When permissions should be skipped", "When results should never be checked"], answer: 0, why: "Known processes are often easier to test and control as explicit workflows." },
+          { q: "What is the purpose of agent memory?", options: ["To make every conversation public", "To keep useful state or context across steps", "To eliminate authorization", "To guarantee perfect recall"], answer: 1, why: "Memory stores selected context or state; it still needs limits, privacy controls, and retrieval." }
+        ],
+        [
+          { q: "Why create an evaluation dataset for an LLM application?", options: ["To replace all user feedback", "To repeatedly measure behavior on representative cases", "To make prompts secret", "To guarantee zero hallucinations"], answer: 1, why: "A stable dataset helps detect regressions and compare changes consistently." },
+          { q: "What should agent evaluation measure?", options: ["Only the final answer's length", "Only the model's name", "Task success, tool choices, and execution behavior", "The number of CSS classes"], answer: 2, why: "Agent quality includes whether it completes tasks and uses tools correctly." },
+          { q: "What is a guardrail?", options: ["A control that limits or checks system behavior", "A faster vector index", "A type of embedding", "A deployment region"], answer: 0, why: "Guardrails enforce checks and boundaries around inputs, outputs, and actions." },
+          { q: "What is a regression test used for?", options: ["To make a model larger", "To verify a change did not break previously working behavior", "To remove test cases", "To increase token usage"], answer: 1, why: "Regression tests catch behavior that used to work but breaks after a change." }
+        ],
+        [
+          { q: "What role does FastAPI play in an AI application?", options: ["It provides a way to expose application functionality through APIs", "It trains a foundation model", "It stores all embeddings automatically", "It replaces Docker"], answer: 0, why: "FastAPI can expose model-backed features through HTTP endpoints." },
+          { q: "Why package an application with Docker?", options: ["To make prompts more accurate", "To provide a repeatable application environment", "To replace source control", "To remove dependency management"], answer: 1, why: "Containers package code and dependencies in a consistent runtime environment." },
+          { q: "What is CI/CD used for?", options: ["Automating checks and software delivery", "Writing system prompts", "Searching vector databases", "Choosing embedding dimensions"], answer: 0, why: "CI/CD automates validation and repeatable delivery steps." },
+          { q: "What does AI observability help an engineer inspect?", options: ["Only the page background", "Model calls, traces, latency, token use, and failures", "Only Git commit messages", "The model's private training data"], answer: 1, why: "Observability provides evidence about how an AI request moved through the system and where it failed." }
+        ],
+        [
+          { q: "When should fine-tuning be considered?", options: ["Before defining the task", "When prompting or RAG cannot meet a measured requirement and suitable data exists", "For every simple chatbot", "Whenever an API returns an error"], answer: 1, why: "Fine-tuning is a specialized option, not the default; first measure whether simpler approaches are enough." },
+          { q: "What does multimodal mean?", options: ["A system works with more than one data modality", "A model only accepts plain text", "An application has multiple pages", "A database has multiple tables"], answer: 0, why: "Multimodal systems can work with combinations such as text, images, and audio." },
+          { q: "What is a useful goal of inference optimization?", options: ["Increase latency without measuring quality", "Balance speed, resource use, cost, and output quality", "Remove all monitoring", "Avoid testing"], answer: 1, why: "Optimization should improve serving efficiency without unacceptable quality loss." },
+          { q: "What should a capstone demonstrate?", options: ["Only a prompt in a notebook", "A complete, tested, evaluated, and documented AI product", "A list of model names", "An untested API endpoint"], answer: 1, why: "A capstone should demonstrate an end-to-end product and explain its trade-offs." }
+        ]
+      ];
+
+      function renderPhaseQuiz(phaseIndex) {
+        const questions = phaseQuizzes[phaseIndex] || [];
+        return `
+          <section class="phase-quiz" aria-labelledby="phaseQuizTitle">
+            <div class="quiz-heading"><span>PHASE ASSESSMENT</span><h3 id="phaseQuizTitle">Check what you learned</h3><p>Answer all four questions to check your understanding of this phase.</p></div>
+            <div class="quiz-questions">${questions.map((question, qi) => `
+              <fieldset class="quiz-question">
+                <legend><span>${String(qi + 1).padStart(2, "0")}</span>${question.q}</legend>
+                <div class="quiz-options">${question.options.map((option, oi) => `
+                  <label class="quiz-option"><input type="radio" name="phase-${phaseIndex}-q-${qi}" value="${oi}"><span>${option}</span></label>
+                `).join("")}</div>
+                <p class="quiz-feedback" id="quiz-feedback-${qi}" aria-live="polite"></p>
+              </fieldset>
+            `).join("")}</div>
+            <button type="button" class="quiz-submit" id="gradePhaseQuiz">Check answers</button>
+            <p class="quiz-result" id="phaseQuizResult" aria-live="polite"></p>
+          </section>`;
+      }
+
+      function gradePhaseQuiz(phaseIndex) {
+        const questions = phaseQuizzes[phaseIndex] || [];
+        const answers = questions.map((_, qi) => detailBody.querySelector(`input[name="phase-${phaseIndex}-q-${qi}"]:checked`));
+        const result = detailBody.querySelector("#phaseQuizResult");
+        if (answers.some(answer => !answer)) {
+          result.textContent = "Answer all four questions before checking your result.";
+          result.className = "quiz-result incomplete";
+          return;
+        }
+        let score = 0;
+        questions.forEach((question, qi) => {
+          const selected = Number(answers[qi].value);
+          const correct = selected === question.answer;
+          if (correct) score++;
+          const feedback = detailBody.querySelector(`#quiz-feedback-${qi}`);
+          feedback.textContent = `${correct ? "Correct." : "Not quite. Correct answer: " + question.options[question.answer] + "."} ${question.why}`;
+          feedback.className = `quiz-feedback visible ${correct ? "correct" : "incorrect"}`;
+        });
+        result.textContent = `You scored ${score} out of ${questions.length}. ${score === questions.length ? "Excellent work — you have a strong grasp of this phase." : score >= 3 ? "Good progress. Review the explanations for any missed answers." : "Review the phase topics and try again."}`;
+        result.className = "quiz-result";
+      }
+
       function buildMilestones() {
         const result = [];
         phases.forEach((phase, phaseIndex) => {
@@ -1941,8 +2052,10 @@
           ${detail.project ? `<section class="detail-section"><h3>${m.type === "project" ? "Expected outcome" : "Related project"}</h3><p>${detail.project}</p></section>` : ""}
           ${detail.deliverables ? `<section class="detail-section"><h3>Deliverables</h3><ul>${detail.deliverables.map(item => `<li>${item}</li>`).join("")}</ul></section>` : ""}
           <section class="detail-section"><h3>Completion criteria</h3><p>${detail.criteria}</p></section>
+          ${m.type === "project" ? renderPhaseQuiz(m.phase) : ""}
           <div class="completion-box"><strong>${completed.has(id) ? "Milestone completed" : "Ready to complete?"}</strong><button type="button" class="complete-btn ${completed.has(id) ? "undo" : ""}" id="completeBtn">${completed.has(id) ? "Undo completion" : "Mark milestone complete"}</button></div>`;
         detailBody.querySelector("#completeBtn").addEventListener("click", toggleCompletion);
+        detailBody.querySelector("#gradePhaseQuiz")?.addEventListener("click", () => gradePhaseQuiz(m.phase));
         detailPanel.scrollTop = 0;
 
         detailPanel.classList.add("open");
