@@ -645,7 +645,6 @@
         "Docker": ["Package applications and dependencies consistently.", "Containers simplify model and service deployment across environments.", ["Images", "Layers", "Volumes", "Compose"]],
         "Cloud deployment": ["Deploy scalable services with managed infrastructure.", "Production AI needs availability, secrets, networking, and autoscaling.", ["Compute", "Secrets", "Load balancing", "Autoscaling"]],
         "CI/CD fundamentals": ["Automate testing and safe delivery.", "AI systems need repeated validation as prompts, models, and data change.", ["Build pipelines", "Tests", "Artifacts", "Rollbacks"]],
-        "AI observability": ["Observe quality, usage, drift, and failures after launch.", "Deployed models degrade as products and data distributions change.", ["Latency", "Data drift", "Quality signals", "Incident response"]],
         "Evaluation pipelines": ["Run repeatable automated and human-quality checks.", "Benchmarks prevent regressions and make model decisions evidence-based.", ["Datasets", "Metrics", "LLM judges", "Human review"]],
         "Cost and latency optimization": ["Control token, compute, and user-visible response costs.", "Unbounded costs and slow responses prevent useful production products.", ["Caching", "Batching", "Model routing", "Streaming"]],
         "Model selection and routing": ["Choose a model based on task quality, latency, cost, context length, and required capabilities.", "AI engineers need measured model choices instead of defaulting to the largest model.", ["Task requirements", "Quality and latency trade-offs", "Cost and context limits", "Fallbacks and routing"]],
@@ -982,24 +981,10 @@
     }
   },
   "LLM evaluation fundamentals": {
-    "video": {
-      "title": "Confusion Matrix, Precision, Recall and F1 Score",
-      "creator": "StatQuest",
-      "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Confusion%20Matrix%2C%20Precision%2C%20Recall%20and%20F1%20Score%20StatQuest"
-    },
-    "guide": {
-      "title": "Model evaluation",
-      "label": "Written guide",
-      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
-    },
-    "project": {
-      "title": "Model scorecard",
-      "objective": "Evaluate two candidate models using suitable metrics and cross-validation.",
-      "outcome": "A scorecard explaining why the chosen metric matches the task."
-    }
-  },
-  "Feature engineering": {
+    "video": {"title":"Evaluating LLM Applications","creator":"DeepLearning.AI","label":"YouTube","url":"https://www.youtube.com/results?search_query=Evaluating+LLM+Applications+DeepLearning.AI"},
+    "guide": {"title":"OpenAI: Evaluation best practices","label":"Documentation","url":"https://developers.openai.com/api/docs/guides/evals"},
+    "project": {"title":"LLM evaluation dataset","objective":"Create representative prompts, expected behaviors, and scoring criteria; run the same cases against prompt or model changes.","outcome":"A repeatable report with pass rates, failure categories, and example traces."}
+  },  "Feature engineering": {
     "video": {
       "title": "Feature Engineering for Machine Learning",
       "creator": "Kaggle",
@@ -1629,25 +1614,7 @@
       "outcome": "A green CI workflow with documented test commands."
     }
   },
-  "AI observability": {
-    "video": {
-      "title": "Machine Learning Model Monitoring",
-      "creator": "Evidently AI",
-      "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Machine%20Learning%20Model%20Monitoring%20Evidently%20AI"
-    },
-    "guide": {
-      "title": "Evidently: ML monitoring",
-      "label": "Written guide",
-      "url": "https://docs.evidentlyai.com/"
-    },
-    "project": {
-      "title": "Prediction monitoring report",
-      "objective": "Log sample predictions and compare incoming feature distributions against a reference dataset.",
-      "outcome": "A report with drift indicators and a note explaining why drift is not automatically model failure."
-    }
-  },
-  "Evaluation pipelines": {
+    "Evaluation pipelines": {
     "video": {
       "title": "Evaluating LLM Applications",
       "creator": "DeepLearning.AI",
@@ -1684,12 +1651,12 @@
     }
   }
   "Model selection and routing": {
-    "video": {"title":"Choosing the Right LLM for Your Application","creator":"AI engineering educators","label":"YouTube","url":"https://www.youtube.com/results?search_query=choosing+the+right+LLM+model+cost+latency+quality"},
+    "video": {"title":"Find a lesson on choosing and routing LLMs","creator":"YouTube search","label":"YouTube","url":"https://www.youtube.com/results?search_query=choosing+the+right+LLM+model+cost+latency+quality"},
     "guide": {"title":"OpenAI Models","label":"Documentation","url":"https://developers.openai.com/api/docs/models"},
     "project": {"title":"Model comparison benchmark","objective":"Run the same small task set against two available models and compare output quality, latency, and estimated cost.","outcome":"A benchmark report with a reasoned model choice and fallback plan."}
   },
   "Context management": {
-    "video": {"title":"LLM Context Windows and Context Engineering","creator":"AI engineering educators","label":"YouTube","url":"https://www.youtube.com/results?search_query=LLM+context+windows+context+engineering"},
+    "video": {"title":"Find a lesson on context windows and context engineering","creator":"AI engineering educators","label":"YouTube","url":"https://www.youtube.com/results?search_query=LLM+context+windows+context+engineering"},
     "guide": {"title":"Anthropic: Context windows","label":"Documentation","url":"https://docs.anthropic.com/en/docs/build-with-claude/context-windows"},
     "project": {"title":"Conversation context manager","objective":"Build a chat service that tracks token usage, limits history, and summarizes older turns when needed.","outcome":"A tested context manager with token-budget behavior and continuity checks."}
   },
@@ -1699,7 +1666,7 @@
     "project": {"title":"Hybrid document retrieval","objective":"Build a document search endpoint that compares semantic retrieval, keyword retrieval, and combined reranked results.","outcome":"A labeled-query evaluation showing where hybrid retrieval improves or harms relevance."}
   },
   "MCP fundamentals": {
-    "video": {"title":"Model Context Protocol Explained","creator":"MCP community","label":"YouTube","url":"https://www.youtube.com/results?search_query=Model+Context+Protocol+MCP+explained"},
+    "video": {"title":"Model Context Protocol Explained","creator":"YouTube search","label":"YouTube","url":"https://www.youtube.com/results?search_query=Model+Context+Protocol+MCP+explained"},
     "guide": {"title":"Model Context Protocol: Introduction","label":"Documentation","url":"https://modelcontextprotocol.io/introduction"},
     "project": {"title":"Local MCP tool server","objective":"Create a local MCP server that exposes one read-only tool and connect it to a compatible test client.","outcome":"A working demonstration with documented tool inputs, outputs, and permission boundaries."}
   },
@@ -1714,7 +1681,7 @@
     "project": {"title":"Image-aware assistant","objective":"Build an application that accepts an image and a text question, then returns a grounded answer with clear limitations.","outcome":"A tested multimodal endpoint with sample inputs, error handling, and notes about image interpretation limits."}
   },
   "Inference optimization": {
-    "video": {"title":"LLM Inference Optimization Explained","creator":"AI engineering educators","label":"YouTube","url":"https://www.youtube.com/results?search_query=LLM+inference+optimization+latency+throughput+quantization"},
+    "video": {"title":"Find a lesson on LLM inference optimization","creator":"AI engineering educators","label":"YouTube","url":"https://www.youtube.com/results?search_query=LLM+inference+optimization+latency+throughput+quantization"},
     "guide": {"title":"Hugging Face: Optimizing inference","label":"Documentation","url":"https://huggingface.co/docs/transformers/perf_infer_gpu_one"},
     "project": {"title":"Inference performance report","objective":"Measure a small model-serving workflow before and after one optimization such as batching, caching, or quantization.","outcome":"A reproducible report comparing latency, throughput, resource use, and output quality."}
   },
