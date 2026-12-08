@@ -358,6 +358,18 @@
     .detail-section li::before { content:""; position:absolute; left:0; top:.66em; width:6px; height:6px; border-radius:2px; background:var(--detail-accent,var(--lime)); }
     .resource-list a { display:flex; justify-content:space-between; padding:10px 12px; border:1px solid var(--line); border-radius:8px; text-decoration:none; background:var(--panel); }
     .resource-list a:hover { border-color:var(--detail-accent,var(--lime)); }
+
+    .topic-resource-grid { display:grid; gap:10px; }
+    .topic-resource { padding:15px; border:1px solid var(--line); border-radius:11px; background:var(--panel); }
+    .resource-kind { margin-bottom:7px; color:var(--detail-accent,var(--lime)); font:750 10px "SFMono-Regular",Consolas,monospace; letter-spacing:.12em; }
+    .topic-resource h4 { margin:0 0 7px; font-size:15px; line-height:1.35; }
+    .topic-resource p { margin:7px 0; color:var(--muted); font-size:13px; line-height:1.6; }
+    .topic-resource p strong { color:var(--text); }
+    .topic-resource a { display:flex; justify-content:space-between; gap:12px; margin-top:12px; padding-top:10px; border-top:1px solid var(--line); color:var(--detail-accent,var(--lime)); font-size:13px; font-weight:700; text-decoration:none; }
+    .topic-resource a:hover { text-decoration:underline; }
+    .topic-resource a span { flex:none; }
+    .build-note { display:block; margin-top:12px; padding-top:10px; border-top:1px solid var(--line); color:var(--detail-accent,var(--lime)); font-size:11px; font-weight:700; }
+
     .resource-list a span:last-child { color:var(--detail-accent,var(--lime)); }
     .completion-box { margin-top:26px; padding:18px; border:1px solid color-mix(in srgb,var(--detail-accent,var(--lime)) 30%,var(--line)); border-radius:12px; background:color-mix(in srgb,var(--detail-accent,var(--lime)) 6%,var(--panel)); }
     .completion-box strong { display:block; margin-bottom:12px; }
@@ -619,6 +631,1006 @@
         "Cost and latency optimization": ["Control token, compute, and user-visible response costs.", "Unbounded costs and slow responses prevent useful production products.", ["Caching", "Batching", "Model routing", "Streaming"]],
       };
 
+
+      const topicResources = {
+  "Python fundamentals": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=Python%20fundamentals%20beginner%20lesson%20freeCodeCamp"
+    },
+    "guide": {
+      "title": "Python Tutorial",
+      "label": "Written guide",
+      "url": "https://docs.python.org/3/tutorial/"
+    },
+    "project": {
+      "title": "Python mini toolkit",
+      "objective": "Build a command-line toolkit that reads a CSV, validates input, and summarizes records.",
+      "outcome": "A runnable CLI with functions, clear errors, and a README."
+    }
+  },
+  "Data structures": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=Python%20data%20structures%20explained%20Corey%20Schafer"
+    },
+    "guide": {
+      "title": "Python data structures",
+      "label": "Written guide",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    "project": {
+      "title": "Contact book",
+      "objective": "Build a contact book using a dictionary, with add, search, update, and delete operations.",
+      "outcome": "A tested CLI that demonstrates why dictionaries suit keyed lookup."
+    }
+  },
+  "Functions and OOP": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=Python%20functions%20and%20object%20oriented%20programming%20tutorial"
+    },
+    "guide": {
+      "title": "Classes",
+      "label": "Written guide",
+      "url": "https://docs.python.org/3/tutorial/classes.html"
+    },
+    "project": {
+      "title": "Library checkout model",
+      "objective": "Model books, members, and checkouts with functions and small classes.",
+      "outcome": "A reusable, tested program with clear object responsibilities."
+    }
+  },
+  "Git and GitHub": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=Git%20and%20GitHub%20tutorial%20beginner%20freeCodeCamp"
+    },
+    "guide": {
+      "title": "Git Book",
+      "label": "Written guide",
+      "url": "https://git-scm.com/book/en/v2"
+    },
+    "project": {
+      "title": "Version-controlled project",
+      "objective": "Create a small project repository, use branches, make commits, and document a pull-request workflow.",
+      "outcome": "A public repository with meaningful commit history and a clear README."
+    }
+  },
+  "Virtual environments": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=Python%20virtual%20environments%20venv%20tutorial"
+    },
+    "guide": {
+      "title": "Python venv",
+      "label": "Written guide",
+      "url": "https://docs.python.org/3/library/venv.html"
+    },
+    "project": {
+      "title": "Isolated Python app",
+      "objective": "Create a small Python app with an isolated environment and pinned dependencies.",
+      "outcome": "A reproducible setup guide that another learner can follow."
+    }
+  },
+  "Basic problem solving": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=algorithmic%20problem%20solving%20for%20beginners%20Python"
+    },
+    "guide": {
+      "title": "Problem Solving with Algorithms and Data Structures",
+      "label": "Written guide",
+      "url": "https://runestone.academy/ns/books/published/pythonds3/index.html"
+    },
+    "project": {
+      "title": "Text analyzer",
+      "objective": "Write a program that counts words, finds the most common terms, and handles empty or malformed input.",
+      "outcome": "A solution with test cases for normal, boundary, and invalid inputs."
+    }
+  },
+  "Linear algebra": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=3Blue1Brown%20linear%20algebra%20vectors%20matrices"
+    },
+    "guide": {
+      "title": "Essence of Linear Algebra",
+      "label": "Written guide",
+      "url": "https://www.3blue1brown.com/topics/linear-algebra"
+    },
+    "project": {
+      "title": "Vector similarity explorer",
+      "objective": "Represent short sentences as simple vectors and calculate dot products and cosine similarity.",
+      "outcome": "A notebook that visualizes vectors and explains similarity."
+    }
+  },
+  "Probability and statistics": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=StatQuest%20statistics%20probability%20beginner"
+    },
+    "guide": {
+      "title": "Statistics",
+      "label": "Written guide",
+      "url": "https://www.khanacademy.org/math/statistics-probability"
+    },
+    "project": {
+      "title": "Dataset statistics report",
+      "objective": "Analyze a small dataset and calculate mean, median, mode, variance, and standard deviation.",
+      "outcome": "A short notebook with calculations and plain-language interpretations."
+    }
+  },
+  "Calculus fundamentals": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=3Blue1Brown%20calculus%20derivative%20chain%20rule"
+    },
+    "guide": {
+      "title": "Calculus",
+      "label": "Written guide",
+      "url": "https://www.khanacademy.org/math/calculus-1"
+    },
+    "project": {
+      "title": "Gradient visualizer",
+      "objective": "Plot a simple function and compare its slope at different points using numerical derivatives.",
+      "outcome": "A notebook showing how a derivative describes local change."
+    }
+  },
+  "NumPy": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=NumPy%20tutorial%20beginner%20arrays%20broadcasting"
+    },
+    "guide": {
+      "title": "NumPy Learn",
+      "label": "Written guide",
+      "url": "https://numpy.org/learn/"
+    },
+    "project": {
+      "title": "NumPy data lab",
+      "objective": "Load a numeric dataset into arrays and implement filtering, normalization, and aggregation without Python loops.",
+      "outcome": "A notebook demonstrating vectorization and broadcasting."
+    }
+  },
+  "Pandas": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=Pandas%20tutorial%20data%20cleaning%20beginner"
+    },
+    "guide": {
+      "title": "Getting started tutorials",
+      "label": "Written guide",
+      "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/"
+    },
+    "project": {
+      "title": "Messy CSV cleaner",
+      "objective": "Clean a messy CSV by handling missing values, changing data types, filtering rows, and grouping results.",
+      "outcome": "A reproducible notebook that exports a cleaned dataset and summary."
+    }
+  },
+  "Data visualization": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=data%20visualization%20Matplotlib%20Seaborn%20tutorial"
+    },
+    "guide": {
+      "title": "Matplotlib tutorials",
+      "label": "Written guide",
+      "url": "https://matplotlib.org/stable/tutorials/index.html"
+    },
+    "project": {
+      "title": "Dataset story",
+      "objective": "Create a small visual report with a distribution plot, comparison chart, and relationship plot.",
+      "outcome": "A notebook with labeled charts and three evidence-based findings."
+    }
+  },
+  "Supervised learning": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=supervised%20machine%20learning%20StatQuest"
+    },
+    "guide": {
+      "title": "Scikit-learn supervised learning",
+      "label": "Written guide",
+      "url": "https://scikit-learn.org/stable/supervised_learning.html"
+    },
+    "project": {
+      "title": "Labeled prediction baseline",
+      "objective": "Train a simple model on a labeled dataset and compare it with a naive baseline.",
+      "outcome": "A reproducible notebook with train/test split and baseline metrics."
+    }
+  },
+  "Unsupervised learning": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=unsupervised%20learning%20clustering%20StatQuest"
+    },
+    "guide": {
+      "title": "Scikit-learn clustering",
+      "label": "Written guide",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html"
+    },
+    "project": {
+      "title": "Customer grouping explorer",
+      "objective": "Cluster a small unlabeled dataset and inspect how changing the number of clusters changes the result.",
+      "outcome": "A notebook with a cluster visualization and a discussion of limitations."
+    }
+  },
+  "Regression": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=linear%20regression%20StatQuest"
+    },
+    "guide": {
+      "title": "Linear models",
+      "label": "Written guide",
+      "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+    },
+    "project": {
+      "title": "House-price estimator",
+      "objective": "Train a regression model on a small public housing dataset and inspect prediction errors.",
+      "outcome": "A notebook with a baseline, residual plot, and MAE or RMSE."
+    }
+  },
+  "Classification": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=classification%20machine%20learning%20StatQuest%20precision%20recall"
+    },
+    "guide": {
+      "title": "Classification metrics",
+      "label": "Written guide",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    },
+    "project": {
+      "title": "Message category classifier",
+      "objective": "Train a simple classifier to categorize short messages and inspect precision and recall.",
+      "outcome": "A working classifier with a confusion matrix and threshold discussion."
+    }
+  },
+  "Decision trees": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=decision%20trees%20machine%20learning%20StatQuest"
+    },
+    "guide": {
+      "title": "Decision trees",
+      "label": "Written guide",
+      "url": "https://scikit-learn.org/stable/modules/tree.html"
+    },
+    "project": {
+      "title": "Readable decision tree",
+      "objective": "Train a shallow decision tree on a small dataset and visualize its decision rules.",
+      "outcome": "A small model whose splits can be explained in plain language."
+    }
+  },
+  "Random forests": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=random%20forest%20machine%20learning%20StatQuest"
+    },
+    "guide": {
+      "title": "Ensemble methods",
+      "label": "Written guide",
+      "url": "https://scikit-learn.org/stable/modules/ensemble.html#forests-of-randomized-trees"
+    },
+    "project": {
+      "title": "Tree ensemble comparison",
+      "objective": "Compare one decision tree with a random forest on the same dataset.",
+      "outcome": "A notebook comparing test metrics and feature importance caveats."
+    }
+  },
+  "Model evaluation": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=machine%20learning%20model%20evaluation%20StatQuest"
+    },
+    "guide": {
+      "title": "Model evaluation",
+      "label": "Written guide",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    },
+    "project": {
+      "title": "Model scorecard",
+      "objective": "Evaluate two candidate models using suitable metrics and cross-validation.",
+      "outcome": "A scorecard explaining why the chosen metric matches the task."
+    }
+  },
+  "Feature engineering": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=feature%20engineering%20machine%20learning%20tutorial"
+    },
+    "guide": {
+      "title": "Preprocessing data",
+      "label": "Written guide",
+      "url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+    },
+    "project": {
+      "title": "Feature preparation pipeline",
+      "objective": "Build a preprocessing pipeline for numeric and categorical columns and compare it with raw inputs.",
+      "outcome": "A reproducible pipeline that avoids fitting transformations on test data."
+    }
+  },
+  "Neural networks": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=3Blue1Brown%20neural%20networks%20explained"
+    },
+    "guide": {
+      "title": "Neural networks and deep learning",
+      "label": "Written guide",
+      "url": "http://neuralnetworksanddeeplearning.com/"
+    },
+    "project": {
+      "title": "Tiny neural network",
+      "objective": "Implement a small feed-forward network for a toy classification dataset using NumPy.",
+      "outcome": "A working forward pass and a short explanation of layers and weights."
+    }
+  },
+  "Activation functions": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=activation%20functions%20neural%20networks%20StatQuest"
+    },
+    "guide": {
+      "title": "Dive into Deep Learning: Activation Functions",
+      "label": "Written guide",
+      "url": "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html"
+    },
+    "project": {
+      "title": "Activation function comparison",
+      "objective": "Plot sigmoid, tanh, and ReLU, then train a tiny model with different activations.",
+      "outcome": "A notebook comparing function shapes and training behavior."
+    }
+  },
+  "Backpropagation": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=3Blue1Brown%20backpropagation%20neural%20networks"
+    },
+    "guide": {
+      "title": "Dive into Deep Learning: Backpropagation",
+      "label": "Written guide",
+      "url": "https://d2l.ai/chapter_multilayer-perceptrons/backprop.html"
+    },
+    "project": {
+      "title": "Gradient-checking demo",
+      "objective": "Implement a tiny neural network and compare analytical gradients with numerical approximations.",
+      "outcome": "A small program showing that backprop gradients match numerical checks."
+    }
+  },
+  "PyTorch": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=PyTorch%20beginner%20tutorial%20training%20loop"
+    },
+    "guide": {
+      "title": "PyTorch Tutorials",
+      "label": "Written guide",
+      "url": "https://pytorch.org/tutorials/"
+    },
+    "project": {
+      "title": "PyTorch training loop",
+      "objective": "Train a small classifier using tensors, Dataset, DataLoader, and an optimizer.",
+      "outcome": "A saved model plus a reproducible training and inference script."
+    }
+  },
+  "Convolutional neural networks": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=CNN%20convolutional%20neural%20networks%20explained"
+    },
+    "guide": {
+      "title": "CS231n Convolutional Neural Networks",
+      "label": "Written guide",
+      "url": "https://cs231n.github.io/convolutional-networks/"
+    },
+    "project": {
+      "title": "Image classifier",
+      "objective": "Train a small CNN on a beginner image dataset and inspect several correct and incorrect predictions.",
+      "outcome": "A working image classifier with an error gallery."
+    }
+  },
+  "Sequence models": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=RNN%20LSTM%20sequence%20models%20explained"
+    },
+    "guide": {
+      "title": "Dive into Deep Learning: Recurrent Neural Networks",
+      "label": "Written guide",
+      "url": "https://d2l.ai/chapter_recurrent-neural-networks/index.html"
+    },
+    "project": {
+      "title": "Sequence forecaster",
+      "objective": "Build a simple sequence model to predict the next value in a synthetic time series.",
+      "outcome": "A notebook that compares predictions with a simple baseline."
+    }
+  },
+  "Training and optimization": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=deep%20learning%20optimization%20learning%20rate%20Adam%20explained"
+    },
+    "guide": {
+      "title": "Dive into Deep Learning: Optimization",
+      "label": "Written guide",
+      "url": "https://d2l.ai/chapter_optimization/index.html"
+    },
+    "project": {
+      "title": "Optimizer experiment",
+      "objective": "Train the same small model with two optimizers or learning rates and compare the loss curves.",
+      "outcome": "A notebook with plotted learning curves and a short conclusion."
+    }
+  },
+  "Text preprocessing": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=NLP%20text%20preprocessing%20tutorial"
+    },
+    "guide": {
+      "title": "NLTK book: Processing Raw Text",
+      "label": "Written guide",
+      "url": "https://www.nltk.org/book/ch03.html"
+    },
+    "project": {
+      "title": "Text cleaning pipeline",
+      "objective": "Create a preprocessing function for a small text dataset and compare raw versus normalized tokens.",
+      "outcome": "A tested pipeline with examples of what each transformation changes."
+    }
+  },
+  "Tokenization": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=Hugging%20Face%20tokenization%20explained"
+    },
+    "guide": {
+      "title": "Hugging Face: Tokenizers",
+      "label": "Written guide",
+      "url": "https://huggingface.co/docs/transformers/tokenizer_summary"
+    },
+    "project": {
+      "title": "Tokenizer inspector",
+      "objective": "Compare how two tokenizers split the same set of sentences, including punctuation and uncommon words.",
+      "outcome": "A notebook reporting token counts and notable tokenization differences."
+    }
+  },
+  "Word embeddings": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=word%20embeddings%20explained%20NLP"
+    },
+    "guide": {
+      "title": "TensorFlow: Word Embeddings",
+      "label": "Written guide",
+      "url": "https://www.tensorflow.org/text/guide/word_embeddings"
+    },
+    "project": {
+      "title": "Embedding similarity explorer",
+      "objective": "Load a small pretrained embedding model and inspect nearest words using cosine similarity.",
+      "outcome": "A notebook showing that vector similarity can capture useful relationships and biases."
+    }
+  },
+  "Attention mechanisms": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=attention%20mechanism%20explained%203Blue1Brown"
+    },
+    "guide": {
+      "title": "The Illustrated Transformer",
+      "label": "Written guide",
+      "url": "https://jalammar.github.io/illustrated-transformer/"
+    },
+    "project": {
+      "title": "Attention weight viewer",
+      "objective": "Implement scaled dot-product attention on a tiny sequence and visualize the attention weights.",
+      "outcome": "A notebook with a heatmap and an explanation of query, key, and value."
+    }
+  },
+  "Transformer architecture": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=transformer%20architecture%20explained"
+    },
+    "guide": {
+      "title": "The Illustrated Transformer",
+      "label": "Written guide",
+      "url": "https://jalammar.github.io/illustrated-transformer/"
+    },
+    "project": {
+      "title": "Mini transformer map",
+      "objective": "Draw and annotate a transformer block, then trace a short input through its major stages.",
+      "outcome": "A clear architecture diagram and a short walkthrough of data flow."
+    }
+  },
+  "Hugging Face": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=Hugging%20Face%20transformers%20course%20introduction"
+    },
+    "guide": {
+      "title": "Hugging Face Course",
+      "label": "Written guide",
+      "url": "https://huggingface.co/learn/nlp-course/chapter1/1"
+    },
+    "project": {
+      "title": "Pretrained model explorer",
+      "objective": "Use a Hugging Face pipeline to run sentiment analysis on sample text and inspect model metadata.",
+      "outcome": "A small script or notebook with reproducible inference examples."
+    }
+  },
+  "Fine-tuning pretrained models": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=Hugging%20Face%20fine%20tuning%20pretrained%20model%20tutorial"
+    },
+    "guide": {
+      "title": "Fine-tune a pretrained model",
+      "label": "Written guide",
+      "url": "https://huggingface.co/docs/transformers/training"
+    },
+    "project": {
+      "title": "Text classifier fine-tune",
+      "objective": "Fine-tune a small pretrained model on a compact public text dataset and compare it with zero-shot or baseline predictions.",
+      "outcome": "A saved model, evaluation metrics, and notes on dataset limitations."
+    }
+  },
+  "LLM fundamentals": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=LLM%20how%20large%20language%20models%20work%20explained"
+    },
+    "guide": {
+      "title": "The Illustrated GPT-2",
+      "label": "Written guide",
+      "url": "https://jalammar.github.io/illustrated-gpt2/"
+    },
+    "project": {
+      "title": "Token prediction walkthrough",
+      "objective": "Use a language-model interface or toy example to inspect next-token probabilities and compare sampling settings.",
+      "outcome": "A short notebook or report explaining context, next-token prediction, and uncertainty."
+    }
+  },
+  "Prompt engineering": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=prompt%20engineering%20tutorial%20examples"
+    },
+    "guide": {
+      "title": "Prompt Engineering Guide",
+      "label": "Written guide",
+      "url": "https://www.promptingguide.ai/"
+    },
+    "project": {
+      "title": "Prompt comparison lab",
+      "objective": "Design prompts for a classification or extraction task and compare outputs across a fixed test set.",
+      "outcome": "A prompt test sheet with examples, failure cases, and a preferred version."
+    }
+  },
+  "System prompts": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=system%20prompts%20explained%20LLM%20applications"
+    },
+    "guide": {
+      "title": "OpenAI: Prompt engineering",
+      "label": "Written guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    },
+    "project": {
+      "title": "Bounded assistant specification",
+      "objective": "Write a system instruction for a study assistant with scope, tone, refusal boundaries, and output format.",
+      "outcome": "A tested prompt with examples showing expected and unexpected behavior."
+    }
+  },
+  "Structured outputs": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=structured%20outputs%20JSON%20schema%20LLM%20tutorial"
+    },
+    "guide": {
+      "title": "OpenAI: Structured Outputs",
+      "label": "Written guide",
+      "url": "https://platform.openai.com/docs/guides/structured-outputs"
+    },
+    "project": {
+      "title": "Validated extraction tool",
+      "objective": "Extract structured fields from sample text into a JSON schema and validate the result.",
+      "outcome": "A small script that handles valid output and validation errors."
+    }
+  },
+  "LLM APIs": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=LLM%20API%20tutorial%20Python%20beginner"
+    },
+    "guide": {
+      "title": "OpenAI API quickstart",
+      "label": "Written guide",
+      "url": "https://platform.openai.com/docs/quickstart"
+    },
+    "project": {
+      "title": "Model API wrapper",
+      "objective": "Create a small Python client wrapper with configuration, timeout handling, and clear error messages.",
+      "outcome": "A reusable module with a minimal demo; keep API keys in environment variables."
+    }
+  },
+  "Embeddings": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=embeddings%20vector%20search%20explained"
+    },
+    "guide": {
+      "title": "OpenAI: Embeddings",
+      "label": "Written guide",
+      "url": "https://platform.openai.com/docs/guides/embeddings"
+    },
+    "project": {
+      "title": "Semantic search demo",
+      "objective": "Embed a small collection of notes and retrieve the most similar note for a query.",
+      "outcome": "A runnable semantic search demo with a few relevance checks."
+    }
+  },
+  "Vector databases": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=vector%20databases%20explained%20embeddings"
+    },
+    "guide": {
+      "title": "Pinecone: Vector database",
+      "label": "Written guide",
+      "url": "https://docs.pinecone.io/guides/get-started/overview"
+    },
+    "project": {
+      "title": "Mini vector index",
+      "objective": "Store text chunks with embeddings and metadata, then retrieve nearest matches with a metadata filter.",
+      "outcome": "A small searchable index with documented retrieval examples."
+    }
+  },
+  "Retrieval-Augmented Generation": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=RAG%20retrieval%20augmented%20generation%20explained%20tutorial"
+    },
+    "guide": {
+      "title": "LlamaIndex: RAG",
+      "label": "Written guide",
+      "url": "https://docs.llamaindex.ai/en/stable/understanding/rag/"
+    },
+    "project": {
+      "title": "Grounded notes assistant",
+      "objective": "Build a small question-answering app over a few public documents and show the retrieved source for each answer.",
+      "outcome": "A working demo that cites source chunks and admits when evidence is missing."
+    }
+  },
+  "Tool calling": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=LLM%20function%20calling%20tool%20use%20tutorial"
+    },
+    "guide": {
+      "title": "OpenAI: Function calling",
+      "label": "Written guide",
+      "url": "https://platform.openai.com/docs/guides/function-calling"
+    },
+    "project": {
+      "title": "Safe calculator tool",
+      "objective": "Connect a model to a narrowly scoped calculator or unit-conversion function with input validation.",
+      "outcome": "A demo that validates arguments, executes the function, and returns its result."
+    }
+  },
+  "Agent architectures": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=AI%20agent%20architecture%20ReAct%20explained"
+    },
+    "guide": {
+      "title": "Hugging Face Agents Course",
+      "label": "Written guide",
+      "url": "https://huggingface.co/learn/agents-course/unit0/introduction"
+    },
+    "project": {
+      "title": "Single-task research agent",
+      "objective": "Build a bounded agent that can search a small local knowledge base and summarize selected results.",
+      "outcome": "A traceable agent with a defined stop condition and a manual fallback."
+    }
+  },
+  "Workflow orchestration": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=workflow%20orchestration%20LangGraph%20tutorial"
+    },
+    "guide": {
+      "title": "LangGraph: Workflows and agents",
+      "label": "Written guide",
+      "url": "https://docs.langchain.com/oss/python/langgraph/workflows-agents"
+    },
+    "project": {
+      "title": "Approval-based workflow",
+      "objective": "Create a three-step workflow with validation, retry handling, and a human approval checkpoint.",
+      "outcome": "A deterministic workflow graph with visible state transitions."
+    }
+  },
+  "Memory concepts": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=AI%20agent%20memory%20concepts%20explained"
+    },
+    "guide": {
+      "title": "LangGraph: Memory",
+      "label": "Written guide",
+      "url": "https://docs.langchain.com/oss/python/langgraph/add-memory"
+    },
+    "project": {
+      "title": "Session memory demo",
+      "objective": "Create a small assistant that stores explicit session preferences and can clear or summarize its state.",
+      "outcome": "A demo that distinguishes session state from long-term memory and documents retention."
+    }
+  },
+  "Multi-step reasoning workflows": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=multi%20step%20AI%20agent%20workflow%20tutorial"
+    },
+    "guide": {
+      "title": "Anthropic: Building effective agents",
+      "label": "Written guide",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    "project": {
+      "title": "Plan-execute-review workflow",
+      "objective": "Build a task pipeline that creates a plan, performs bounded steps, and checks the result against a rubric.",
+      "outcome": "A workflow with intermediate artifacts, verification, and a fallback path."
+    }
+  },
+  "Agent evaluation": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=AI%20agent%20evaluation%20tutorial"
+    },
+    "guide": {
+      "title": "Hugging Face Agents Course: Observability and evaluation",
+      "label": "Written guide",
+      "url": "https://huggingface.co/learn/agents-course/"
+    },
+    "project": {
+      "title": "Agent test set",
+      "objective": "Create a small set of representative tasks and score agent completion, tool selection, and unsupported claims.",
+      "outcome": "An evaluation report with repeatable test cases and failure categories."
+    }
+  },
+  "Safety and guardrails": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=LLM%20safety%20guardrails%20prompt%20injection%20explained"
+    },
+    "guide": {
+      "title": "OWASP Top 10 for LLM Applications",
+      "label": "Written guide",
+      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+    },
+    "project": {
+      "title": "Guarded tool workflow",
+      "objective": "Add permission checks, input validation, output validation, and an approval step to a toy tool-using assistant.",
+      "outcome": "A test suite demonstrating allowed, rejected, and approval-required actions."
+    }
+  },
+  "FastAPI": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=FastAPI%20beginner%20tutorial%20freeCodeCamp"
+    },
+    "guide": {
+      "title": "FastAPI Tutorial",
+      "label": "Written guide",
+      "url": "https://fastapi.tiangolo.com/tutorial/"
+    },
+    "project": {
+      "title": "AI inference API",
+      "objective": "Create a typed FastAPI endpoint that accepts input and returns a predictable mock inference response.",
+      "outcome": "A documented API with request validation and interactive OpenAPI docs."
+    }
+  },
+  "Backend integration": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=FastAPI%20backend%20integration%20database%20tutorial"
+    },
+    "guide": {
+      "title": "FastAPI: SQL databases",
+      "label": "Written guide",
+      "url": "https://fastapi.tiangolo.com/tutorial/sql-databases/"
+    },
+    "project": {
+      "title": "Persistent AI job API",
+      "objective": "Build an API that stores user requests and job status in a database, separating routes from service logic.",
+      "outcome": "A tested API with persistence, configuration, and clear service boundaries."
+    }
+  },
+  "Docker": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=Docker%20tutorial%20for%20beginners%20freeCodeCamp"
+    },
+    "guide": {
+      "title": "Docker Get Started",
+      "label": "Written guide",
+      "url": "https://docs.docker.com/get-started/"
+    },
+    "project": {
+      "title": "Containerized inference service",
+      "objective": "Package a small FastAPI app in a Docker image and run it with environment-based configuration.",
+      "outcome": "A reproducible container build and run guide."
+    }
+  },
+  "Cloud deployment": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=deploy%20FastAPI%20app%20cloud%20tutorial%20beginner"
+    },
+    "guide": {
+      "title": "FastAPI deployment concepts",
+      "label": "Written guide",
+      "url": "https://fastapi.tiangolo.com/deployment/concepts/"
+    },
+    "project": {
+      "title": "Deploy a small API",
+      "objective": "Deploy a small API to a cloud platform's free or student tier, without adding paid services unless approved.",
+      "outcome": "A public health-check endpoint and deployment notes including limitations."
+    }
+  },
+  "CI/CD fundamentals": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=GitHub%20Actions%20CI%20CD%20beginner%20tutorial"
+    },
+    "guide": {
+      "title": "GitHub Actions documentation",
+      "label": "Written guide",
+      "url": "https://docs.github.com/en/actions"
+    },
+    "project": {
+      "title": "Automated test pipeline",
+      "objective": "Create a GitHub Actions workflow that installs dependencies and runs tests on each pull request.",
+      "outcome": "A green CI workflow with documented test commands."
+    }
+  },
+  "Model monitoring": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=machine%20learning%20model%20monitoring%20drift%20tutorial"
+    },
+    "guide": {
+      "title": "Evidently: ML monitoring",
+      "label": "Written guide",
+      "url": "https://docs.evidentlyai.com/"
+    },
+    "project": {
+      "title": "Prediction monitoring report",
+      "objective": "Log sample predictions and compare incoming feature distributions against a reference dataset.",
+      "outcome": "A report with drift indicators and a note explaining why drift is not automatically model failure."
+    }
+  },
+  "Evaluation pipelines": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=RAG%20evaluation%20Ragas%20tutorial"
+    },
+    "guide": {
+      "title": "Ragas documentation",
+      "label": "Written guide",
+      "url": "https://docs.ragas.io/en/stable/"
+    },
+    "project": {
+      "title": "Repeatable RAG evaluation",
+      "objective": "Create a small question-and-reference dataset and run repeatable checks on retrieval relevance and answer faithfulness.",
+      "outcome": "An evaluation report that can be rerun after changing prompts or retrieval settings."
+    }
+  },
+  "Cost and latency optimization": {
+    "video": {
+      "title": "Video lesson",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/results?search_query=LLM%20cost%20latency%20optimization%20tutorial"
+    },
+    "guide": {
+      "title": "OpenAI: Production best practices",
+      "label": "Written guide",
+      "url": "https://platform.openai.com/docs/guides/production-best-practices"
+    },
+    "project": {
+      "title": "Latency and cost benchmark",
+      "objective": "Benchmark a small API workflow and compare streaming, caching, and a smaller model where available.",
+      "outcome": "A short report with measured latency, estimated token cost, and quality trade-offs."
+    }
+  }
+};
+
+      function renderTopicResources(topic) {
+        const r = topicResources[topic];
+        if (!r) return "";
+        return `
+          <div class="topic-resource-grid">
+            <article class="topic-resource">
+              <div class="resource-kind">01 · VIDEO</div>
+              <h4>${r.video.title}</h4>
+              <p>Watch a focused lesson on this exact topic.</p>
+              <a href="${r.video.url}" target="_blank" rel="noopener noreferrer">Open on YouTube <span>↗</span></a>
+            </article>
+            <article class="topic-resource">
+              <div class="resource-kind">02 · DOCUMENTATION</div>
+              <h4>${r.guide.title}</h4>
+              <p>Read the explanation and use it as your reference while learning.</p>
+              <a href="${r.guide.url}" target="_blank" rel="noopener noreferrer">Read guide <span>↗</span></a>
+            </article>
+            <article class="topic-resource project-resource">
+              <div class="resource-kind">03 · BUILD</div>
+              <h4>${r.project.title}</h4>
+              <p><strong>Objective:</strong> ${r.project.objective}</p>
+              <p><strong>Expected outcome:</strong> ${r.project.outcome}</p>
+              <span class="build-note">Build it yourself · Add the result to your portfolio</span>
+            </article>
+          </div>`;
+      }
+
       const projectDetails = {
         "Python Portfolio Project": ["Build a polished command-line application that solves a practical everyday problem.", ["Python", "Git", "Testing", "Documentation"], "A packaged, tested tool with clear usage instructions.", ["Choose a real problem", "Design the CLI", "Implement core logic", "Add tests and README"]],
         "Exploratory Data Analysis": ["Clean a public dataset and turn findings into a reproducible analysis report.", ["Pandas", "NumPy", "Statistics", "Visualization"], "A documented notebook that identifies patterns and unanswered questions.", ["Define questions", "Clean data", "Analyze distributions", "Present findings"]],
@@ -839,7 +1851,7 @@
           <section class="detail-section"><h3>Learning objectives</h3><ul>${detail.objectives.map(item => `<li>${item}</li>`).join("")}</ul></section>
           <section class="detail-section"><h3>${m.type === "project" ? "Skills required" : "Topics to understand"}</h3><ul>${detail.understand.map(item => `<li>${item}</li>`).join("")}</ul></section>
           <section class="detail-section"><h3>${m.type === "project" ? "Implementation tasks" : "Practical exercises"}</h3><ul>${detail.exercises.map(item => `<li>${item}</li>`).join("")}</ul></section>
-          <section class="detail-section"><h3>Recommended resources</h3><div class="resource-list">${resources.slice(m.phase % 5, m.phase % 5 + 3).map(r => `<a href="https://${r[1]}" target="_blank" rel="noopener noreferrer"><span>${r[0]}</span><span>↗</span></a>`).join("")}</div></section>
+          <section class="detail-section"><h3>Learn and build</h3>${m.type === "topic" ? renderTopicResources(m.title) : `<div class="resource-list"><a href="${m.phase === 0 ? "https://docs.python.org/3/tutorial/" : m.phase === 1 ? "https://pandas.pydata.org/docs/getting_started/intro_tutorials/" : m.phase === 2 ? "https://scikit-learn.org/stable/tutorial/index.html" : m.phase === 3 ? "https://pytorch.org/tutorials/" : m.phase === 4 ? "https://huggingface.co/learn/nlp-course/" : m.phase === 5 ? "https://platform.openai.com/docs/guides/" : m.phase === 6 ? "https://huggingface.co/learn/agents-course/" : "https://fastapi.tiangolo.com/tutorial/"}" target="_blank" rel="noopener noreferrer"><span>Open phase learning resources</span><span>↗</span></a></div>`}</section>
           ${detail.project ? `<section class="detail-section"><h3>${m.type === "project" ? "Expected outcome" : "Related project"}</h3><p>${detail.project}</p></section>` : ""}
           ${detail.deliverables ? `<section class="detail-section"><h3>Deliverables</h3><ul>${detail.deliverables.map(item => `<li>${item}</li>`).join("")}</ul></section>` : ""}
           <section class="detail-section"><h3>Completion criteria</h3><p>${detail.criteria}</p></section>
