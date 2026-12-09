@@ -109,11 +109,146 @@ section[id^=level-]{scroll-margin-top:4.5rem}
 </style>
 <link rel="stylesheet" href="../assets/roadmap-hub-theme.css">
 <link rel="stylesheet" href="../assets/hub-nav.css">
+<style>
+:root{--c:#c8f36a;--rgb:200,243,106;--bg:rgba(200,243,106,.07);--line:#263038;--ease:cubic-bezier(.2,.8,.2,1);--t:160ms}
+html{color-scheme:dark;scroll-padding-top:6.5rem}
+body{position:relative;isolation:isolate;min-width:320px;overflow-x:hidden;background:#090c0f;color:#f4f7f5;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;letter-spacing:0}
+body::before{content:"";position:fixed;inset:-4% -2%;z-index:-1;pointer-events:none;opacity:.68;background-image:radial-gradient(ellipse at 78% 12%,rgba(198,243,106,.13),transparent 31rem),radial-gradient(ellipse at 12% 38%,rgba(116,215,208,.09),transparent 28rem),radial-gradient(circle at 50% 75%,rgba(198,243,106,.055),transparent 34rem),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22700%22%20viewBox%3D%220%200%20900%20700%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c6f36a%22%20stroke-width%3D%221.1%22%20opacity%3D%22.26%22%3E%3Cpath%20d%3D%22M38%20112%20155%2058%20274%20132%20392%2068%20510%20150%20648%2076%20820%20154M38%20112%20112%20264%20274%20132%20330%20310%20510%20150%20564%20330%20820%20154%20766%20330M112%20264%20230%20420%20330%20310%20450%20470%20564%20330%20680%20470%20766%20330M230%20420%20154%20590%20450%20470%20390%20640%20680%20470%20790%20610M392%2068%20450%20470M648%2076%20564%20330M155%2058%20112%20264M820%20154%20790%20610%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23c6f36a%22%20opacity%3D%22.68%22%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%22112%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%2258%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22132%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22392%22%20cy%3D%2268%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22510%22%20cy%3D%22150%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22648%22%20cy%3D%2276%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22820%22%20cy%3D%22154%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%22264%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22310%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22330%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22766%22%20cy%3D%22330%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22420%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22470%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22470%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22154%22%20cy%3D%22590%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22640%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22790%22%20cy%3D%22610%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2374d7d0%22%20opacity%3D%22.55%22%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22310%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22470%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22420%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),radial-gradient(rgba(198,243,106,.19) .8px,transparent .8px);background-size:auto,auto,auto,min(900px,180vw) auto,34px 34px;background-position:center,center,center,right 4% top 2%,0 0;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.58;background:radial-gradient(ellipse at 50% 42%,transparent 28%,rgba(4,7,6,.34) 100%)}
+body::before{opacity:.58;background-image:radial-gradient(ellipse at 78% 14%,rgba(200,243,106,.11),transparent 31rem),linear-gradient(rgba(200,243,106,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(200,243,106,.08) 1px,transparent 1px);background-size:auto,64px 64px,64px 64px;background-position:center,right 7% top 0,right 7% top 0;background-repeat:no-repeat,repeat,repeat;mask-image:radial-gradient(ellipse at 77% 22%,#000 0,rgba(0,0,0,.82) 38%,transparent 78%)}
+body>main{position:relative;z-index:1}
+body>header.site-header{position:sticky;top:0;z-index:30;border-color:rgba(255,255,255,.09);background:rgba(9,12,15,.9);backdrop-filter:blur(18px)}
+.site-header .nav-link{color:#9aa7a2}
+.site-header .nav-link:hover,.site-header .nav-link:focus-visible,.site-header .nav-link[aria-current=true]{background:rgba(255,255,255,.08);color:#f4f7f5}
+.page-shell{max-width:1180px;margin:0 auto;padding:0 24px 96px}
+.roadmap-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(290px,.72fr);align-items:end;gap:48px;min-height:470px;padding:74px 0 62px}
+.roadmap-hero::after{content:"";position:absolute;right:8%;bottom:50px;width:260px;height:260px;border:1px solid rgba(116,215,208,.12);border-radius:50%;box-shadow:0 0 100px rgba(116,215,208,.07),inset 0 0 80px rgba(116,215,208,.025);pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.roadmap-hero .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:#c8f36a;font-size:11px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+.roadmap-hero .eyebrow::before{content:"";width:30px;height:1px;background:currentColor}
+.roadmap-hero h1{max-width:720px;margin:0;color:#f4f7f5;font-size:clamp(48px,6vw,76px);font-weight:760;letter-spacing:-.075em;line-height:.92}
+.roadmap-hero h1 span{display:block;margin-top:8px;color:transparent;-webkit-text-stroke:1px rgba(244,247,245,.48)}
+.roadmap-hero .hero-description{max-width:620px;margin:22px 0 0;color:#9aa7a2;font-size:clamp(15px,1.7vw,18px);line-height:1.7}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:24px}
+.cta-btn{min-height:46px;padding:0 16px;border:1px solid #c8f36a;border-radius:8px;background:#c8f36a;color:#10140d;font-size:13px;font-weight:750}
+.cta-btn:hover{filter:brightness(1.05);box-shadow:0 8px 24px rgba(200,243,106,.14)}
+.hero-link{color:#9aa7a2;font-size:12px;font-weight:650;text-decoration:none}
+.hero-link:hover{color:#f4f7f5}
+.hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;align-self:end;margin-bottom:8px;overflow:hidden;border:1px solid #263038;border-radius:16px;background:rgba(16,21,26,.86);box-shadow:0 24px 70px rgba(0,0,0,.2);backdrop-filter:blur(14px)}
+.hero-stat{min-height:104px;padding:18px;border-right:1px solid #263038}
+.hero-stat:nth-child(2n){border-right:0}
+.hero-stat:nth-child(n+3){border-top:1px solid #263038}
+.hero-stat strong{display:block;color:#f4f7f5;font-size:27px;line-height:1;letter-spacing:-.04em}
+.hero-stat span{display:block;margin-top:9px;color:#9aa7a2;font-size:11px}
+.overall-track{height:4px;margin-top:12px;overflow:hidden;border-radius:999px;background:#283137}
+.overall-track i{display:block;width:0;height:100%;border-radius:inherit;background:#c8f36a;transition:width .5s ease}
+#roadmaps,#progress{scroll-margin-top:6rem}
+.journey-toolbar{position:sticky;top:60px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 -24px 24px;padding:12px 24px;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:rgba(9,12,15,.92);backdrop-filter:blur(18px)}
+#legend{display:none}
+#jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#jump::-webkit-scrollbar{display:none}
+#jump a{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #263038;border-radius:50%;background:#10151a;color:#9aa7a2;font:700 11px ui-monospace,monospace;text-decoration:none;transition:background .18s ease,border-color .18s ease,color .18s ease}
+#jump a:hover,#jump a[aria-current=step]{border-color:#c8f36a;background:rgba(200,243,106,.08);color:#c8f36a}
+.toolbar-status{min-width:210px;color:#9aa7a2;font-size:12px;text-align:right}
+.toolbar-status strong{color:#f4f7f5}
+.road{position:relative;min-height:1800px;overflow:visible}
+.road-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.road-edge,.road-base,.road-progress,.road-center{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.road-edge{stroke:rgba(255,255,255,.08);stroke-width:52}
+.road-base{stroke:#20282d;stroke-width:48}
+.road-progress{stroke:#c8f36a;stroke-width:48;stroke-dasharray:none;stroke-dashoffset:0;filter:drop-shadow(0 0 10px rgba(200,243,106,.25))}
+.road-center{stroke:rgba(255,255,255,.34);stroke-width:2;stroke-dasharray:12 16}
+.road-phase{position:absolute;z-index:3;width:300px;padding:14px 16px;scroll-margin-top:120px;border:1px solid color-mix(in srgb,var(--phase) 18%,transparent);border-left:2px solid var(--phase);border-radius:0 12px 12px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--phase) 9%,rgba(16,21,26,.94)),rgba(16,21,26,.64));box-shadow:0 12px 36px rgba(0,0,0,.14)}
+.road-phase.left{border-left:1px solid color-mix(in srgb,var(--phase) 18%,transparent);border-right:2px solid var(--phase);border-radius:12px 0 0 12px;background:linear-gradient(270deg,color-mix(in srgb,var(--phase) 9%,rgba(16,21,26,.94)),rgba(16,21,26,.64))}
+.phase-kicker{color:var(--phase);font:700 10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.road-phase h2{margin:8px 0 5px;color:#f4f7f5;font-size:22px;letter-spacing:-.035em;line-height:1.15}
+.road-phase p{margin:0;color:#9aa7a2;font-size:12px;line-height:1.55}
+.milestone{--accent:#c8f36a;position:absolute;z-index:5;width:76px;height:76px;padding:0;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;color:#f4f7f5;transition:filter .18s ease,transform .18s ease}
+.milestone:hover{transform:translate(-50%,-50%) scale(1.08)}
+.milestone:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.node-ring{position:absolute;inset:0;display:grid;place-items:center;border:1px solid #3a474f;border-radius:50%;background:#11171a;box-shadow:0 12px 30px rgba(0,0,0,.42),inset 0 0 0 7px #0b0f12;transition:background .22s ease,border-color .22s ease}
+.node-ring span{font:750 11px ui-monospace,monospace}
+.milestone:hover .node-ring,.milestone:focus-visible .node-ring,.milestone.next .node-ring{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#11171a)}
+.milestone.next .node-ring{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent),0 12px 30px rgba(0,0,0,.4),inset 0 0 0 7px #0b0f12}
+.milestone.completed .node-ring{border-color:var(--accent);background:var(--accent);color:#10150f}
+.milestone.completed .node-ring::after{content:"✓";font-size:23px;font-weight:800}
+.milestone.completed .node-ring span{display:none}
+.milestone.project{width:88px;height:88px}
+.milestone.project .node-ring{transform:rotate(45deg);border:1px solid var(--accent);border-radius:21px;background:color-mix(in srgb,var(--accent) 13%,#11171a)}
+.milestone.project .node-ring::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:14px}
+.milestone.project .node-ring span{transform:rotate(-45deg);color:var(--accent)}
+.milestone.project.completed .node-ring{background:var(--accent)}
+.milestone.project.completed .node-ring::after{transform:rotate(-45deg)}
+.milestone.project.completed .node-ring span{display:none}
+.node-label{position:absolute;top:50%;width:255px;transform:translateY(-50%);color:#f4f7f5;font-size:12px;line-height:1.3;text-shadow:0 2px 12px #090c0f;pointer-events:none}
+.node-label strong{display:block;font-weight:650}
+.node-label small{display:block;margin-top:3px;color:#9aa7a2;font:700 9px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.milestone:hover .node-label strong,.milestone:focus-visible .node-label strong{color:var(--accent)}
+.milestone.completed .node-label strong{color:#9aa7a2;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.destination{position:absolute;z-index:6;display:flex;align-items:center;gap:18px;width:300px;transform:translate(-50%,-50%);color:#f4f7f5;text-decoration:none}
+.destination-core{position:relative;display:grid;place-items:center;flex:none;width:112px;height:112px;border:1px solid rgba(200,243,106,.5);border-radius:50%;background:radial-gradient(circle,rgba(200,243,106,.17),rgba(200,243,106,.04) 58%,transparent 60%);box-shadow:0 0 70px rgba(200,243,106,.12)}
+.destination-core:before,.destination-core:after{content:"";position:absolute;border:1px solid rgba(200,243,106,.18);border-radius:50%}
+.destination-core:before{inset:-11px}
+.destination-core:after{inset:-23px}
+.destination-core>span{font-size:30px;font-weight:750;letter-spacing:-.06em}
+.dest-text strong{display:block;font-size:18px}
+.dest-text small{display:block;margin-top:5px;color:#c8f36a;font:700 9px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.milestone-card{padding:clamp(18px,3vw,28px);border:1px solid #263038;border-radius:12px;background:rgba(16,21,26,.94);box-shadow:none}
+.milestone-card:before{display:none}
+.milestone-head{margin-bottom:18px}
+.milestone-icon{width:42px;height:42px;border-color:rgba(200,243,106,.25);border-radius:10px;background:rgba(200,243,106,.07);color:#c8f36a}
+.milestone-title h2{margin:3px 0 5px;color:#f4f7f5;font-size:clamp(19px,2.4vw,24px);font-weight:700;letter-spacing:-.035em}
+.milestone-title p{color:#9aa7a2}
+.milestone-count{border-color:#263038;border-radius:6px;background:#10151a;color:#9aa7a2;font-variant-numeric:tabular-nums}
+.milestone-progress{height:4px;margin:17px 0 14px;background:#283137}
+.milestone-progress span{background:#c8f36a}
+.milestone-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.milestone-item{min-height:58px;gap:10px;padding:10px 12px;border-color:#263038;border-radius:8px;background:rgba(9,12,15,.62)}
+.milestone-item:hover{transform:none;border-color:rgba(200,243,106,.45);background:rgba(200,243,106,.035)}
+.milestone-item input{accent-color:#c8f36a}
+.milestone-number{width:27px;height:27px;border-color:#3a474f;border-radius:6px;color:#9aa7a2}
+.milestone-text{color:#d5ddd9;font-size:12px}
+.milestone-item.is-done{border-color:rgba(200,243,106,.28);background:rgba(200,243,106,.055)}
+.milestone-item.is-done .milestone-number,.milestone-item.is-done .milestone-check{color:#c8f36a}
+.milestone-item.is-done .milestone-text{color:#87938e;text-decoration-color:rgba(200,243,106,.45)}
+.next-step{margin-top:40px;padding:24px;border:1px solid #263038;border-radius:12px;background:rgba(16,21,26,.94)}
+.next-step a:hover{border-color:#3a474f}
+.drawer{border-color:#263038;background:#10151a}
+.code{border-color:#263038;background:#090c0f}
+.chip{border-color:#263038;border-radius:6px;background:#10151a;color:#bdc7c2}
+.eyebrow,.accent{color:#c8f36a}
+.road.compact .road-edge{stroke-width:34}
+.road.compact .road-base,.road.compact .road-progress{stroke-width:30}
+.road.compact .milestone{width:48px;height:48px}
+.road.compact .milestone.project{width:54px;height:54px}
+.road.compact .node-ring{box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 0 0 4px #0b0f12}
+.road.compact .node-ring span{font-size:10px}
+.road.compact .milestone.project .node-ring{border-radius:12px}
+.road.compact .milestone.project .node-ring::before{inset:4px;border-radius:9px}
+.road.compact .milestone.project.completed .node-ring::after{content:"✓"}
+.road.compact .road-phase{width:auto;padding:8px 10px 9px;border:0;border-left:2px solid var(--phase);border-radius:0 10px 10px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--phase) 10%,#10151a),rgba(16,21,26,.72) 78%,transparent)}
+.road.compact .road-phase h2{font-size:20px;line-height:1.2}
+.road.compact .road-phase p{margin-top:3px;font-size:11px}
+.road.compact .node-label{max-width:calc(100vw - 120px);padding:6px 8px;border:1px solid rgba(255,255,255,.07);border-radius:9px;background:rgba(13,18,22,.9);box-shadow:0 6px 18px rgba(0,0,0,.22);font-size:12px}
+.road.compact .node-label small{font-size:9px}
+.road.compact .destination{width:auto;transform:translate(-50%,-50%);gap:14px}
+.road.compact .destination-core{width:78px;height:78px}
+.road.compact .destination-core:after{inset:-17px}
+.road.compact .destination-core:before{inset:-8px}
+.road.compact .destination-core>span{font-size:22px}
+.road.compact .dest-text strong{font-size:15px}
+.road.compact .dest-text small{font-size:8px}
+section[id^=level-]{scroll-margin-top:120px}
+@media(max-width:900px){.roadmap-hero{grid-template-columns:1fr;min-height:0;gap:30px;padding:62px 0 48px}.hero-stats{width:min(100%,560px);margin:0}.roadmap-hero h1{font-size:clamp(48px,9vw,72px)}.journey-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.toolbar-status{display:block;min-width:0;order:-1;text-align:left}}
+@media(max-width:700px){.page-shell{padding-right:18px;padding-left:18px}.journey-toolbar{top:56px;margin-right:-18px;margin-left:-18px;padding-right:18px;padding-left:18px}.toolbar-status{min-width:0;font-size:11px}}
+@media(max-width:560px){.page-shell{padding-bottom:72px}.roadmap-hero{gap:26px;padding:46px 0 38px}.roadmap-hero .eyebrow{font-size:10px}.roadmap-hero h1{font-size:clamp(42px,10vw,52px)}.roadmap-hero .hero-description{margin-top:17px;font-size:15px}.hero-actions{gap:12px;margin-top:20px}.hero-stat{min-height:92px;padding:15px}.hero-stat strong{font-size:23px}.milestone-head{gap:12px}.milestone-title{gap:11px}.milestone-title h2{font-size:20px}.milestone-title p{font-size:12px}.milestone-count{font-size:11px}.milestone-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body class="min-h-screen">
 <script src="../assets/hub-nav.js"></script>
 <a href="#roadmaps" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950">Skip to roadmap</a>
-<header class="sticky top-0 z-30 backdrop-blur bg-slate-900/85 border-b border-slate-700">
+<header class="site-header sticky top-0 z-30 backdrop-blur bg-slate-900/85 border-b border-slate-700">
  <nav class="topic-nav max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3" aria-label="Main">
   <div class="flex items-center gap-3">
    <a href="../" class="flex items-center" aria-label="Roadmap Hub home"><img src="../logos/mascot-dark.svg" alt="Roadmap Hub" class="h-7 w-auto"></a>
@@ -146,13 +281,30 @@ section[id^=level-]{scroll-margin-top:4.5rem}
   <li><a class="nav-link py-3" href="https://github.com/samikhan43/roadmap-hub" target="_blank" rel="noopener noreferrer">GitHub</a></li>
  </ul>
 </header>
-<main class="max-w-4xl mx-auto px-4 py-10">
- <section id="how-it-works" class="mb-8"><div class="eyebrow mb-3">Learning path · Beginner to Professional</div><h1 class="text-4xl sm:text-5xl font-semibold text-white mb-4" style="letter-spacing:-.03em;line-height:1.1">Master SQL, one step at a time.</h1><p class="text-slate-400 text-lg max-w-2xl" style="line-height:1.65">Follow a clear path from your first <span class="mono accent">SELECT</span> to production-grade analytics. Open any node for a lesson, an example and a practice challenge.</p><div class="mt-6"><button id="cta" type="button" class="cta-btn"></button></div></section>
+<main class="page-shell">
+ <section id="how-it-works" class="roadmap-hero">
+  <div class="hero-copy">
+   <div class="eyebrow">Roadmap · SQL Engineering</div>
+   <h1>SQL<span>Roadmap</span></h1>
+   <p class="hero-description">Start with your first <span class="mono accent">SELECT</span> and progress to production-grade analytics. Open any milestone for a lesson, worked example and practice challenge.</p>
+   <div class="hero-actions"><button id="cta" type="button" class="cta-btn"></button><a id="heroExplore" class="hero-link" href="#roadmaps">Explore all levels ↓</a></div>
+  </div>
+  <aside class="hero-stats" aria-label="Roadmap progress summary">
+   <div class="hero-stat"><strong id="heroCompletedStat">0</strong><span>Milestones completed</span></div>
+   <div class="hero-stat"><strong id="heroProgressStat">0%</strong><span>Overall progress</span><div class="overall-track" role="progressbar" aria-label="Overall topic progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="heroProgressTrack"></i></div></div>
+   <div class="hero-stat"><strong id="heroLevelStat">01</strong><span>Current level</span></div>
+   <div class="hero-stat"><strong id="heroRemainingStat">0</strong><span>Milestones remaining</span></div>
+  </aside>
+ </section>
  <section id="roadmaps" aria-label="SQL learning roadmap">
-  <div id="legend" class="flex flex-wrap gap-2 mb-4" data-rh-region aria-busy="true"><div class="rh-skel-wrap" aria-hidden="true"><span class="rh-sk-chip" style="--w:96px;--h:27px"></span><span class="rh-sk-chip" style="--w:96px;--h:27px"></span><span class="rh-sk-chip" style="--w:96px;--h:27px"></span></div></div><nav id="jump" aria-label="Jump to level" class="mb-10 flex gap-2 overflow-x-auto pb-1" data-rh-region aria-busy="true"><div class="rh-skel-wrap" aria-hidden="true"><span class="rh-sk-chip" style="--w:150px;--h:36px"></span><span class="rh-sk-chip" style="--w:150px;--h:36px"></span><span class="rh-sk-chip" style="--w:150px;--h:36px"></span><span class="rh-sk-chip" style="--w:150px;--h:36px"></span><span class="rh-sk-chip" style="--w:150px;--h:36px"></span></div></nav>
-  <div id="progress"><div id="road" data-rh-region aria-busy="true"><div class="rh-skel-wrap" aria-hidden="true"><div class="rh-sk-stack" style="--g:14px"><div class="rh-sk-row" style="--h:72px"><span class="rh-sk" style="--w:40px;--h:40px"></span><span class="rh-sk" style="--w:38%;--h:16px"></span></div><div class="rh-sk-row" style="--h:88px"><span class="rh-sk" style="--w:40px;--h:40px"></span><span class="rh-sk" style="--w:52%;--h:14px"></span><span class="rh-sk" style="--w:30%;--h:11px"></span></div><div class="rh-sk-row" style="--h:88px"><span class="rh-sk" style="--w:40px;--h:40px"></span><span class="rh-sk" style="--w:52%;--h:14px"></span><span class="rh-sk" style="--w:30%;--h:11px"></span></div><div class="rh-sk-row" style="--h:88px"><span class="rh-sk" style="--w:40px;--h:40px"></span><span class="rh-sk" style="--w:52%;--h:14px"></span><span class="rh-sk" style="--w:30%;--h:11px"></span></div><div class="rh-sk-row" style="--h:88px"><span class="rh-sk" style="--w:40px;--h:40px"></span><span class="rh-sk" style="--w:52%;--h:14px"></span><span class="rh-sk" style="--w:30%;--h:11px"></span></div></div></div></div></div>
+  <div id="legend" class="roadmap-legend" data-rh-region aria-busy="true"></div>
+  <div class="journey-toolbar">
+   <nav id="jump" aria-label="Jump to learning level" data-rh-region aria-busy="true"></nav>
+   <div class="toolbar-status">Current: <strong id="currentLabel">SQL foundations</strong></div>
+  </div>
+  <div id="progress"><div id="road" class="road" data-rh-region aria-label="SQL learning journey" aria-busy="true"></div></div>
   <div id="mile"></div>
-  <section class="mt-10 rounded-2xl p-6 sm:p-8" style="background:radial-gradient(ellipse at 100% 0,rgba(var(--rgb),.14),transparent 45%),linear-gradient(145deg,#141419,#0d0d10);border:1px solid rgba(var(--rgb),.24)">
+  <section class="next-step">
    <div class="eyebrow mb-2">Keep building</div>
    <h2 class="text-2xl font-bold text-white mb-3">What’s next?</h2>
    <p class="text-slate-300 mb-5">Apply what you’ve learned in a real project: design a relational schema, build useful queries and reports, then improve a slow query with indexes and verify transaction behavior.</p>
@@ -197,18 +349,49 @@ try{done=new Set(JSON.parse(localStorage.getItem(K+"t")||"[]"));ms=new Set(JSON.
 let savedDone=new Set(done);
 const save=()=>{try{localStorage.setItem(K+"t",JSON.stringify([...done]));localStorage.setItem(K+"m",JSON.stringify([...ms]));localStorage.setItem(K+"p",JSON.stringify([...pj]))}catch(e){return}const current=[...done],sync=window.ROADMAP_HUB_PROGRESS?.syncProgressChanges;if(sync)sync(R.slug,[...savedDone],current).catch(e=>console.warn("Progress sync failed",e));savedDone=new Set(current)};
 
+const ROAD_ACCENTS=["#e6cd76","#c8f36a","#74d7d0","#78a9ff","#b79cff","#ef91ba"];
+let layoutPts=[],roadItems=[];
+const roadSegment=pts=>{let d=`M ${pts[0].x} ${pts[0].y}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],mid=(a.y+b.y)/2;d+=` C ${a.x} ${mid} ${b.x} ${mid} ${b.x} ${b.y}`}return d};
+function updateRoadProgress(){
+ const path=document.getElementById("roadProgress");
+ if(!path)return;
+ const reached=roadItems.findIndex(item=>item.type==="topic"?!done.has(item.index):!pj.has(item.level));
+ const count=reached<0?roadItems.length:reached;
+ path.setAttribute("d",count?roadSegment(layoutPts.slice(0,count+1+(count===roadItems.length?1:0))):"");
+}
 function renderRoad(){
- let h="",n=0;
+ const road=document.getElementById("road"),W=road.clientWidth||1000,compact=W<720;
+ road.classList.toggle("compact",compact);
+ const center=compact?50:W/2,amp=compact?Math.min(20,W*.035):Math.min(140,W*.13);
+ const step=compact?86:100,gap=compact?150:180,labelX=compact?104:0;
+ let y=0,index=0,html="",nextFound=false,pts=[{x:center,y:10}];
+ roadItems=[];layoutPts=[];
  LV.forEach((L,li)=>{
-  const items=TOPICS.map((x,i)=>[x,i]).filter(([x])=>x.l===li),dn=items.filter(([,i])=>done.has(i)).length;
-  h+=`<section id="level-${li+1}" class="${L.cls} mb-12"><div class="flex flex-wrap items-center gap-3 mb-1"><span class="badge w-10 h-10 rounded-lg flex items-center justify-center"><i data-lucide="${L.ic}" class="w-5 h-5"></i></span><div class="flex-1"><div class="eyebrow mb-1">${L.n.split(" · ")[0]}</div><h2 class="text-2xl font-semibold tracking-tight text-white" style="line-height:1.2">${L.n.split(" · ")[1]}</h2></div><span class="ml-auto mono text-sm text-slate-300">${dn}/${items.length}${pj.has(li)?" · project ✓":""}</span></div><p class="text-slate-400 text-sm mb-6 pl-[3.25rem]"><b class="text-slate-300 font-medium">Goal:</b> ${L.g}</p><div class="relative pl-14"><div class="line absolute left-[22px] top-0 bottom-0 w-0.5"></div>`;
-  for(const [x,i] of items){n++;
-   h+=`<div class="row relative mb-4 ${done.has(i)?"done":""}"><div class="node absolute -left-14 top-3 w-11 h-11 rounded-full flex items-center justify-center z-10">${done.has(i)?'<i data-lucide="check" class="w-5 h-5"></i>':`<span class="mono font-bold text-sm">${n}</span>`}</div><button class="card rounded-xl p-4 flex items-center gap-4" onclick="openD(${i})"><span class="badge w-10 h-10 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="${x.i}" class="w-5 h-5"></i></span><span class="flex-1 min-w-0"><span class="block font-semibold text-slate-100">${x.t}</span><span class="block text-sm text-slate-400 truncate">${x.c.slice(0,4).join(" · ")}</span></span><i data-lucide="chevron-right" class="accent w-5 h-5"></i></button></div>`;}
-  const P=PROJ[li];
-  h+=`<div class="row relative mb-2 ${pj.has(li)?"done":""}"><div class="node absolute -left-14 top-3 w-11 h-11 rounded-full flex items-center justify-center z-10"><i data-lucide="${pj.has(li)?"check":"flag"}" class="w-5 h-5"></i></div><button class="card rounded-xl p-4 flex items-center gap-4" style="border-style:dashed;border-color:var(--c)" onclick="openP(${li})"><span class="badge w-10 h-10 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="${P.ic}" class="w-5 h-5"></i></span><span class="flex-1 min-w-0"><span class="block eyebrow">Level project</span><span class="block font-semibold text-slate-100">${P.t}</span><span class="block text-sm text-slate-400 truncate">${P.brief}</span></span><i data-lucide="chevron-right" class="accent w-5 h-5"></i></button></div>`;
-  h+=`</div></section>`;
+  y+=gap;
+  const side=li%2===0?"left":"right",hx=compact?labelX:(side==="left"?Math.max(12,center-amp-330):Math.min(W-312,center+amp+80)),hy=y-gap+(compact?4:14);
+  const style=compact?`left:${hx}px;right:12px`:`left:${hx}px`;
+  const topics=TOPICS.map((topic,i)=>({topic,index:i,type:"topic",level:li})).filter(item=>item.topic.l===li);
+  const project={topic:PROJ[li],index:li,type:"project",level:li},items=[...topics,project];
+  const completedCount=items.filter(item=>item.type==="topic"?done.has(item.index):pj.has(item.level)).length;
+  const accent=ROAD_ACCENTS[li%ROAD_ACCENTS.length];
+  html+=`<div class="road-phase ${compact?"":side}" id="level-${li+1}" style="top:${hy}px;${style};--phase:${accent}"><div class="phase-kicker">Level ${String(li+1).padStart(2,"0")} · <span>${completedCount}/${items.length}</span></div><h2>${esc(L.n.split(" · ")[1])}</h2><p>${esc(L.g)}</p></div>`;
+  items.forEach(item=>{
+   const isProject=item.type==="project",isDone=isProject?pj.has(item.level):done.has(item.index),isNext=!nextFound&&!isDone;
+   if(isNext)nextFound=true;
+   const x=center+(index%2===0?-amp:amp),number=index+1;
+   pts.push({x,y});roadItems.push(item);
+   const lab=compact?`left:calc(${labelX-x}px + 50%);width:${W-labelX-12}px;text-align:left`:x<center?`left:auto;right:calc(100% + 18px);text-align:right`:`left:calc(100% + 18px);text-align:left`;
+   const title=item.topic.t,action=isProject?`openP(${item.level})`:`openD(${item.index})`;
+   const subtitle=isProject?"Project checkpoint":`Topic ${item.index+1}`;
+   html+=`<button type="button" class="milestone ${isProject?"project":""} ${isDone?"completed":""} ${isNext?"next":""}" onclick="${action}" style="left:${x}px;top:${y}px;--accent:${accent}" aria-label="${esc(title)}${isDone?", completed":""}"><span class="node-ring"><span>${isProject?"◆":String(number).padStart(2,"0")}</span></span><span class="node-label" style="${lab}"><strong>${esc(title)}</strong><small>${subtitle}</small></span></button>`;
+   index++;y+=step;
+  });
  });
- document.getElementById("road").innerHTML=h;
+ const destination={x:center,y:y+(compact?58:86)};pts.push(destination);layoutPts=pts;
+ const height=destination.y+(compact?160:190),path=roadSegment(pts);
+ road.style.height=height+"px";road.setAttribute("aria-busy","false");
+ road.innerHTML=`<svg class="road-svg" viewBox="0 0 ${W} ${height}" width="${W}" height="${height}" aria-hidden="true"><path class="road-edge" d="${path}"></path><path class="road-base" d="${path}"></path><path class="road-progress" id="roadProgress" d=""></path><path class="road-center" d="${path}"></path></svg>${html}<a class="destination ${compact?"compact":""}" href="#mile" style="left:${destination.x}px;top:${destination.y}px" aria-label="Career-ready SQL checklist"><span class="destination-core"><span>SQL</span></span><span class="dest-text"><strong>SQL Engineer</strong><small>Career-ready checklist</small></span></a>`;
+ updateRoadProgress();
  document.getElementById("legend").innerHTML=[["list-checks",TOPICS.length+" topics"],["target",TOPICS.length+" challenges"],["flag",PROJ.length+" projects"]].map(([i,t])=>`<span class="chip flex items-center gap-1.5"><i data-lucide="${i}" class="w-3.5 h-3.5 accent"></i>${t}</span>`).join("");
  const milestonePercent=MILE.length?Math.round(ms.size/MILE.length*100):0;
  document.getElementById("mile").innerHTML=`<section class="milestone-card"><div class="milestone-head"><div class="milestone-title"><span class="milestone-icon"><i data-lucide="trophy" class="w-6 h-6"></i></span><div><div class="eyebrow">Career-ready checkpoint</div><h2>Final Milestone</h2><p>Bring your SQL skills together. Check off each capability as you build it.</p></div></div><span class="milestone-count">${ms.size} / ${MILE.length} complete</span></div><div class="milestone-progress" role="progressbar" aria-label="Final milestone progress" aria-valuemin="0" aria-valuemax="${MILE.length}" aria-valuenow="${ms.size}"><span style="width:${milestonePercent}%"></span></div><div class="milestone-list">${MILE.map((m,i)=>`<label class="milestone-item ${ms.has(i)?"is-done":""}"><input type="checkbox" ${ms.has(i)?"checked":""} onchange="tm(${i})"><span class="milestone-number">${String(i+1).padStart(2,"0")}</span><span class="milestone-text">${m}</span><i data-lucide="check" class="milestone-check"></i></label>`).join("")}</div><div class="milestone-foot"><i data-lucide="${milestonePercent===100?"badge-check":"list-checks"}"></i><span>${milestonePercent===100?"Every milestone checked off. Keep building and sharing your work.":"Your progress is saved automatically on this device."}</span></div></section>`;
@@ -308,23 +491,33 @@ renderRoad();
  window.tg=(b,id)=>{const el=$(id);el.classList.toggle('hidden');b.setAttribute('aria-expanded',String(!el.classList.contains('hidden')))};
  renderRoad=function(){
   _rr();
-  const pct=Math.round(done.size/TOPICS.length*100),bar=$('bar');
-  if(bar&&bar.parentElement){const p=bar.parentElement;p.setAttribute('role','progressbar');p.setAttribute('aria-label','Roadmap progress');p.setAttribute('aria-valuemin','0');p.setAttribute('aria-valuemax','100');p.setAttribute('aria-valuenow',pct)}
-  const nx=document.querySelector('#road .row:not(.done) > button.card[onclick^="openD("]');
-  let target=0,label='All topics complete. Review from the start';
-  if(nx){
-   target=+/openD\((\d+)\)/.exec(nx.getAttribute('onclick'))[1];
-   nx.closest('.row').classList.add('next');
-   nx.querySelector('.flex-1').insertAdjacentHTML('afterbegin','<span class="up-next">Up next</span>');
-   label=(done.size?'Continue: ':'Start with: ')+TOPICS[target].t;
-  }
+  const topicPct=Math.round(done.size/TOPICS.length*100),milestoneTotal=TOPICS.length+PROJ.length,milestoneDone=done.size+pj.size,pct=Math.round(milestoneDone/milestoneTotal*100),bar=$('bar');
+  if(bar&&bar.parentElement){const p=bar.parentElement;p.setAttribute('role','progressbar');p.setAttribute('aria-label','Topic progress');p.setAttribute('aria-valuemin','0');p.setAttribute('aria-valuemax','100');p.setAttribute('aria-valuenow',topicPct)}
+  const nextItem=roadItems.find(item=>item.type==='topic'?!done.has(item.index):!pj.has(item.level));
+  const target=nextItem&&nextItem.type==='topic'?nextItem.index:0;
+  const label=nextItem?(done.size?'Continue: ':'Start with: ')+nextItem.topic.t:'All milestones complete. Review from the start';
+  const currentLevel=nextItem?nextItem.level:LV.length-1;
   const cta=$('cta');
-  if(cta){cta.innerHTML='<i data-lucide="'+(done.size?'play':'arrow-right')+'" class="w-4 h-4" aria-hidden="true"></i><span></span>';cta.lastElementChild.textContent=label;cta.onclick=()=>openD(target)}
+  if(cta){cta.innerHTML='<i data-lucide="'+(milestoneDone?'play':'arrow-right')+'" class="w-4 h-4" aria-hidden="true"></i><span></span>';cta.lastElementChild.textContent=label;cta.onclick=()=>nextItem?(nextItem.type==='topic'?openD(nextItem.index):openP(nextItem.level)):openD(target)}
+  const completed=$('heroCompletedStat'),progress=$('heroProgressStat'),track=$('heroProgressTrack'),remaining=$('heroRemainingStat'),level=$('heroLevelStat');
+  if(completed)completed.textContent=String(milestoneDone);
+  if(progress)progress.textContent=pct+'%';
+  if(track){track.style.width=pct+'%';track.parentElement.setAttribute('aria-valuenow',String(pct))}
+  if(remaining)remaining.textContent=String(milestoneTotal-milestoneDone);
+  if(level)level.textContent=String(currentLevel+1).padStart(2,'0');
+  const currentLabel=$('currentLabel');
+  if(currentLabel)currentLabel.textContent=LV[currentLevel].n.split(' · ')[1];
+  const explore=$('heroExplore');
+  if(explore)explore.textContent='Explore all '+LV.length+' levels ↓';
   const j=$('jump');
-  if(j)j.innerHTML=LV.map((L,i)=>'<a class="jump-chip" href="#level-'+(i+1)+'">'+(i+1)+'. '+esc(L.n.split(' \u00b7 ')[1])+'</a>').join('');
+  if(j)j.innerHTML=LV.map((L,i)=>'<a href="#level-'+(i+1)+'" aria-label="Jump to level '+(i+1)+': '+esc(L.n.split(' \u00b7 ')[1])+'" '+(i===currentLevel?'aria-current="step"':'')+'>'+String(i+1).padStart(2,'0')+'</a>').join('');
   lucide.createIcons();
  };
  renderRoad();
+ let resizeTimer;
+ const scheduleRoadRender=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>renderRoad(),100)};
+ window.addEventListener('resize',scheduleRoadRender);
+ if('ResizeObserver' in window)new ResizeObserver(scheduleRoadRender).observe(document.querySelector('#road'));
 })();
 </script>
 </body>
