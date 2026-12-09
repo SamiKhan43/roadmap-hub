@@ -95,6 +95,7 @@ input[type=checkbox]{accent-color:var(--c)}.bg-acc{background:var(--c)}.ms-item:
 <link rel="stylesheet" href="../assets/hub-nav.css">
 <link rel="stylesheet" href="../assets/roadmap-ai-design.css">
   <link rel="stylesheet" href="../assets/roadmap-tokens.css">
+  <script defer src="../assets/roadmap-drawer-a11y.js"></script>
 </head>
 <body class="min-h-screen">
 <script src="../assets/hub-nav.js"></script>
@@ -117,7 +118,7 @@ input[type=checkbox]{accent-color:var(--c)}.bg-acc{background:var(--c)}.ms-item:
 </main>
 <div id="root" class="fixed inset-0 z-40" style="pointer-events:none">
  <div class="ov absolute inset-0 bg-black/60" onclick="closeD()"></div>
- <aside id="dr" class="drawer absolute right-0 top-0 h-full w-full max-w-2xl bg-slate-800 border-l border-slate-600 shadow-2xl flex flex-col" style="pointer-events:auto">
+ <aside id="dr" role="dialog" aria-modal="true" aria-labelledby="dtitle" tabindex="-1" class="drawer absolute right-0 top-0 h-full w-full max-w-2xl bg-slate-800 border-l border-slate-600 shadow-2xl flex flex-col" style="pointer-events:auto">
   <div id="dh" class="p-5 border-b border-slate-600 flex items-start gap-3"></div>
   <div id="db" class="flex-1 overflow-y-auto p-5 space-y-7"></div>
   <div id="df" class="p-4 border-t border-slate-600 flex items-center gap-2"></div>
