@@ -933,7 +933,7 @@
       "title": "Essence of Linear Algebra",
       "creator": "3Blue1Brown",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Essence%20of%20Linear%20Algebra%203Blue1Brown"
+      "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"
     },
     "guide": {
       "title": "Essence of Linear Algebra",
@@ -951,7 +951,7 @@
       "title": "Statistics Fundamentals",
       "creator": "StatQuest",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Statistics%20Fundamentals%20StatQuest"
+      "url": "https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9"
     },
     "guide": {
       "title": "Statistics",
@@ -969,7 +969,7 @@
       "title": "Essence of Calculus",
       "creator": "3Blue1Brown",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Essence%20of%20Calculus%203Blue1Brown"
+      "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr"
     },
     "guide": {
       "title": "Calculus",
@@ -987,7 +987,7 @@
       "title": "Python NumPy Tutorial for Beginners",
       "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Python%20NumPy%20Tutorial%20for%20Beginners%20freeCodeCamp.org"
+      "url": "https://www.youtube.com/watch?v=QUT1VHiLmmI"
     },
     "guide": {
       "title": "NumPy Learn",
@@ -1002,10 +1002,10 @@
   },
   "Pandas": {
     "video": {
-      "title": "Python Pandas Tutorial",
-      "creator": "Corey Schafer",
+      "title": "Pandas section — Data Analysis with Python Course",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Python%20Pandas%20Tutorial%20Corey%20Schafer"
+      "url": "https://www.youtube.com/watch?v=GPVsHOlRBBI&t=14579s"
     },
     "guide": {
       "title": "Getting started tutorials",
@@ -1020,10 +1020,10 @@
   },
   "Data visualization": {
     "video": {
-      "title": "Matplotlib Tutorial",
-      "creator": "Corey Schafer",
+      "title": "Data visualization section — Data Analysis with Python Course",
+      "creator": "freeCodeCamp.org",
       "label": "YouTube",
-      "url": "https://www.youtube.com/results?search_query=Matplotlib%20Tutorial%20Corey%20Schafer"
+      "url": "https://www.youtube.com/watch?v=GPVsHOlRBBI&t=21168s"
     },
     "guide": {
       "title": "Matplotlib tutorials",
@@ -1878,7 +1878,7 @@
                 <span class="resource-provider">${r.video.creator}</span>
               </div>
               <h4>${r.video.title}</h4>
-              <a href="${r.video.url}" target="_blank" rel="noopener noreferrer"><span>${r.video.url.includes("youtube.com/results") ? "Search YouTube" : "Watch video"}</span><span aria-hidden="true">↗</span></a>
+              <a href="${r.video.url}" target="_blank" rel="noopener noreferrer"><span>${r.video.url.includes("youtube.com/results") ? "Search YouTube" : r.video.url.includes("youtube.com/playlist") ? "Watch playlist" : "Watch video"}</span><span aria-hidden="true">↗</span></a>
             </article>
             <article class="topic-resource">
               <div class="resource-card-top">
