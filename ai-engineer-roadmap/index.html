@@ -50,18 +50,16 @@
       inset: -4% -2%;
       z-index: -1;
       pointer-events: none;
-      opacity: .76;
+      opacity: .68;
       background-image:
         radial-gradient(ellipse at 78% 12%, rgba(198,243,106,.13), transparent 31rem),
         radial-gradient(ellipse at 12% 38%, rgba(116,215,208,.09), transparent 28rem),
         radial-gradient(circle at 50% 75%, rgba(198,243,106,.055), transparent 34rem),
         url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22700%22%20viewBox%3D%220%200%20900%20700%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c6f36a%22%20stroke-width%3D%221.1%22%20opacity%3D%22.26%22%3E%3Cpath%20d%3D%22M38%20112%20155%2058%20274%20132%20392%2068%20510%20150%20648%2076%20820%20154M38%20112%20112%20264%20274%20132%20330%20310%20510%20150%20564%20330%20820%20154%20766%20330M112%20264%20230%20420%20330%20310%20450%20470%20564%20330%20680%20470%20766%20330M230%20420%20154%20590%20450%20470%20390%20640%20680%20470%20790%20610M392%2068%20450%20470M648%2076%20564%20330M155%2058%20112%20264M820%20154%20790%20610%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23c6f36a%22%20opacity%3D%22.68%22%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%22112%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%2258%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22132%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22392%22%20cy%3D%2268%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22510%22%20cy%3D%22150%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22648%22%20cy%3D%2276%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22820%22%20cy%3D%22154%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%22264%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22310%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22330%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22766%22%20cy%3D%22330%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22420%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22470%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22470%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22154%22%20cy%3D%22590%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22640%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22790%22%20cy%3D%22610%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2374d7d0%22%20opacity%3D%22.55%22%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22310%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22470%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22420%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
         radial-gradient(rgba(198,243,106,.19) .8px, transparent .8px);
-      background-size: auto, auto, auto, 900px 700px, 34px 34px;
+      background-size: auto, auto, auto, min(900px, 180vw) auto, 34px 34px;
       background-position: center, center, center, right 4% top 2%, 0 0;
       background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
-      animation: neuralDrift 34s ease-in-out infinite alternate;
-      will-change: background-position;
     }
     body::after {
       content: "";
@@ -72,32 +70,7 @@
       opacity: .58;
       background: radial-gradient(ellipse at 50% 42%, transparent 28%, rgba(4,7,6,.34) 100%);
     }
-    @keyframes neuralDrift {
-      from { background-position: center, center, center, right 4% top 2%, 0 0; }
-      to { background-position: center, center, center, right 8% top 6%, 18px 12px; }
-    }
-    /* Live neural field — lightweight 2D canvas, kept behind all learning content. */
-    #neuralField {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: .78;
-      mix-blend-mode: screen;
-    }
     body > main { position: relative; z-index: 1; }
-    body > #neuralField { display: block; }
-    @media (max-width: 720px) {
-      #neuralField { opacity: .48; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #neuralField { opacity: .34; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      body::before { animation: none; }
-    }
     button, input { font: inherit; }
     button { cursor: pointer; }
     a { color: inherit; }
@@ -107,7 +80,7 @@
     body.panel-open { position: fixed; inset-inline: 0; width: 100%; overflow: hidden; }
 
     .hero {
-      min-height: 520px;
+      min-height: 480px;
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(300px, .65fr);
       align-items: end;
@@ -162,6 +135,26 @@
       font-size: clamp(16px, 2vw, 20px);
       line-height: 1.7;
     }
+    .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin-top:26px; }
+    .hero-cta {
+      display:inline-flex;
+      align-items:center;
+      gap:14px;
+      min-height:48px;
+      padding:0 17px;
+      border:1px solid var(--lime);
+      border-radius:9px;
+      background:var(--lime);
+      color:#10140d;
+      font-size:13px;
+      font-weight:800;
+      text-decoration:none;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .hero-cta:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,243,106,.18); }
+    .hero-cta span:last-child { font-size:17px; }
+    .hero-link { color:var(--muted); font-size:12px; font-weight:650; text-decoration:none; }
+    .hero-link:hover { color:var(--text); }
     .hero-stats {
       position: relative;
       z-index: 1;
@@ -235,9 +228,27 @@
     .road-edge { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 52; stroke-linecap: round; stroke-linejoin: round; }
     .road-progress { fill: none; stroke: var(--lime); stroke-width: 48; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--road-length, 4000); stroke-dashoffset: var(--road-length, 4000); transition: stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 0 10px rgba(200,243,106,.25)); }
     .road-center { fill: none; stroke: rgba(255,255,255,.34); stroke-width: 2; stroke-dasharray: 12 16; stroke-linecap: round; }
-    .road-phase { position: absolute; z-index: 3; width: 310px; }
+    .road-phase {
+      position:absolute;
+      z-index:3;
+      width:310px;
+      padding:14px 16px;
+      scroll-margin-top:calc(var(--topbar-h) + 110px);
+      border:1px solid color-mix(in srgb,var(--phase) 18%,transparent);
+      border-left:2px solid var(--phase);
+      border-radius:0 12px 12px 0;
+      background:linear-gradient(90deg,color-mix(in srgb,var(--phase) 9%,rgba(16,21,26,.94)),rgba(16,21,26,.64));
+      box-shadow:0 12px 36px rgba(0,0,0,.14);
+    }
     .road-phase.right { left: calc(50% + 105px); text-align: left; }
-    .road-phase.left { right: calc(50% + 105px); text-align: right; }
+    .road-phase.left {
+      right:calc(50% + 105px);
+      text-align:right;
+      border-left:1px solid color-mix(in srgb,var(--phase) 18%,transparent);
+      border-right:2px solid var(--phase);
+      border-radius:12px 0 0 12px;
+      background:linear-gradient(270deg,color-mix(in srgb,var(--phase) 9%,rgba(16,21,26,.94)),rgba(16,21,26,.64));
+    }
     .phase-kicker { color: var(--phase); font: 700 11px "SFMono-Regular", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
     .road-phase h2 { margin: 8px 0 4px; font-size: 27px; letter-spacing: -.035em; }
     .road-phase p { margin: 0; color: var(--muted); font-size: 13px; }
@@ -531,6 +542,9 @@
       .hero { padding:48px 16px 44px; gap:32px; }
       .hero h1 { font-size:52px; }
       .hero-copy { font-size:15px; }
+      .hero-actions { gap:12px; margin-top:22px; }
+      .hero-cta { min-height:46px; }
+      .hero-link { font-size:11px; }
       .hero-stat { min-height:104px; padding:16px; }
       .hero-stat strong { font-size:24px; }
       .journey-shell { padding:0 16px 80px; }
@@ -583,6 +597,7 @@
     .road.compact .destination-core::after { inset:-22px; } .road.compact .destination-core::before { inset:-10px; }
     .road.compact .road-phase {
       padding:8px 10px 9px;
+      border:0;
       border-left:2px solid var(--phase);
       border-radius:0 10px 10px 0;
       background:linear-gradient(90deg,color-mix(in srgb,var(--phase) 10%,#10151a),rgba(16,21,26,.72) 78%,transparent);
@@ -603,143 +618,17 @@
   </style>
 </head>
 <body>
-  <canvas id="neuralField" aria-hidden="true"></canvas>
   <script src="../assets/hub-nav.js"></script>
-  <script>
-    (() => {
-      const canvas = document.getElementById("neuralField");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d", { alpha: true });
-      if (!ctx) return;
-
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const pointer = { x: 0, y: 0, active: false };
-      let width = 0, height = 0, dpr = 1, nodes = [], edges = [];
-      let frame = 0, raf = 0, lastTime = 0;
-      const rand = (min, max) => min + Math.random() * (max - min);
-
-      function resize() {
-        const nextWidth = window.innerWidth;
-        const nextHeight = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        canvas.width = Math.round(nextWidth * dpr);
-        canvas.height = Math.round(nextHeight * dpr);
-        canvas.style.width = nextWidth + "px";
-        canvas.style.height = nextHeight + "px";
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        width = nextWidth;
-        height = nextHeight;
-
-        const count = Math.min(76, Math.max(30, Math.round(width * height / 18500)));
-        nodes = Array.from({ length: count }, (_, i) => ({
-          x: rand(-30, width + 30),
-          y: rand(-30, height + 30),
-          ox: 0, oy: 0,
-          phase: rand(0, Math.PI * 2),
-          radius: rand(1, 2.5),
-          speed: rand(.12, .34),
-          drift: rand(5, 22),
-          seed: i
-        }));
-        edges = [];
-        for (let i = 0; i < nodes.length; i++) {
-          const near = nodes.map((n, j) => ({
-            j, d: Math.hypot(nodes[i].x - n.x, nodes[i].y - n.y)
-          })).filter(v => v.j !== i && v.d < Math.min(205, width * .24))
-            .sort((a, b) => a.d - b.d).slice(0, 3);
-          near.forEach(v => {
-            if (v.j > i) edges.push({ a: i, b: v.j, phase: rand(0, 1), speed: rand(.000035, .00009) });
-          });
-        }
-        draw(0);
-      }
-
-      function draw(time) {
-        ctx.clearRect(0, 0, width, height);
-        const t = reducedMotion ? 0 : time * .00018;
-        nodes.forEach(n => {
-          n.x = n.ox = n.x; 
-          const driftX = Math.sin(t * n.speed * 8 + n.phase) * n.drift;
-          const driftY = Math.cos(t * n.speed * 7 + n.phase) * n.drift * .7;
-          const px = pointer.active && !reducedMotion ? (pointer.x - width / 2) * .012 : 0;
-          const py = pointer.active && !reducedMotion ? (pointer.y - height / 2) * .012 : 0;
-          n.drawX = n.x + driftX + px;
-          n.drawY = n.y + driftY + py;
-        });
-
-        const maxDistance = Math.min(205, width * .24);
-        edges.forEach(edge => {
-          const a = nodes[edge.a], b = nodes[edge.b];
-          const dx = b.drawX - a.drawX, dy = b.drawY - a.drawY;
-          const distance = Math.hypot(dx, dy);
-          if (distance > maxDistance * 1.55) return;
-          const alpha = (1 - distance / (maxDistance * 1.55)) * .22;
-          ctx.beginPath();
-          ctx.moveTo(a.drawX, a.drawY);
-          ctx.lineTo(b.drawX, b.drawY);
-          ctx.strokeStyle = "rgba(198,243,106," + alpha.toFixed(3) + ")";
-          ctx.lineWidth = .8;
-          ctx.stroke();
-
-          if (!reducedMotion) {
-            const progress = (time * edge.speed + edge.phase) % 1;
-            const x = a.drawX + dx * progress, y = a.drawY + dy * progress;
-            const glow = ctx.createRadialGradient(x, y, 0, x, y, 8);
-            glow.addColorStop(0, "rgba(223,255,163,.9)");
-            glow.addColorStop(1, "rgba(198,243,106,0)");
-            ctx.fillStyle = glow;
-            ctx.beginPath();
-            ctx.arc(x, y, 8, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = "rgba(235,255,205,.72)";
-            ctx.beginPath();
-            ctx.arc(x, y, 1.25, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        });
-
-        nodes.forEach((n, i) => {
-          const pulse = reducedMotion ? 1 : .78 + Math.sin(t * 16 + n.phase) * .22;
-          const r = n.radius * pulse;
-          const glow = ctx.createRadialGradient(n.drawX, n.drawY, 0, n.drawX, n.drawY, 15);
-          glow.addColorStop(0, "rgba(198,243,106,.42)");
-          glow.addColorStop(1, "rgba(198,243,106,0)");
-          ctx.fillStyle = glow;
-          ctx.beginPath();
-          ctx.arc(n.drawX, n.drawY, 15, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = i % 5 === 0 ? "rgba(228,255,192,.95)" : "rgba(198,243,106,.78)";
-          ctx.beginPath();
-          ctx.arc(n.drawX, n.drawY, r, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        if (!reducedMotion) raf = requestAnimationFrame(draw);
-      }
-
-      function onPointerMove(event) {
-        pointer.x = event.clientX;
-        pointer.y = event.clientY;
-        pointer.active = true;
-      }
-      function stopPointer() { pointer.active = false; }
-      window.addEventListener("resize", resize, { passive: true });
-      window.addEventListener("pointermove", onPointerMove, { passive: true });
-      window.addEventListener("pointerleave", stopPointer, { passive: true });
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) cancelAnimationFrame(raf);
-        else if (!reducedMotion) { lastTime = 0; raf = requestAnimationFrame(draw); }
-      });
-      resize();
-      if (!reducedMotion) raf = requestAnimationFrame(draw);
-    })();
-  </script>
-  <main>
+  <main id="main-content">
     <header class="hero">
       <div>
         <div class="eyebrow">Roadmap 01 · AI Engineering</div>
         <h1>AI Engineer<span>Roadmap</span></h1>
         <p class="hero-copy">A software-engineering-first path to building reliable AI products. Learn the foundations you need, then focus on LLM applications, RAG, agents, evaluation, and production deployment.</p>
+        <div class="hero-actions">
+          <button class="hero-cta" id="continueButton" type="button"><span id="continueActionLabel">Start learning</span><span aria-hidden="true">→</span></button>
+          <a class="hero-link" href="#journeyStart">Explore all 11 phases ↓</a>
+        </div>
       </div>
       <aside class="hero-stats" aria-label="Roadmap progress summary">
         <div class="hero-stat"><strong id="completedStat">0</strong><span>Milestones completed</span></div>
@@ -749,7 +638,7 @@
       </aside>
     </header>
 
-    <section class="journey-shell" aria-label="AI Engineer learning journey">
+    <section class="journey-shell" id="journeyStart" aria-label="AI Engineer learning journey">
       <div class="journey-toolbar">
         <nav class="phase-jump" id="phaseJump" aria-label="Jump to learning phase"></nav>
         <div class="toolbar-status">Current: <strong id="currentLabel">Programming Foundations</strong></div>
@@ -2291,6 +2180,13 @@
         const target = document.getElementById(`phase-${i + 1}`);
         target?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       }));
+      document.getElementById("continueButton").addEventListener("click", () => {
+        const currentPhase = phaseJump.querySelector("button.active")?.dataset.phase || "1";
+        document.getElementById(`phase-${currentPhase}`)?.scrollIntoView({
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start"
+        });
+      });
 
       function updateProgress() {
         const learningMilestones = milestones.filter(m => m.type !== "destination");
@@ -2300,6 +2196,9 @@
         document.getElementById("percentStat").textContent = `${percent}%`;
         document.getElementById("remainingStat").textContent = learningMilestones.length - completedCount;
         document.getElementById("overallBar").style.width = `${percent}%`;
+        document.getElementById("continueActionLabel").textContent =
+          completedCount === 0 ? "Start learning" :
+          completedCount === learningMilestones.length ? "Review your roadmap" : "Continue learning";
 
         let currentPhase = 0;
         for (let pi = 0; pi < phases.length; pi++) {
@@ -2310,7 +2209,12 @@
         const currentIndex = Math.min(currentPhase, phases.length - 1);
         document.getElementById("phaseStat").textContent = String(currentIndex + 1).padStart(2, "0");
         document.getElementById("currentLabel").textContent = phases[currentIndex].title;
-        document.querySelectorAll(".phase-jump button").forEach((button, i) => button.classList.toggle("active", i === currentIndex));
+        document.querySelectorAll(".phase-jump button").forEach((button, i) => {
+          const current = i === currentIndex;
+          button.classList.toggle("active", current);
+          if (current) button.setAttribute("aria-current", "step");
+          else button.removeAttribute("aria-current");
+        });
 
         document.querySelectorAll("[data-id]").forEach(el => {
           const m = milestones.find(item => item.id === el.dataset.id);
