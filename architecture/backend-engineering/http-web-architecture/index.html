@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Understand HTTP from first principles: requests, responses, methods, status codes, headers, cookies, caching, browser origins and modern HTTP versions.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/loading.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<script src="../../../assets/loading.js"></script>
+<link rel="icon" type="image/svg+xml" href="../../../logos/favicon.svg">
+<link rel="stylesheet" href="../../architecture.css"><link rel="stylesheet" href="../backend-fundamentals/phase1.css"><link rel="stylesheet" href="http.css"><link rel="stylesheet" href="../../../assets/hub-nav.css">
+<title>HTTP &amp; Web Architecture | Roadmap Hub</title>
+</head>
+<body>
+<script src="../../../assets/hub-nav.js"></script><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="docs-header"><div class="docs-header-inner"><a class="docs-brand" href="../../../index.html" aria-label="Roadmap Hub home"><img src="../../../logos/mascot-dark.svg" alt="Roadmap Hub"></a><div class="docs-breadcrumb"><a href="../../index.html">Architecture</a><span>/</span><a href="../index.html">Backend Engineering</a><span>/</span><span aria-current="page">HTTP &amp; Web Architecture</span></div></div></header>
+<div class="learn-layout">
+<aside class="learn-sidebar"><div class="sidebar-label">YOUR JOURNEY</div>
+<a class="side-link active" href="#start">Start here</a>
+<a class="side-link" href="#lesson-1">01 · Why HTTP exists</a><a class="side-link" href="#lesson-2">02 · Anatomy of a request</a><a class="side-link" href="#lesson-3">03 · Methods &amp; intent</a><a class="side-link" href="#lesson-4">04 · Status codes</a><a class="side-link" href="#lesson-5">05 · Headers &amp; bodies</a><a class="side-link" href="#lesson-6">06 · Cookies &amp; sessions</a><a class="side-link" href="#lesson-7">07 · Caching</a><a class="side-link" href="#lesson-8">08 · Origins &amp; CORS</a><a class="side-link" href="#lesson-9">09 · HTTP versions</a><a class="side-link" href="#lab">HTTP request lab</a><a class="side-link" href="#project">Your API project</a><a class="side-link" href="#recap">What you can explain</a>
+<div class="sidebar-progress"><span>YOUR PROGRESS</span><strong id="progress-count">0 / 9 lessons</strong><div class="progress-track"><i id="progress-fill"></i></div></div></aside>
+<main id="main-content" class="learn-main">
+<section class="learn-hero" id="start">
+<p class="eyebrow">BACKEND ENGINEERING · MODULE 03</p><h1>HTTP: the conversation<br><em>behind the web.</em></h1>
+<p class="hero-lede">Your browser asks for a page. A server answers. But how do two programs agree on what was requested, what the result means, and what should happen next? HTTP is the shared language that makes that conversation possible.</p>
+<div class="hero-meta"><span>9 guided lessons</span><span>·</span><span>Interactive request lab</span><span>·</span><span>Beginner friendly</span></div>
+<div class="hero-question"><span class="question-mark">?</span><div><b>Start with a strange observation</b><p>How can a browser built by one company talk to a backend built by someone else—and still understand the answer?</p></div></div>
+<div class="http-conversation" aria-label="A client and server exchanging HTTP request and response messages"><div class="http-party"><b>CLIENT</b><small>Browser / app</small><span>“I need this resource.”</span></div><div class="http-exchange"><span>HTTP REQUEST →</span><i></i><span>← HTTP RESPONSE</span></div><div class="http-party server"><b>SERVER</b><small>Backend application</small><span>“Here is the result.”</span></div></div>
+</section>
+
+<section class="lesson-section" id="lesson-1">
+<div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">LESSON ONE · THE SHARED LANGUAGE</p><h2>Why does HTTP exist?</h2></div></div>
+<p class="story-lead">Imagine two teams build a messaging app. Team A builds the mobile application. Team B builds the server. If both teams invent their own message format, the two programs cannot understand each other unless they coordinate every detail.</p>
+<p>They need an agreed set of rules: how to describe what they want, how to send extra information, and how to report the result. HTTP—Hypertext Transfer Protocol—is one such agreement. It defines the format and meaning of requests and responses exchanged between clients and servers.</p>
+<div class="concept-grid"><div class="concept-card"><span class="mini-label">THE CLIENT SPEAKS FIRST</span><h3>Request</h3><p>“Please give me this resource” or “Please process this information.”</p></div><div class="concept-card"><span class="mini-label">THE SERVER ANSWERS</span><h3>Response</h3><p>“Here is the result,” “I need more information,” or “I could not complete that.”</p></div></div>
+<h3>HTTP is above the networking concepts you just learned</h3>
+<p>Module 2 explained how devices find one another and how data moves through networks. HTTP operates at the application layer: it gives the data an application-level meaning. IP helps deliver packets between networks; TCP (or the transport used by a particular HTTP version) carries communication; HTTP describes the web request and response.</p>
+<div class="stack-visual"><div><b>HTTP</b><small>What does the client want?</small></div><span>↓</span><div><b>Transport</b><small>How the endpoints exchange data</small></div><span>↓</span><div><b>IP &amp; networks</b><small>How packets reach another network</small></div></div>
+<div class="callout"><b>The important separation</b><p>HTTP does not decide how routers forward packets. It defines the meaning of the web conversation that is carried over the network.</p></div>
+<div class="think-box"><div><span class="think-tag">THINK BEFORE REVEALING</span><h4>If a browser and server both follow HTTP, do they need to be written in the same programming language?</h4></div><button class="reveal-btn" data-reveal="a1" aria-expanded="false">Reveal the reasoning <span>＋</span></button><div class="reveal-content" id="a1" hidden><p>No. HTTP is a protocol, not a programming language. A browser written in C++ can communicate with a server written in Python, Go or Java because both follow the same message rules.</p></div></div>
+<div class="resource-row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener">Read · MDN: Overview of HTTP ↗</a><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP" target="_blank" rel="noopener">Reference · MDN HTTP guides ↗</a></div>
+<label class="complete-row"><input type="checkbox" data-lesson="1"><span>I can explain why web clients and servers need a shared protocol.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-2">
+<div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">LESSON TWO · READ THE MESSAGE</p><h2>Anatomy of an HTTP request</h2></div></div>
+<p class="story-lead">A request is not just “send me the page.” It contains structured parts. Each part answers a different question: what action, which resource, what extra context, and—sometimes—what data should be sent?</p>
+<div class="code-panel"><div class="code-caption"><span>HTTP/1.1 REQUEST · SIMPLIFIED</span><span>Read each line</span></div><pre><code>GET /books/42?format=summary HTTP/1.1
+Host: bookshop.example
+Accept: application/json
+Accept-Language: en
+
+</code></pre></div>
+<div class="message-parts">
+<div><b>GET</b><span>Method: the kind of operation requested.</span></div><div><b>/books/42?format=summary</b><span>Target: the resource and optional query parameters.</span></div><div><b>HTTP/1.1</b><span>Protocol version used for this message.</span></div><div><b>Host / Accept</b><span>Headers: extra context and preferences.</span></div><div><b>Body</b><span>Optional content sent with the request. This example has no body.</span></div>
+</div>
+<p>In HTTP/1.1, a request is often shown as readable text like this. HTTP/2 and HTTP/3 use different on-the-wire framing, but the core meaning of methods, targets, headers and content remains recognizable.</p>
+<h3>And what does the response look like?</h3>
+<div class="code-panel"><div class="code-caption"><span>HTTP/1.1 RESPONSE · SIMPLIFIED</span><span>Server → client</span></div><pre><code>HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 48
+
+{
+  "id": 42,
+  "title": "The Pragmatic Programmer"
+}</code></pre></div>
+<p>The response has a status line, headers and—when appropriate—a body. The status tells the client the broad outcome. The headers describe the response. The body carries the representation being returned.</p>
+<div class="callout"><b>Think of the message as an envelope</b><p>The method and target say what you are asking for. Headers add instructions and context. The body carries content when the operation needs it. A response follows a related structure but starts with a status code instead.</p></div>
+<div class="think-box"><div><span class="think-tag">SPOT THE DIFFERENCE</span><h4>In the example request, where would you look to find the requested book ID? Is it in the header or the request target?</h4></div><button class="reveal-btn" data-reveal="a2" aria-expanded="false">Check your answer <span>＋</span></button><div class="reveal-content" id="a2" hidden><p>The ID is in the request target: <code>/books/42</code>. Headers provide metadata such as the host and acceptable response format. The server's routing logic interprets the path and extracts the ID.</p></div></div>
+<div class="resource-row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview#http_messages" target="_blank" rel="noopener">Read · HTTP message structure ↗</a><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers" target="_blank" rel="noopener">Reference · HTTP headers ↗</a></div>
+<label class="complete-row"><input type="checkbox" data-lesson="2"><span>I can identify the main parts of an HTTP request and response.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-3">
+<div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">LESSON THREE · INTENT MATTERS</p><h2>HTTP methods describe intent</h2></div></div>
+<p class="story-lead">Imagine a library counter. “Show me the details of book 42” is different from “Create a new book record” or “Change the title.” The target might be related, but the intended operation is not the same.</p>
+<p>HTTP methods communicate the kind of action a client wants to perform on a resource. A method is not just a label for your code. It carries defined semantics that clients, servers, caches and other intermediaries can understand.</p>
+<div class="method-grid">
+<div><code>GET</code><b>Retrieve</b><p>Ask for a representation. It should not change the resource's state.</p></div>
+<div><code>POST</code><b>Submit / process</b><p>Send data for the target resource to process, often creating something or causing an action.</p></div>
+<div><code>PUT</code><b>Replace</b><p>Create or replace the target resource's representation with the supplied content.</p></div>
+<div><code>PATCH</code><b>Partially update</b><p>Apply a partial modification to a resource.</p></div>
+<div><code>DELETE</code><b>Remove</b><p>Ask for the target resource to be deleted.</p></div>
+<div><code>HEAD</code><b>Inspect metadata</b><p>Like GET, but the server does not return the response body.</p></div>
+</div>
+<h3>Two properties engineers must understand</h3>
+<div class="split-explainer"><div><span class="mini-label">SAFE</span><h3>Does not request a state change</h3><p>GET is safe: its intended meaning is retrieval, not changing server state. A server may still log the request or update incidental metrics.</p></div><div><span class="mini-label">IDEMPOTENT</span><h3>Repeating has the same intended effect</h3><p>PUT and DELETE are idempotent by HTTP semantics. Repeating the same request should leave the server in the same intended state as making it once.</p></div></div>
+<p>POST is not generally idempotent. Sending the same order-creation request twice might create two orders. This is why retry behavior must be designed carefully. Some APIs add idempotency keys to make repeated attempts safe for a particular operation.</p>
+<div class="think-box"><div><span class="think-tag">CHOOSE THE METHOD</span><h4>A customer changes only the delivery phone number on an existing order. Which method might fit, and why?</h4></div><button class="reveal-btn" data-reveal="a3" aria-expanded="false">Reveal the reasoning <span>＋</span></button><div class="reveal-content" id="a3" hidden><p>PATCH is a natural fit for a partial modification. PUT could also be used if the API expects the client to send the complete replacement representation. The exact contract should be documented so clients know what is expected.</p></div></div>
+<div class="resource-row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods" target="_blank" rel="noopener">Read · HTTP request methods ↗</a><a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-methods" target="_blank" rel="noopener">Specification · RFC 9110 methods ↗</a></div>
+<label class="complete-row"><input type="checkbox" data-lesson="3"><span>I can choose a method based on the intended operation and explain safe vs idempotent.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-4">
+<div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">LESSON FOUR · THE SERVER'S ANSWER</p><h2>Status codes tell the outcome</h2></div></div>
+<p class="story-lead">You ask a question and get an answer: “Here it is,” “It moved,” “You are not allowed,” or “Something broke on my side.” A status code gives software a predictable way to understand the broad result without trying to guess from the response text.</p>
+<div class="status-groups">
+<div><span class="status-range">1xx</span><b>Informational</b><p>The request is still being processed or the client should continue.</p></div>
+<div><span class="status-range">2xx</span><b>Success</b><p>The request was successfully received, understood and accepted.</p></div>
+<div><span class="status-range">3xx</span><b>Redirection</b><p>The client needs to take another step, often using a different URL.</p></div>
+<div><span class="status-range">4xx</span><b>Client-side problem</b><p>The request cannot be fulfilled as sent, or access is not allowed.</p></div>
+<div><span class="status-range">5xx</span><b>Server-side problem</b><p>The server failed to fulfill an apparently valid request.</p></div>
+</div>
+<h3>Learn the common ones by situation</h3>
+<div class="status-table">
+<div><code>200</code><b>OK</b><span>The request succeeded.</span></div><div><code>201</code><b>Created</b><span>A resource was created.</span></div><div><code>204</code><b>No Content</b><span>Success, with no response body.</span></div><div><code>301 / 302</code><b>Redirect</b><span>The resource is at another location (permanent / temporary semantics differ).</span></div><div><code>400</code><b>Bad Request</b><span>The request has invalid syntax or cannot be processed as sent.</span></div><div><code>401</code><b>Unauthorized</b><span>Authentication is required or failed; despite the name, it concerns authentication.</span></div><div><code>403</code><b>Forbidden</b><span>The server refuses access to the resource.</span></div><div><code>404</code><b>Not Found</b><span>The requested resource was not found.</span></div><div><code>409</code><b>Conflict</b><span>The request conflicts with the current state of the resource.</span></div><div><code>500</code><b>Internal Server Error</b><span>An unexpected server-side condition occurred.</span></div><div><code>503</code><b>Service Unavailable</b><span>The server is temporarily unable to handle the request.</span></div>
+</div>
+<div class="callout"><b>Important: 401 is not the same as 403</b><p>401 says valid authentication credentials are missing or not accepted. 403 says the server understood the request but refuses to fulfill it. A server can use 404 in some designs to avoid revealing whether a private resource exists.</p></div>
+<div class="think-box"><div><span class="think-tag">DIAGNOSE THE RESPONSE</span><h4>A user is signed in but tries to open an admin-only report. Which status is usually more appropriate: 401 or 403?</h4></div><button class="reveal-btn" data-reveal="a4" aria-expanded="false">Check your reasoning <span>＋</span></button><div class="reveal-content" id="a4" hidden><p>403 is usually appropriate: the user is authenticated, but does not have permission. 401 is used when authentication is missing or invalid.</p></div></div>
+<div class="resource-row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" target="_blank" rel="noopener">Read · HTTP response status codes ↗</a><a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes" target="_blank" rel="noopener">Specification · RFC 9110 status codes ↗</a></div>
+<label class="complete-row"><input type="checkbox" data-lesson="4"><span>I can interpret the five status-code groups and choose common responses.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-5">
+<div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">LESSON FIVE · THE EXTRA CONTEXT</p><h2>Headers and bodies carry meaning</h2></div></div>
+<p class="story-lead">A package has the item inside, but also a label outside: where it is going, how it should be handled, and what kind of item it contains. HTTP headers play a similar role. They carry metadata that helps the two sides interpret the message.</p>
+<p>Headers are name-value pairs. Some describe the content, some describe the client's preferences, and others influence caching, authentication or connection behavior.</p>
+<div class="header-cards">
+<div><code>Content-Type</code><b>What format is this body?</b><p><code>application/json</code>, <code>text/html</code>, <code>image/png</code>, and more.</p></div>
+<div><code>Accept</code><b>What format can the client handle?</b><p>The client can express a preference for JSON, HTML or another representation.</p></div>
+<div><code>Authorization</code><b>What credentials accompany this request?</b><p>Often carries credentials such as a bearer token. It must be protected in transit and handled carefully.</p></div>
+<div><code>Cache-Control</code><b>How may this response be cached?</b><p>Directives tell browsers and shared caches how to store and reuse a response.</p></div>
+</div>
+<h3>Content-Type and Accept are not the same</h3>
+<p><strong>Content-Type</strong> describes the representation actually being sent in the message body. <strong>Accept</strong> describes the response media types the client says it can handle. One describes what this message contains; the other communicates a preference.</p>
+<div class="code-panel"><div class="code-caption"><span>REQUEST AND RESPONSE HEADERS</span><span>Conceptual example</span></div><pre><code>GET /api/books/42 HTTP/1.1
+Host: api.bookshop.example
+Accept: application/json
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": 42,
+  "title": "The Pragmatic Programmer"
+}</code></pre></div>
+<div class="think-box"><div><span class="think-tag">PREDICT THE BUG</span><h4>Your server sends a JSON string, but labels the response as <code>text/html</code>. Why could this confuse the client?</h4></div><button class="reveal-btn" data-reveal="a5" aria-expanded="false">Reveal the explanation <span>＋</span></button><div class="reveal-content" id="a5" hidden><p>The client uses Content-Type to understand how to interpret the body. Incorrect metadata can cause parsing problems, incorrect rendering, or security issues. The server should accurately describe the representation it sends.</p></div></div>
+<div class="resource-row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers" target="_blank" rel="noopener">Read · HTTP header reference ↗</a><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types" target="_blank" rel="noopener">Read · MIME types ↗</a></div>
+<label class="complete-row"><input type="checkbox" data-lesson="5"><span>I can explain the purpose of headers, Content-Type, Accept and a message body.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-6">
+<div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">LESSON SIX · REMEMBERING BETWEEN REQUESTS</p><h2>HTTP is stateless. How do logins work?</h2></div></div>
+<p class="story-lead">Imagine visiting a shop, telling the cashier your name, and then being asked “Who are you?” every time you ask for something—even if you never left the counter. How can a web application recognize that several separate requests belong to the same signed-in user?</p>
+<p>HTTP's core request/response model is stateless: one request does not automatically carry memory of the previous request. The server needs a mechanism to connect requests when an application needs continuity. Cookies are one common mechanism.</p>
+<div class="session-flow"><div><b>1 · SIGN IN</b><span>Client sends credentials over HTTPS.</span></div><i>↓</i><div><b>2 · SERVER CREATES SESSION</b><span>Server stores session information and returns a cookie.</span></div><i>↓</i><div><b>3 · NEXT REQUEST</b><span>Browser sends the cookie back to the matching site.</span></div><i>↓</i><div><b>4 · SERVER RECOGNIZES CONTEXT</b><span>Server uses the session identifier to find the session.</span></div></div>
+<p>A cookie is a small piece of data that a browser stores and sends with later matching requests. The server can use it to associate a request with a session. A cookie is not automatically secure just because it is called a cookie; its attributes and the server's design matter.</p>
+<h3>Three cookie attributes worth knowing</h3>
+<ul class="clean-list"><li><b>HttpOnly:</b> prevents ordinary JavaScript from reading the cookie.</li><li><b>Secure:</b> tells the browser to send the cookie only over secure connections.</li><li><b>SameSite:</b> controls when the browser includes the cookie in cross-site requests and can help reduce certain CSRF risks.</li></ul>
+<div class="callout"><b>Do not confuse a session with a cookie</b><p>A session is server-side application state. A cookie is one way for the browser to send a session identifier back to the server. Other architectures may use different mechanisms.</p></div>
+<div class="think-box"><div><span class="think-tag">CHECK YOUR MODEL</span><h4>If a user deletes a session cookie, will the server necessarily know which browser session to continue?</h4></div><button class="reveal-btn" data-reveal="a6" aria-expanded="false">Reveal the reasoning <span>＋</span></button><div class="reveal-content" id="a6" hidden><p>Usually not through that session identifier. The server may still have a session record, but the browser no longer presents the identifier needed to find it. The user may need to sign in again. Exact behavior depends on the application's session design.</p></div></div>
+<div class="resource-row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" target="_blank" rel="noopener">Read · HTTP cookies and sessions ↗</a><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication" target="_blank" rel="noopener">Read · HTTP authentication ↗</a></div>
+<label class="complete-row"><input type="checkbox" data-lesson="6"><span>I understand stateless requests and how cookies can connect them into a session.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-7">
+<div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">LESSON SEVEN · AVOID DOING THE SAME WORK</p><h2>HTTP caching: reuse instead of repeating</h2></div></div>
+<p class="story-lead">Imagine a library where every visitor asks the librarian to photocopy the same public map from the original every single time. If the map rarely changes, keeping a safe copy nearby saves time and effort.</p>
+<p>HTTP caching lets a browser or an intermediary cache store a response and reuse it when appropriate. This can reduce latency, bandwidth and load on the origin server. But caching must respect freshness and privacy: a public image and a private bank statement should not be treated the same way.</p>
+<div class="cache-flow"><div><b>FIRST REQUEST</b><span>Client asks for a resource.</span></div><i>↓</i><div><b>SERVER RESPONSE</b><span>Includes cache instructions and possibly a validator.</span></div><i>↓</i><div><b>STORED COPY</b><span>Browser or shared cache keeps it according to the rules.</span></div><i>↓</i><div><b>NEXT REQUEST</b><span>Reuse a fresh copy, or ask the server whether it changed.</span></div></div>
+<h3>Headers that help control caching</h3>
+<div class="header-cards">
+<div><code>Cache-Control</code><b>Directives for caches</b><p><code>max-age</code> sets freshness duration. <code>no-store</code> says not to store the response.</p></div>
+<div><code>ETag</code><b>A representation validator</b><p>Identifies a particular version so a client can ask whether its copy is still current.</p></div>
+<div><code>If-None-Match</code><b>A conditional request</b><p>The client asks whether the current representation still matches its ETag.</p></div>
+<div><code>304 Not Modified</code><b>Reuse the cached body</b><p>The server says the cached representation remains valid; it does not need to resend the body.</p></div>
+</div>
+<div class="think-box"><div><span class="think-tag">MAKE THE DESIGN DECISION</span><h4>Should a public logo and a private account statement use exactly the same caching policy?</h4></div><button class="reveal-btn" data-reveal="a7" aria-expanded="false">Reveal the reasoning <span>＋</span></button><div class="reveal-content" id="a7" hidden><p>No. A public logo may be suitable for shared caching and long freshness with versioned filenames. Private account data needs a policy that prevents inappropriate storage or sharing. Choose cache rules based on sensitivity and how quickly the data can change.</p></div></div>
+<div class="resource-row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" target="_blank" rel="noopener">Read · HTTP caching ↗</a><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests" target="_blank" rel="noopener">Read · Conditional requests ↗</a></div>
+<label class="complete-row"><input type="checkbox" data-lesson="7"><span>I can explain why caching exists and how Cache-Control and ETag help.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-8">
+<div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">LESSON EIGHT · BROWSER SECURITY BOUNDARIES</p><h2>Origins and CORS: why can one site call another?</h2></div></div>
+<p class="story-lead">A page you opened from one website tries to read data from another website. Should the browser automatically allow it? If every page could freely read every other site's private responses, a malicious page could become a serious privacy problem.</p>
+<p>Browsers use the <strong>same-origin policy</strong> as an important security boundary. An origin is the combination of scheme, host and port. Two URLs have the same origin only when all three match.</p>
+<div class="origin-visual"><div><b>https://</b><span>scheme</span></div><div><b>shop.example</b><span>host</span></div><div><b>:443</b><span>port</span></div></div>
+<p>For example, <code>https://shop.example</code> and <code>https://api.shop.example</code> are different origins because their hosts differ. A browser page may be restricted from reading a cross-origin response unless the server allows it through the appropriate CORS headers.</p>
+<h3>CORS is a browser-enforced permission conversation</h3>
+<p>Cross-Origin Resource Sharing (CORS) is a mechanism that lets a server declare which origins may read its responses in browsers. For some requests, the browser first sends a preflight request using the <code>OPTIONS</code> method to check whether the intended request is allowed.</p>
+<div class="code-panel"><div class="code-caption"><span>EXAMPLE RESPONSE HEADER</span><span>Illustrative only</span></div><pre><code>Access-Control-Allow-Origin: https://app.example
+Access-Control-Allow-Methods: GET, POST
+Access-Control-Allow-Headers: Content-Type</code></pre></div>
+<div class="callout"><b>CORS is not authentication</b><p>CORS does not prove who a user is, and it does not stop non-browser clients such as scripts or server programs from making requests. Your backend must still authenticate users and authorize every protected operation.</p></div>
+<div class="think-box"><div><span class="think-tag">DEBUG THE SITUATION</span><h4>Your frontend gets a CORS error in the browser. Does that automatically mean your API server is offline?</h4></div><button class="reveal-btn" data-reveal="a8" aria-expanded="false">Reveal the explanation <span>＋</span></button><div class="reveal-content" id="a8" hidden><p>No. The server may be reachable and may even have returned a response, but the browser refuses to expose it to the page because the CORS policy does not allow that origin or request. Check the browser console and response headers; do not “fix” it by allowing every origin without understanding the security impact.</p></div></div>
+<div class="resource-row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS" target="_blank" rel="noopener">Read · CORS explained ↗</a><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy" target="_blank" rel="noopener">Read · Same-origin policy ↗</a></div>
+<label class="complete-row"><input type="checkbox" data-lesson="8"><span>I can explain origins, the same-origin policy and what CORS does—and does not do.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-9">
+<div class="lesson-heading"><span class="lesson-number">09</span><div><p class="eyebrow">LESSON NINE · THE WEB HAS EVOLVED</p><h2>HTTP/1.1, HTTP/2 and HTTP/3</h2></div></div>
+<p class="story-lead">A protocol can keep the same basic meaning while improving how messages are transported. Think about sending letters: the meaning of the message stays the same, but the delivery system can become more efficient.</p>
+<p>HTTP has evolved. You do not need to memorize frame layouts or transport internals yet. Understand the problem each generation worked to improve.</p>
+<div class="version-grid">
+<div><span>HTTP/1.1</span><b>Persistent connections</b><p>Introduced long-lived connections as a practical way to reuse a connection for multiple request/response exchanges.</p></div>
+<div><span>HTTP/2</span><b>Multiplexed streams</b><p>Uses binary framing and allows multiple concurrent streams over one connection, reducing some application-level blocking.</p></div>
+<div><span>HTTP/3</span><b>QUIC transport</b><p>Maps HTTP semantics onto QUIC, which uses UDP as its underlying datagram transport and provides secure, reliable streams.</p></div>
+</div>
+<p>The key lesson: HTTP methods, status codes and header semantics remain familiar, while the framing and transport mechanisms have changed. HTTPS means HTTP protected by TLS or the security provided as part of the modern transport stack. The detailed cryptography and connection setup were covered in the networking module.</p>
+<h3>Now connect all the pieces</h3>
+<div class="journey-list">
+<div class="journey-step"><span>1</span><div><b>The browser prepares a request</b><p>It chooses a URL, method, headers and any required body.</p></div></div>
+<div class="journey-step"><span>2</span><div><b>The browser uses the network path</b><p>DNS, IP addressing, routing, ports and transport make the destination reachable. You studied these in Module 2.</p></div></div>
+<div class="journey-step"><span>3</span><div><b>HTTP reaches the web service</b><p>A proxy or server receives the message and routes it to the appropriate application.</p></div></div>
+<div class="journey-step"><span>4</span><div><b>The backend handles the operation</b><p>It validates input, checks identity and permissions, applies business rules and accesses data.</p></div></div>
+<div class="journey-step"><span>5</span><div><b>An HTTP response returns</b><p>Status, headers and content tell the browser what happened and how to interpret the result.</p></div></div>
+<div class="journey-step"><span>6</span><div><b>The browser decides what to do next</b><p>It may render content, follow a redirect, reuse a cached response, or show an error.</p></div></div>
+</div>
+<div class="think-box"><div><span class="think-tag">FINAL SYSTEM QUESTION</span><h4>A page loads its HTML successfully, but its API call fails with 403. What does that tell you—and what does it not tell you?</h4></div><button class="reveal-btn" data-reveal="a9" aria-expanded="false">Reveal the reasoning <span>＋</span></button><div class="reveal-content" id="a9" hidden><p>The API server (or an intermediary) returned a response indicating it refuses the operation. The browser and network path worked well enough to receive that response. It does not prove the user is signed in with the right permissions, and it does not mean the whole website is offline. Investigate the API request's identity, permissions and server rules.</p></div></div>
+<div class="resource-row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP" target="_blank" rel="noopener">Read · Evolution of HTTP ↗</a><a href="https://www.rfc-editor.org/rfc/rfc9114.html" target="_blank" rel="noopener">Specification · HTTP/3 ↗</a></div>
+<label class="complete-row"><input type="checkbox" data-lesson="9"><span>I can describe the complete browser-to-backend HTTP conversation and why HTTP evolved.</span></label>
+</section>
+
+<section class="lesson-section" id="lab">
+<p class="eyebrow">EXPERIMENT · READ A REAL REQUEST</p><h2>HTTP request lab</h2>
+<p class="story-lead">Let's turn the concepts into something you can inspect. This lab builds a sample request and explains what each choice means. It does not send data anywhere; it helps you reason about the message before using a real client such as curl or your browser's Network panel.</p>
+<div class="http-lab">
+<label for="lab-method">Choose a method</label><select id="lab-method"><option value="GET">GET · retrieve a book</option><option value="POST">POST · create an order</option><option value="PATCH">PATCH · change an order field</option><option value="DELETE">DELETE · remove a saved item</option></select>
+<label for="lab-format">Choose the response format preference</label><select id="lab-format"><option value="application/json">JSON</option><option value="text/html">HTML</option><option value="*/*">Any format</option></select>
+<button class="run-btn" id="build-request">Build the request →</button>
+<div class="lab-output" id="lab-output" aria-live="polite"><span class="result-placeholder">Choose the options and build your request.</span></div>
+</div>
+<h3>Try inspecting a public response from your terminal</h3>
+<p>If you have curl installed, run this read-only request:</p>
+<div class="code-panel"><div class="code-caption"><span>TERMINAL · INSPECT RESPONSE HEADERS</span><span>Linux / macOS</span></div><pre><code>curl -i https://example.com</code></pre></div>
+<p>The <code>-i</code> option asks curl to include response headers in its output. Look for the status line and headers such as <code>content-type</code>. The exact response can change over time, so focus on reading the structure rather than memorizing a particular value.</p>
+<div class="resource-row"><a href="https://curl.se/docs/httpscripting.html" target="_blank" rel="noopener">Read · curl: HTTP scripting ↗</a><a href="https://developer.chrome.com/docs/devtools/network/" target="_blank" rel="noopener">Read · Chrome DevTools Network panel ↗</a></div>
+</section>
+
+<section class="project-section" id="project">
+<p class="eyebrow">PUT YOUR UNDERSTANDING TO WORK</p><h2>Project: design and inspect a Bookshop API</h2>
+<p class="project-intro">You are designing the HTTP interface for a small bookshop. A frontend developer should be able to use your API without guessing what each endpoint expects or returns.</p>
+<div class="project-brief"><span class="project-label">THE SCENARIO</span><h3>A bookshop needs a predictable API.</h3><p>Customers can browse books, create an order, view an order and update a delivery note. The API must respond clearly when input is invalid, a resource is missing, or the customer lacks permission.</p></div>
+<div class="project-tasks">
+<div><span>01</span><section><b>Design four endpoints</b><p>Choose method, path and purpose for listing books, viewing one book, creating an order and changing an order note.</p></section></div>
+<div><span>02</span><section><b>Write request examples</b><p>For each endpoint, define the required headers, query parameters or JSON body.</p></section></div>
+<div><span>03</span><section><b>Design response examples</b><p>Include a success response with a meaningful status code and a JSON body where appropriate.</p></section></div>
+<div><span>04</span><section><b>Plan failure responses</b><p>Explain when you would return 400, 401, 403, 404, 409 or 500. Avoid returning the same generic error for every situation.</p></section></div>
+<div><span>05</span><section><b>Choose state and cache behavior</b><p>Decide how a signed-in session is represented and which public resources might be cached. Explain why private customer data needs different treatment.</p></section></div>
+</div>
+<div class="project-deliverable"><b>Your deliverable</b><p>A small API specification with endpoint tables, sample requests and responses, error cases, and notes about cookies and caching. The goal is a contract another developer could implement without asking you what you meant.</p></div>
+</section>
+
+<section class="recap-section" id="recap">
+<p class="eyebrow">BEFORE YOU MOVE ON</p><h2>Can you explain these in your own words?</h2>
+<p>Don't memorize the definitions. Explain the reason behind each idea and use an example from the bookshop project.</p>
+<ul class="recap-list"><li>Why do web clients and servers need HTTP?</li><li>What are the parts of an HTTP request and response?</li><li>How do GET, POST, PUT, PATCH and DELETE differ?</li><li>What do the five status-code groups communicate?</li><li>How are Content-Type and Accept different?</li><li>Why is HTTP stateless, and how can cookies support sessions?</li><li>How can caching make a system faster—and what privacy mistakes can it create?</li><li>What does CORS protect, and why is it not authentication?</li><li>What changed between HTTP/1.1, HTTP/2 and HTTP/3?</li></ul>
+<div class="next-step"><span class="mini-label">NEXT IN THE BACKEND TRACK</span><h3>Module 4 · Python for Backend Engineering</h3><p>Now that you understand how web communication works, you'll strengthen the Python foundations needed to build the server-side programs that handle those requests.</p><a class="next-module-link" href="../index.html">Return to the Backend Engineering track →</a></div>
+</section>
+<footer class="learn-footer"><a href="../index.html">← Backend Engineering track</a><span>Roadmap Hub · Learn by understanding, not memorizing.</span></footer>
+</main>
+<aside class="learn-rail"><div class="rail-card"><span class="mini-label">THE BIG IDEA</span><p>HTTP is a shared contract: the client describes what it wants, and the server communicates what happened.</p></div><div class="rail-card"><span class="mini-label">READ THE MESSAGE</span><p>Method, target, headers, body and status each have a job. Learn to inspect them instead of guessing.</p></div><div class="rail-card"><span class="mini-label">ENGINEER'S HABIT</span><p>Design the success path and the failure path. A predictable API is easier to build, debug and trust.</p></div></aside>
+</div>
+<script src="http.js" defer></script>
+</body></html>
