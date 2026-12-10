@@ -7,7 +7,7 @@
     { match: "computer-fundamentals/index.html", total: 11, count: () => (read("roadmap-hub:architecture:computer-fundamentals:v1")?.completed || []).length },
     { match: "memory-management/index.html", total: 15, count: () => (Array.isArray(read("roadmap-hub-memory-management-progress")) ? read("roadmap-hub-memory-management-progress") : []).length },
     { match: "operating-systems-processes/index.html", total: 19, count: () => (Array.isArray(read("roadmap-hub-operating-systems-processes-progress")) ? read("roadmap-hub-operating-systems-processes-progress") : []).length },
-    { match: "fastapi-ai-backend/index.html", total: 115, count: () => Object.values(read("roadmap-hub:architecture:fastapi-ai-backend:v1") || {}).filter(Boolean).length }
+    { match: "fastapi-ai-backend/index.html", total: 122, count: () => Object.values(read("roadmap-hub:architecture:fastapi-ai-backend:v1") || {}).filter(Boolean).length }
   ];
   const style = document.createElement("style");
   style.textContent = ".card-progress{width:100%;margin:-.5rem 0 1.25rem;color:var(--muted);font-size:.78rem}.card-progress i{display:block;height:4px;margin-top:.4rem;border-radius:9px;background:#252c26;overflow:hidden}.card-progress b{display:block;height:100%;background:var(--accent)}";
