@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style id="rh-critical">html{background:#0d0f0e}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../../assets/loading.css">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  <script src="../../assets/loading.js"></script>
+  <meta name="description" content="A beginner-friendly architecture path from backend fundamentals and FastAPI internals to production AI applications, LLMs and RAG.">
+  <link rel="icon" type="image/svg+xml" href="../../logos/favicon.svg">
+  <link rel="stylesheet" href="../architecture.css">
+  <link rel="stylesheet" href="fastapi-ai.css">
+  <title>FastAPI &amp; AI Backend Engineering | Roadmap Hub</title>
+  <link rel="stylesheet" href="../../assets/hub-nav.css">
+</head>
+<body>
+<script src="../../assets/hub-nav.js"></script>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="docs-header"><div class="docs-header-inner">
+  <a class="docs-brand" href="../../index.html" aria-label="Roadmap Hub home"><img src="../../logos/mascot-dark.svg" alt="Roadmap Hub"></a>
+  <div class="docs-breadcrumb"><a href="../index.html">Architecture</a><span aria-hidden="true">/</span><span aria-current="page">FastAPI &amp; AI Backend Engineering</span></div>
+</div></header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" aria-label="Guide navigation">
+    <details class="toc-details" open><summary>On this page</summary><p class="toc-label">Learning path</p><ol class="docs-toc" id="phase-toc">
+      <li><a href="#overview">Start here</a></li><li><a href="#phase-1">01 · Backend foundations</a></li><li><a href="#phase-2">02 · Python for backend</a></li><li><a href="#phase-3">03 · FastAPI foundations</a></li><li><a href="#phase-4">04 · FastAPI internals</a></li><li><a href="#phase-5">05 · Application architecture</a></li><li><a href="#phase-6">06 · Databases and Redis</a></li><li><a href="#phase-7">07 · Auth and security</a></li><li><a href="#phase-8">08 · Async and background work</a></li><li><a href="#phase-9">09 · AI backend foundations</a></li><li><a href="#phase-10">10 · LLM applications</a></li><li><a href="#phase-11">11 · Embeddings and vectors</a></li><li><a href="#phase-12">12 · RAG systems</a></li><li><a href="#phase-13">13 · Production systems</a></li><li><a href="#resources">Reference shelf</a></li>
+    </ol></details>
+  </aside>
+  <main id="main-content" class="docs-main">
+    <div class="docs-title-block">
+      <p class="eyebrow">Architecture Library · Backend + AI</p>
+      <h1>FastAPI &amp; AI Backend Engineering</h1>
+      <p>Go from understanding an HTTP request to designing, building and operating AI-powered backend systems. Learn the system around the endpoint—not just framework syntax.</p>
+    </div>
+    <section id="overview" class="docs-section">
+      <p class="section-kicker">Your learning path</p><h2>Backend engineering first. AI systems next.</h2>
+      <p>FastAPI is a Python web framework. It is useful for AI applications because it gives models and other services an HTTP interface, validates data, supports asynchronous I/O, and fits naturally into Python's AI ecosystem. But FastAPI alone does not make an application an AI system: you also need databases, queues, model providers, retrieval, deployment and observability.</p>
+      <div class="path-note"><strong>Recommended order</strong><p>Work through the phases in order. You can move faster through Python topics you already know, but do not skip HTTP, ASGI, request lifecycle, databases or async fundamentals.</p></div>
+      <div class="progress-panel"><div><span>Overall progress</span><strong id="progress-label">0 / 0 lessons</strong></div><div class="progress-track"><span id="progress-bar"></span></div><p id="progress-hint">Mark a lesson complete as you learn it. Progress is saved in this browser.</p></div>
+      <h3>The request path you are learning to build</h3>
+      <div class="flow-map" aria-label="AI backend request flow">
+        <div>Browser / client<small>HTTP request</small></div><b>→</b><div>Proxy + Uvicorn<small>connection and ASGI</small></div><b>→</b><div>FastAPI<small>routing and validation</small></div><b>→</b><div>Service layer<small>application rules</small></div><b>→</b><div>Data + AI services<small>Postgres · Redis · model</small></div>
+      </div>
+      <p class="caption">The response travels back through the application and server. Long-running work may be handed to a separate worker instead of keeping an HTTP request open.</p>
+    </section>
+    <div id="phases"></div>
+    <section id="resources" class="docs-section">
+      <p class="section-kicker">Keep these references close</p><h2>Official documentation shelf</h2>
+      <p>Use the official docs as the source of truth when APIs or recommended practices change.</p>
+      <ul class="reference-list">
+        <li><a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer">FastAPI documentation</a> — routing, validation, dependencies, security, middleware and deployment.</li>
+        <li><a href="https://www.starlette.io/" target="_blank" rel="noopener noreferrer">Starlette documentation</a> — ASGI toolkit and web primitives beneath FastAPI.</li>
+        <li><a href="https://www.uvicorn.org/" target="_blank" rel="noopener noreferrer">Uvicorn documentation</a> — ASGI server and deployment options.</li>
+        <li><a href="https://docs.pydantic.dev/latest/" target="_blank" rel="noopener noreferrer">Pydantic documentation</a> — parsing, validation and serialization.</li>
+        <li><a href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer">Python documentation</a> — language, standard library and asyncio.</li>
+        <li><a href="https://docs.sqlalchemy.org/en/20/" target="_blank" rel="noopener noreferrer">SQLAlchemy 2.0 documentation</a> — ORM, Core, sessions and async.</li>
+        <li><a href="https://www.postgresql.org/docs/current/" target="_blank" rel="noopener noreferrer">PostgreSQL documentation</a> — SQL, indexes, transactions and operations.</li>
+        <li><a href="https://redis.io/docs/latest/" target="_blank" rel="noopener noreferrer">Redis documentation</a> — data structures, caching and streams.</li>
+        <li><a href="https://docs.docker.com/" target="_blank" rel="noopener noreferrer">Docker documentation</a> — images, containers and Compose.</li>
+        <li><a href="https://platform.openai.com/docs/" target="_blank" rel="noopener noreferrer">OpenAI API documentation</a> — model APIs, structured output, tools and streaming. Concepts also apply across providers.</li>
+        <li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener noreferrer">pgvector</a> — vector similarity search in PostgreSQL.</li>
+      </ul>
+      <p class="source-note">Video links in each phase open a focused YouTube search for that lesson area. Choose a current, reputable explanation and compare it with the linked official documentation.</p>
+    </section>
+    <footer class="docs-footer"><nav class="editorial-footer" aria-label="Related navigation">
+      <div class="editorial-footer__item"><span class="editorial-footer__label">Back to library</span><a class="editorial-footer__link" href="../index.html"><span class="editorial-footer__arrow">←</span>Architecture Library</a></div>
+      <div class="editorial-footer__item"><span class="editorial-footer__label">Related guide</span><a class="editorial-footer__link" href="../web-server/index.html">Web Server Architecture <span class="editorial-footer__arrow">↗</span></a></div>
+    </nav></footer>
+  </main>
+  <aside class="right-rail"><p class="rail-heading">Learning goal</p><p class="rail-copy">Build a reliable backend that can call models, retrieve knowledge, and serve AI features safely.</p><div class="rail-rule"></div><p class="rail-heading">Core distinction</p><p class="rail-copy"><strong>FastAPI</strong> handles the API layer. Your services, database, workers and model provider form the wider system.</p><div class="rail-rule"></div><p class="rail-heading">Useful next guide</p><a class="rail-link" href="../web-server/index.html">Web Server &amp; Python Framework</a><a class="rail-link" href="../postgresql/index.html">PostgreSQL Architecture</a></aside>
+</div>
+<script src="fastapi-ai.js" defer></script>
+</body></html>
