@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style id="rh-critical">html{background:#0d0f0e}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="../assets/loading.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<script src="../assets/loading.js"></script>
+<link rel="icon" type="image/svg+xml" href="../logos/favicon.svg">
+<title>Machine Learning Roadmap</title>
+<link rel="stylesheet" href="../assets/tailwind-hub.css">
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onload="window.lucide&&lucide.createIcons&&lucide.createIcons()"></script>
+<script defer src="../assets/supabase-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="../assets/supabase-client.js"></script>
+<script defer src="../assets/supabase-app.js"></script>
+<style>
+:root{--c:#34d399;--rgb:52,211,153;--bg:rgba(var(--rgb),.08);--line:#232328;--ease:cubic-bezier(.2,.8,.2,1);--t:160ms}
+*{-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+html.drawer-open{overflow:hidden}
+.nav-link{display:block;padding:.375rem .75rem;border-radius:.5rem;color:#a1a1aa;font-size:.875rem;transition:background .15s,color .15s}
+.nav-link:hover,.nav-link:focus-visible{background:rgba(255,255,255,.08);color:#fff;outline:none}
+.nav-link[aria-current="true"]{background:rgba(255,255,255,.1);color:#fff}
+body{background:#09090b radial-gradient(60% 380px at 50% -80px,rgba(var(--rgb),.14),transparent) no-repeat;color:#e4e4e7;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;letter-spacing:-.011em}
+.mono,code,pre{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:0}
+.accent{color:var(--c)}
+.eyebrow{font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c);line-height:1.2}
+.lbl{font-size:.75rem;font-weight:500;letter-spacing:.02em;color:#a1a1aa;margin-bottom:.5rem}
+.sh{display:flex;align-items:center;gap:.625rem;font-size:.9375rem;font-weight:600;color:#fafafa;letter-spacing:-.01em;margin-bottom:.875rem}
+.sh i{width:1.75rem;height:1.75rem;padding:.4rem;border-radius:.5rem;background:var(--bg);border:1px solid rgba(var(--rgb),.22);color:var(--c)}
+.logo{width:1.875rem;height:1.875rem;border-radius:.5rem;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid rgba(var(--rgb),.3);color:var(--c)}
+.badge{background:var(--bg);color:var(--c);border:1px solid rgba(var(--rgb),.25)}
+.line{background:linear-gradient(to bottom,rgba(var(--rgb),.55),rgba(var(--rgb),.04))}
+.node{border:1.5px solid rgba(var(--rgb),.45);background:#09090b;color:var(--c);transition:all var(--t) var(--ease)}
+.row:hover .node{border-color:var(--c);box-shadow:0 0 0 4px rgba(var(--rgb),.12),0 0 18px rgba(var(--rgb),.35)}
+.done .node{background:var(--c);color:#09090b;border-color:var(--c)}
+.card{background:linear-gradient(180deg,#131316,#0f0f12);border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 1px 2px rgba(0,0,0,.4);transition:border-color var(--t) var(--ease),box-shadow 200ms var(--ease),transform var(--t) var(--ease);cursor:pointer;text-align:left;width:100%}
+.card:hover{transform:translateY(-1px);border-color:rgba(var(--rgb),.5);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 0 0 1px rgba(var(--rgb),.12),0 12px 32px -14px rgba(var(--rgb),.4)}
+button,input,textarea{transition:background-color var(--t) var(--ease),border-color var(--t) var(--ease),filter var(--t) var(--ease),opacity var(--t) var(--ease)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.drawer{transform:translateX(100%);transition:transform 260ms var(--ease);background:#0c0c0f;border-left:1px solid var(--line)}
+.open .drawer{transform:none}
+.ov{opacity:0;pointer-events:none;transition:opacity 200ms ease-out;backdrop-filter:blur(4px)}
+.open .ov{opacity:1;pointer-events:auto}
+.code{background:#060608;border:1px solid var(--line);border-radius:.625rem;padding:1rem 1.125rem;overflow-x:auto;font-size:.8125rem;line-height:1.7;color:#e4e4e7;white-space:pre}
+textarea.code:focus{border-color:rgba(var(--rgb),.5)}
+.kw{color:var(--c);font-weight:600}.st{color:#e6c07b}.nm{color:#7dd3fc}.cm{color:#9a9aa4;font-style:italic}
+table.res{border-collapse:collapse;width:100%;font-size:.8125rem}
+table.res th{background:rgba(var(--rgb),.06);color:var(--c);text-align:left;padding:.625rem .875rem;border-bottom:1px solid var(--line);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+table.res td{padding:.5rem .875rem;border-bottom:1px solid #1b1b20;color:#e4e4e7}
+table.res tr:last-child td{border-bottom:0}.null{color:#9a9aa4;font-style:italic}
+.chip{background:#141417;border:1px solid var(--line);color:#d4d4d8;font-size:.75rem;padding:.25rem .625rem;border-radius:999px;line-height:1.4}
+.scn{background:var(--bg);border:1px solid rgba(var(--rgb),.2);border-radius:.75rem;padding:1rem 1.125rem}
+.frag{list-style:none;margin:0;padding:0;display:grid;gap:.625rem}
+.frag li{position:relative;padding-left:1.125rem;color:#d4d4d8;line-height:1.65}
+.frag li:before{content:"";position:absolute;left:.125rem;top:.7em;width:.3125rem;height:.3125rem;border-radius:50%;background:var(--c)}
+.frag b,.scn b{color:#fafafa;font-weight:600}
+.frag code,.scn code,.sh+p code{background:#18181b;border:1px solid var(--line);padding:.0625rem .375rem;border-radius:.375rem;font-size:.85em;color:var(--c)}
+input[type=checkbox]{accent-color:var(--c)}.bg-acc{background:var(--c)}.ms-item:hover{border-color:var(--c)}
+::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:#2a2a30;border-radius:8px}::-webkit-scrollbar-thumb:hover{background:#3f3f46}
+.fade{animation:f 260ms var(--ease) both}@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.milestone-card{position:relative;overflow:hidden;padding:clamp(1.25rem,3vw,2rem);border:1px solid rgba(var(--rgb),.24);border-radius:1.25rem;background:radial-gradient(ellipse at 100% 0,rgba(var(--rgb),.14),transparent 42%),linear-gradient(145deg,#14191a,#0d0e10 68%);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 20px 55px -35px rgba(var(--rgb),.3)}
+.milestone-card:before{content:"";position:absolute;inset:0 15% auto;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--rgb),.8),transparent)}
+.milestone-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
+.milestone-title{display:flex;align-items:flex-start;gap:1rem}
+.milestone-icon{width:3rem;height:3rem;flex:none;display:grid;place-items:center;border:1px solid rgba(var(--rgb),.3);border-radius:.875rem;background:rgba(var(--rgb),.1);color:var(--c)}
+.milestone-title h2{margin:.35rem 0 .25rem;color:#fafafa;font-size:1.5rem;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.milestone-title p{margin:0;color:#a1a1aa;font-size:.875rem}
+.milestone-count{flex:none;padding:.35rem .7rem;border:1px solid rgba(var(--rgb),.25);border-radius:999px;background:rgba(var(--rgb),.08);color:var(--c);font-size:.75rem;font-weight:600;white-space:nowrap}
+.milestone-progress{height:.375rem;margin:1.25rem 0 1rem;overflow:hidden;border-radius:999px;background:#232328}
+.milestone-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,rgba(var(--rgb),.7),var(--c));transition:width 240ms var(--ease)}
+.milestone-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.625rem}
+.milestone-item{min-height:3.75rem;display:flex;align-items:center;gap:.75rem;padding:.75rem .875rem;border:1px solid #303036;border-radius:.75rem;background:rgba(9,9,11,.48);cursor:pointer;transition:border-color var(--t) var(--ease),background var(--t) var(--ease),transform var(--t) var(--ease)}
+.milestone-item:hover{transform:translateY(-1px);border-color:rgba(var(--rgb),.45);background:rgba(var(--rgb),.05)}
+.milestone-item input{width:1rem;height:1rem;flex:none;accent-color:var(--c)}
+.milestone-number{width:1.75rem;height:1.75rem;flex:none;display:grid;place-items:center;border:1px solid #3f3f46;border-radius:.5rem;color:#a1a1aa;font-family:ui-monospace,monospace;font-size:.6875rem}
+.milestone-text{flex:1;color:#e4e4e7;font-size:.8125rem;line-height:1.45}
+.milestone-check{width:1rem;height:1rem;flex:none;color:var(--c);opacity:0;transform:scale(.8);transition:opacity var(--t) var(--ease),transform var(--t) var(--ease)}
+.milestone-item.is-done{border-color:rgba(var(--rgb),.3);background:rgba(var(--rgb),.07)}
+.milestone-item.is-done .milestone-number{border-color:rgba(var(--rgb),.35);color:var(--c)}
+.milestone-item.is-done .milestone-text{color:#a1a1aa;text-decoration:line-through;text-decoration-color:rgba(var(--rgb),.55)}
+.milestone-item.is-done .milestone-check{opacity:1;transform:scale(1)}
+.milestone-foot{display:flex;align-items:center;gap:.5rem;margin-top:1rem;color:#a1a1aa;font-size:.75rem}
+.milestone-foot i{width:1rem;height:1rem;color:var(--c)}
+@media(max-width:600px){.milestone-head{flex-direction:column}.milestone-count{align-self:flex-start}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---- UI upgrade ---- */
+.cta-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1.125rem;border-radius:.625rem;background:var(--c);color:#09090b;font-weight:600;font-size:.9375rem;transition:filter 160ms var(--ease),transform 120ms var(--ease)}
+.cta-btn:hover{filter:brightness(1.1)}.cta-btn:active{transform:scale(.97)}
+.up-next{display:inline-block;margin-bottom:.125rem;padding:0 .5rem;border-radius:999px;border:1px solid rgba(var(--rgb),.4);background:var(--bg);color:var(--c);font-size:.6875rem;font-weight:600;line-height:1.6}
+.row.next .card{border-color:rgba(var(--rgb),.55)}
+.row.next .node{border-color:var(--c);box-shadow:0 0 0 4px rgba(var(--rgb),.12)}
+.jump-chip{flex:none;display:inline-flex;align-items:center;min-height:2.5rem;max-width:16rem;padding:.25rem .875rem;border-radius:999px;border:1px solid #3f3f46;background:#141417;color:#d4d4d8;font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color 160ms var(--ease)}
+.jump-chip:hover{border-color:var(--c)}
+#jump{scrollbar-width:none}
+.drawer{height:100dvh}
+#df{padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+.card:active{transform:scale(.995)}
+section[id^=level-]{scroll-margin-top:4.5rem}
+@media (prefers-reduced-motion:reduce){.cta-btn:active,.card:active{transform:none}}
+</style>
+<link rel="stylesheet" href="../assets/roadmap-hub-theme.css">
+<link rel="stylesheet" href="../assets/hub-nav.css">
+<style>
+:root{--c:#c8f36a;--rgb:200,243,106;--bg:rgba(200,243,106,.07);--line:#263038;--ease:cubic-bezier(.2,.8,.2,1);--t:160ms}
+html{color-scheme:dark;scroll-padding-top:6.5rem}
+body{position:relative;isolation:isolate;min-width:320px;overflow-x:hidden;background:#090c0f;color:#f4f7f5;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;letter-spacing:0}
+body::before{content:"";position:fixed;inset:-4% -2%;z-index:-1;pointer-events:none;opacity:.68;background-image:radial-gradient(ellipse at 78% 12%,rgba(198,243,106,.13),transparent 31rem),radial-gradient(ellipse at 12% 38%,rgba(116,215,208,.09),transparent 28rem),radial-gradient(circle at 50% 75%,rgba(198,243,106,.055),transparent 34rem),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22700%22%20viewBox%3D%220%200%20900%20700%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c6f36a%22%20stroke-width%3D%221.1%22%20opacity%3D%22.26%22%3E%3Cpath%20d%3D%22M38%20112%20155%2058%20274%20132%20392%2068%20510%20150%20648%2076%20820%20154M38%20112%20112%20264%20274%20132%20330%20310%20510%20150%20564%20330%20820%20154%20766%20330M112%20264%20230%20420%20330%20310%20450%20470%20564%20330%20680%20470%20766%20330M230%20420%20154%20590%20450%20470%20390%20640%20680%20470%20790%20610M392%2068%20450%20470M648%2076%20564%20330M155%2058%20112%20264M820%20154%20790%20610%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23c6f36a%22%20opacity%3D%22.68%22%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%22112%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%2258%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22132%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22392%22%20cy%3D%2268%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22510%22%20cy%3D%22150%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22648%22%20cy%3D%2276%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22820%22%20cy%3D%22154%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%22264%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22310%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22330%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22766%22%20cy%3D%22330%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22420%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22470%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22470%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22154%22%20cy%3D%22590%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22640%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22790%22%20cy%3D%22610%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2374d7d0%22%20opacity%3D%22.55%22%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22310%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22470%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22420%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),radial-gradient(rgba(198,243,106,.19) .8px,transparent .8px);background-size:auto,auto,auto,min(900px,180vw) auto,34px 34px;background-position:center,center,center,right 4% top 2%,0 0;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.58;background:radial-gradient(ellipse at 50% 42%,transparent 28%,rgba(4,7,6,.34) 100%)}
+body::before{opacity:.58;background-image:radial-gradient(ellipse at 78% 14%,rgba(200,243,106,.11),transparent 31rem),linear-gradient(rgba(200,243,106,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(200,243,106,.08) 1px,transparent 1px);background-size:auto,64px 64px,64px 64px;background-position:center,right 7% top 0,right 7% top 0;background-repeat:no-repeat,repeat,repeat;mask-image:radial-gradient(ellipse at 77% 22%,#000 0,rgba(0,0,0,.82) 38%,transparent 78%)}
+body>main{position:relative;z-index:1}
+body>header.site-header{position:sticky;top:0;z-index:30;border-color:rgba(255,255,255,.09);background:rgba(9,12,15,.9);backdrop-filter:blur(18px)}
+.site-header .nav-link{color:#9aa7a2}
+.site-header .nav-link:hover,.site-header .nav-link:focus-visible,.site-header .nav-link[aria-current=true]{background:rgba(255,255,255,.08);color:#f4f7f5}
+.page-shell{max-width:1180px;margin:0 auto;padding:0 24px 96px}
+.roadmap-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(290px,.72fr);align-items:end;gap:48px;min-height:470px;padding:74px 0 62px}
+.roadmap-hero::after{content:"";position:absolute;right:8%;bottom:50px;width:260px;height:260px;border:1px solid rgba(116,215,208,.12);border-radius:50%;box-shadow:0 0 100px rgba(116,215,208,.07),inset 0 0 80px rgba(116,215,208,.025);pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.roadmap-hero .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:#c8f36a;font-size:11px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+.roadmap-hero .eyebrow::before{content:"";width:30px;height:1px;background:currentColor}
+.roadmap-hero h1{max-width:720px;margin:0;color:#f4f7f5;font-size:clamp(48px,6vw,76px);font-weight:760;letter-spacing:-.075em;line-height:.92}
+.roadmap-hero h1 span{display:block;margin-top:8px;color:transparent;-webkit-text-stroke:1px rgba(244,247,245,.48)}
+.roadmap-hero .hero-description{max-width:620px;margin:22px 0 0;color:#9aa7a2;font-size:clamp(15px,1.7vw,18px);line-height:1.7}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:24px}
+.cta-btn{min-height:46px;padding:0 16px;border:1px solid #c8f36a;border-radius:8px;background:#c8f36a;color:#10140d;font-size:13px;font-weight:750}
+.cta-btn:hover{filter:brightness(1.05);box-shadow:0 8px 24px rgba(200,243,106,.14)}
+.hero-link{color:#9aa7a2;font-size:12px;font-weight:650;text-decoration:none}
+.hero-link:hover{color:#f4f7f5}
+.hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;align-self:end;margin-bottom:8px;overflow:hidden;border:1px solid #263038;border-radius:16px;background:rgba(16,21,26,.86);box-shadow:0 24px 70px rgba(0,0,0,.2);backdrop-filter:blur(14px)}
+.hero-stat{min-height:104px;padding:18px;border-right:1px solid #263038}
+.hero-stat:nth-child(2n){border-right:0}
+.hero-stat:nth-child(n+3){border-top:1px solid #263038}
+.hero-stat strong{display:block;color:#f4f7f5;font-size:27px;line-height:1;letter-spacing:-.04em}
+.hero-stat span{display:block;margin-top:9px;color:#9aa7a2;font-size:11px}
+.overall-track{height:4px;margin-top:12px;overflow:hidden;border-radius:999px;background:#283137}
+.overall-track i{display:block;width:0;height:100%;border-radius:inherit;background:#c8f36a;transition:width .5s ease}
+#roadmaps,#progress{scroll-margin-top:6rem}
+.journey-toolbar{position:sticky;top:60px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 -24px 24px;padding:12px 24px;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:rgba(9,12,15,.92);backdrop-filter:blur(18px)}
+#legend{display:none}
+#jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#jump::-webkit-scrollbar{display:none}
+#jump a{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #263038;border-radius:50%;background:#10151a;color:#9aa7a2;font:700 11px ui-monospace,monospace;text-decoration:none;transition:background .18s ease,border-color .18s ease,color .18s ease}
+#jump a:hover,#jump a[aria-current=step]{border-color:#c8f36a;background:rgba(200,243,106,.08);color:#c8f36a}
+.toolbar-status{min-width:210px;color:#9aa7a2;font-size:12px;text-align:right}
+.toolbar-status strong{color:#f4f7f5}
+.road{position:relative;min-height:1800px;overflow:visible}
+.road-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.road-edge,.road-base,.road-progress,.road-center{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.road-edge{stroke:rgba(255,255,255,.08);stroke-width:52}
+.road-base{stroke:#20282d;stroke-width:48}
+.road-progress{stroke:#c8f36a;stroke-width:48;stroke-dasharray:none;stroke-dashoffset:0;filter:drop-shadow(0 0 10px rgba(200,243,106,.25))}
+.road-center{stroke:rgba(255,255,255,.34);stroke-width:2;stroke-dasharray:12 16}
+.road-phase{position:absolute;z-index:3;width:300px;padding:14px 16px;scroll-margin-top:120px;border:1px solid color-mix(in srgb,var(--phase) 18%,transparent);border-left:2px solid var(--phase);border-radius:0 12px 12px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--phase) 9%,rgba(16,21,26,.94)),rgba(16,21,26,.64));box-shadow:0 12px 36px rgba(0,0,0,.14)}
+.road-phase.left{border-left:1px solid color-mix(in srgb,var(--phase) 18%,transparent);border-right:2px solid var(--phase);border-radius:12px 0 0 12px;background:linear-gradient(270deg,color-mix(in srgb,var(--phase) 9%,rgba(16,21,26,.94)),rgba(16,21,26,.64))}
+.phase-kicker{color:var(--phase);font:700 10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.road-phase h2{margin:8px 0 5px;color:#f4f7f5;font-size:22px;letter-spacing:-.035em;line-height:1.15}
+.road-phase p{margin:0;color:#9aa7a2;font-size:12px;line-height:1.55}
+.milestone{--accent:#c8f36a;position:absolute;z-index:5;width:76px;height:76px;padding:0;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;color:#f4f7f5;transition:filter .18s ease,transform .18s ease}
+.milestone:hover{transform:translate(-50%,-50%) scale(1.08)}
+.milestone:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.node-ring{position:absolute;inset:0;display:grid;place-items:center;border:1px solid #3a474f;border-radius:50%;background:#11171a;box-shadow:0 12px 30px rgba(0,0,0,.42),inset 0 0 0 7px #0b0f12;transition:background .22s ease,border-color .22s ease}
+.node-ring span{font:750 11px ui-monospace,monospace}
+.milestone:hover .node-ring,.milestone:focus-visible .node-ring,.milestone.next .node-ring{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#11171a)}
+.milestone.next .node-ring{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent),0 12px 30px rgba(0,0,0,.4),inset 0 0 0 7px #0b0f12}
+.milestone.completed .node-ring{border-color:var(--accent);background:var(--accent);color:#10150f}
+.milestone.completed .node-ring::after{content:"✓";font-size:23px;font-weight:800}
+.milestone.completed .node-ring span{display:none}
+.milestone.project{width:88px;height:88px}
+.milestone.project .node-ring{transform:rotate(45deg);border:1px solid var(--accent);border-radius:21px;background:color-mix(in srgb,var(--accent) 13%,#11171a)}
+.milestone.project .node-ring::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:14px}
+.milestone.project .node-ring span{transform:rotate(-45deg);color:var(--accent)}
+.milestone.project.completed .node-ring{background:var(--accent)}
+.milestone.project.completed .node-ring::after{transform:rotate(-45deg)}
+.milestone.project.completed .node-ring span{display:none}
+.node-label{position:absolute;top:50%;width:255px;transform:translateY(-50%);color:#f4f7f5;font-size:12px;line-height:1.3;text-shadow:0 2px 12px #090c0f;pointer-events:none}
+.node-label strong{display:block;font-weight:650}
+.node-label small{display:block;margin-top:3px;color:#9aa7a2;font:700 9px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.milestone:hover .node-label strong,.milestone:focus-visible .node-label strong{color:var(--accent)}
+.milestone.completed .node-label strong{color:#9aa7a2;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.destination{position:absolute;z-index:6;display:flex;align-items:center;gap:18px;width:300px;transform:translate(-50%,-50%);color:#f4f7f5;text-decoration:none}
+.destination-core{position:relative;display:grid;place-items:center;flex:none;width:112px;height:112px;border:1px solid rgba(200,243,106,.5);border-radius:50%;background:radial-gradient(circle,rgba(200,243,106,.17),rgba(200,243,106,.04) 58%,transparent 60%);box-shadow:0 0 70px rgba(200,243,106,.12)}
+.destination-core:before,.destination-core:after{content:"";position:absolute;border:1px solid rgba(200,243,106,.18);border-radius:50%}
+.destination-core:before{inset:-11px}
+.destination-core:after{inset:-23px}
+.destination-core>span{font-size:30px;font-weight:750;letter-spacing:-.06em}
+.dest-text strong{display:block;font-size:18px}
+.dest-text small{display:block;margin-top:5px;color:#c8f36a;font:700 9px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.milestone-card{padding:clamp(18px,3vw,28px);border:1px solid #263038;border-radius:12px;background:rgba(16,21,26,.94);box-shadow:none}
+.milestone-card:before{display:none}
+.milestone-head{margin-bottom:18px}
+.milestone-icon{width:42px;height:42px;border-color:rgba(200,243,106,.25);border-radius:10px;background:rgba(200,243,106,.07);color:#c8f36a}
+.milestone-title h2{margin:3px 0 5px;color:#f4f7f5;font-size:clamp(19px,2.4vw,24px);font-weight:700;letter-spacing:-.035em}
+.milestone-title p{color:#9aa7a2}
+.milestone-count{border-color:#263038;border-radius:6px;background:#10151a;color:#9aa7a2;font-variant-numeric:tabular-nums}
+.milestone-progress{height:4px;margin:17px 0 14px;background:#283137}
+.milestone-progress span{background:#c8f36a}
+.milestone-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.milestone-item{min-height:58px;gap:10px;padding:10px 12px;border-color:#263038;border-radius:8px;background:rgba(9,12,15,.62)}
+.milestone-item:hover{transform:none;border-color:rgba(200,243,106,.45);background:rgba(200,243,106,.035)}
+.milestone-item input{accent-color:#c8f36a}
+.milestone-number{width:27px;height:27px;border-color:#3a474f;border-radius:6px;color:#9aa7a2}
+.milestone-text{color:#d5ddd9;font-size:12px}
+.milestone-item.is-done{border-color:rgba(200,243,106,.28);background:rgba(200,243,106,.055)}
+.milestone-item.is-done .milestone-number,.milestone-item.is-done .milestone-check{color:#c8f36a}
+.milestone-item.is-done .milestone-text{color:#87938e;text-decoration-color:rgba(200,243,106,.45)}
+.next-step{margin-top:40px;padding:24px;border:1px solid #263038;border-radius:12px;background:rgba(16,21,26,.94)}
+.next-step a:hover{border-color:#3a474f}
+.drawer{border-color:#263038;background:#10151a}
+.code{border-color:#263038;background:#090c0f}
+.chip{border-color:#263038;border-radius:6px;background:#10151a;color:#bdc7c2}
+.eyebrow,.accent{color:#c8f36a}
+.road.compact .road-edge{stroke-width:34}
+.road.compact .road-base,.road.compact .road-progress{stroke-width:30}
+.road.compact .milestone{width:48px;height:48px}
+.road.compact .milestone.project{width:54px;height:54px}
+.road.compact .node-ring{box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 0 0 4px #0b0f12}
+.road.compact .node-ring span{font-size:10px}
+.road.compact .milestone.project .node-ring{border-radius:12px}
+.road.compact .milestone.project .node-ring::before{inset:4px;border-radius:9px}
+.road.compact .milestone.project.completed .node-ring::after{content:"✓"}
+.road.compact .road-phase{width:auto;padding:8px 10px 9px;border:0;border-left:2px solid var(--phase);border-radius:0 10px 10px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--phase) 10%,#10151a),rgba(16,21,26,.72) 78%,transparent)}
+.road.compact .road-phase h2{font-size:20px;line-height:1.2}
+.road.compact .road-phase p{margin-top:3px;font-size:11px}
+.road.compact .node-label{max-width:calc(100vw - 120px);padding:6px 8px;border:1px solid rgba(255,255,255,.07);border-radius:9px;background:rgba(13,18,22,.9);box-shadow:0 6px 18px rgba(0,0,0,.22);font-size:12px}
+.road.compact .node-label small{font-size:9px}
+.road.compact .destination{width:auto;transform:translate(-50%,-50%);gap:14px}
+.road.compact .destination-core{width:78px;height:78px}
+.road.compact .destination-core:after{inset:-17px}
+.road.compact .destination-core:before{inset:-8px}
+.road.compact .destination-core>span{font-size:22px}
+.road.compact .dest-text strong{font-size:15px}
+.road.compact .dest-text small{font-size:8px}
+section[id^=level-]{scroll-margin-top:120px}
+@media(max-width:900px){.roadmap-hero{grid-template-columns:1fr;min-height:0;gap:30px;padding:62px 0 48px}.hero-stats{width:min(100%,560px);margin:0}.roadmap-hero h1{font-size:clamp(48px,9vw,72px)}.journey-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.toolbar-status{display:block;min-width:0;order:-1;text-align:left}}
+@media(max-width:700px){.page-shell{padding-right:18px;padding-left:18px}.journey-toolbar{top:56px;margin-right:-18px;margin-left:-18px;padding-right:18px;padding-left:18px}.toolbar-status{min-width:0;font-size:11px}}
+@media(max-width:560px){.page-shell{padding-bottom:72px}.roadmap-hero{gap:26px;padding:46px 0 38px}.roadmap-hero .eyebrow{font-size:10px}.roadmap-hero h1{font-size:clamp(42px,10vw,52px)}.roadmap-hero .hero-description{margin-top:17px;font-size:15px}.hero-actions{gap:12px;margin-top:20px}.hero-stat{min-height:92px;padding:15px}.hero-stat strong{font-size:23px}.milestone-head{gap:12px}.milestone-title{gap:11px}.milestone-title h2{font-size:20px}.milestone-title p{font-size:12px}.milestone-count{font-size:11px}.milestone-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+  <link rel="stylesheet" href="../assets/roadmap-tokens.css">
+  <script defer src="../assets/roadmap-drawer-a11y.js"></script>
+</head>
+<body class="min-h-screen">
+<script src="../assets/hub-nav.js"></script>
+<a href="#roadmaps" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950">Skip to roadmap</a>
+<header class="site-header sticky top-0 z-30 backdrop-blur bg-slate-900/85 border-b border-slate-700">
+ <nav class="topic-nav max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3" aria-label="Main">
+  <div class="flex items-center gap-3">
+   <a href="../" class="flex items-center" aria-label="Roadmap Hub home"><img src="../logos/mascot-dark.svg" alt="Roadmap Hub" class="h-7 w-auto"></a>
+   <a id="back" href="#" class="hidden items-center gap-1 text-sm text-slate-400 hover:text-white" style="transition:color 160ms" aria-label="All roadmaps"><i data-lucide="arrow-left" class="w-4 h-4"></i><span class="hidden sm:inline">All roadmaps</span></a>
+  </div>
+  <ul class="hidden items-center gap-1 md:flex">
+   <li><a class="nav-link" href="#roadmaps">Roadmaps</a></li>
+   <li><a class="nav-link" href="../architecture/index.html">Architecture</a></li>
+   <li><a class="nav-link" href="#how-it-works">How it works</a></li>
+   <li><a class="nav-link" href="#progress">Progress</a></li>
+   <li><div data-auth-nav></div></li>
+   <li><a class="nav-link inline-flex items-center gap-1" href="https://github.com/samikhan43/roadmap-hub" target="_blank" rel="noopener noreferrer">GitHub <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a></li>
+  </ul>
+  <div class="ml-auto flex items-center gap-3 w-32 sm:w-48 md:ml-0">
+   <div class="flex-1 h-2 bg-slate-700 rounded-full overflow-hidden"><div id="bar" class="h-full bg-acc transition-all duration-500" style="width:0"></div></div>
+   <span id="pct" class="text-xs sm:text-sm text-slate-300 mono">0/32</span>
+  </div>
+  <button id="nav-toggle" type="button" class="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-zinc-300 hover:bg-white/10 md:hidden"
+          aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+   <i data-lucide="menu" class="h-6 w-6" id="icon-open"></i>
+   <i data-lucide="x" class="hidden h-6 w-6" id="icon-close"></i>
+  </button>
+ </nav>
+ <ul id="nav-menu" class="topic-nav-menu hidden space-y-1 border-t border-white/10 px-2 py-2 md:hidden">
+  <li><a class="nav-link py-3" href="#roadmaps">Roadmaps</a></li>
+  <li><a class="nav-link py-3" href="../architecture/index.html">Architecture Library</a></li>
+  <li><a class="nav-link py-3" href="#how-it-works">How it works</a></li>
+  <li><a class="nav-link py-3" href="#progress">Progress</a></li>
+  <li><div class="px-2 py-2" data-auth-nav></div></li>
+  <li><a class="nav-link py-3" href="https://github.com/samikhan43/roadmap-hub" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+ </ul>
+</header>
+<main class="page-shell">
+ <section id="how-it-works" class="roadmap-hero">
+  <div class="hero-copy">
+   <div class="eyebrow">Roadmap · ML Engineering</div>
+   <h1>Machine Learning<span>Roadmap</span></h1>
+   <p class="hero-description">Move from ML concepts to evaluated models and practical AI engineering. Open any milestone for a lesson, worked example and practice challenge.</p>
+   <div class="hero-actions"><button id="cta" type="button" class="cta-btn"></button><a id="heroExplore" class="hero-link" href="#roadmaps">Explore all levels ↓</a></div>
+  </div>
+  <aside class="hero-stats" aria-label="Roadmap progress summary">
+   <div class="hero-stat"><strong id="heroCompletedStat">0</strong><span>Milestones completed</span></div>
+   <div class="hero-stat"><strong id="heroProgressStat">0%</strong><span>Overall progress</span><div class="overall-track" role="progressbar" aria-label="Overall topic progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="heroProgressTrack"></i></div></div>
+   <div class="hero-stat"><strong id="heroLevelStat">01</strong><span>Current level</span></div>
+   <div class="hero-stat"><strong id="heroRemainingStat">0</strong><span>Milestones remaining</span></div>
+  </aside>
+ </section>
+ <section id="roadmaps" aria-label="Machine Learning roadmap">
+  <div id="legend" class="roadmap-legend" data-rh-region aria-busy="true"></div>
+  <div class="journey-toolbar">
+   <nav id="jump" aria-label="Jump to learning level" data-rh-region aria-busy="true"></nav>
+   <div class="toolbar-status">Current: <strong id="currentLabel">ML foundations</strong></div>
+  </div>
+  <div id="progress"><div id="road" class="road" data-rh-region aria-label="Machine Learning journey" aria-busy="true"></div></div>
+  <div id="mile"></div>
+  <section class="next-step"><div class="eyebrow mb-2">Keep building</div><h2 class="text-2xl font-bold text-white mb-3">Take your ML skills into AI engineering.</h2><p class="text-slate-300 mb-5">Build a small prediction API, then continue into embeddings, retrieval, LLM applications and AI system design.</p><div class="flex flex-wrap gap-3 text-sm"><a href="../ai-engineer-roadmap/" class="chip hover:border-slate-500">AI Engineer Roadmap ↗</a><a href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener noreferrer" class="chip hover:border-slate-500">scikit-learn guide ↗</a></div></section>
+ </section>
+ <p class="text-center text-slate-400 mt-12 text-sm">Examples are learning demonstrations. Run the experiments locally and compare models on held-out data.</p>
+</main>
+<div id="root" class="fixed inset-0 z-40" style="pointer-events:none">
+ <div class="ov absolute inset-0 bg-black/60" onclick="closeD()"></div>
+ <aside id="dr" role="dialog" aria-modal="true" aria-labelledby="dtitle" class="drawer absolute right-0 top-0 h-full w-full max-w-2xl bg-slate-800 border-l border-slate-600 shadow-2xl flex flex-col" style="pointer-events:auto">
+  <div id="dh" class="p-5 border-b border-slate-600 flex items-start gap-3"></div>
+  <div id="db" class="min-h-0 flex-1 overflow-y-auto p-5 space-y-7"></div>
+  <div id="df" class="p-4 border-t border-slate-600 flex items-center gap-2"></div>
+ </aside>
+</div>
+<script>
+const R={"slug":"machine-learning","title":"Machine Learning Roadmap","short":"Machine Learning","sub":"Foundations → Applied ML Engineering","eyebrow":"Learning path · Beginner to AI Engineering","heroTitle":"Learn machine learning by building.","heroText":"A practical path from understanding how models learn to preparing data, training algorithms, evaluating results and integrating a model into real software. Open any milestone for a lesson, worked example and practice challenge.","footnote":"Use the same held-out data carefully, compare against simple baselines, and document the limits of every model.","lang":"python","labels":{"data":"Example","solution":"Python example","run":"Show output","result":"Example output","placeholder":"Write your explanation here...","practiceNote":"Try to reason through the task before checking the example."},"tables":{},"levels":[{"name":"ML Foundations","goal":"Explain what machine learning is, identify problem types and understand the complete workflow.","icon":"brain","project":{"t":"ML Problem Framing Notebook","ic":"notebook-pen","brief":"Choose a small prediction problem and define what the model receives, what it predicts and how success will be measured.","steps":["Choose one realistic prediction problem","Identify features and the target","Classify the task as regression, classification or clustering","Describe the data and possible sources of bias","Define a simple evaluation plan"],"skills":"Topics 1–4","out":"A notebook or README with problem framing, data fields and a workflow diagram."}},{"name":"Data Preparation","goal":"Inspect, split and prepare data without leaking information from held-out examples.","icon":"database","project":{"t":"Dataset Quality Report","ic":"file-chart-line","brief":"Investigate a public dataset and prepare a repeatable preprocessing plan.","steps":["Load and inspect the dataset","Summarize missing values and data types","Create training and test splits","Handle numeric and categorical columns","Build a preprocessing pipeline"],"skills":"Topics 5–8","out":"A notebook with data-quality findings and a reusable preprocessing pipeline."}},{"name":"Regression Models","goal":"Train numerical prediction models, compare them with a baseline and interpret their errors.","icon":"chart-line","project":{"t":"House Price Prediction Benchmark","ic":"house","brief":"Predict a numerical housing target and explain how much error remains.","steps":["Choose a public housing dataset","Create a mean-prediction baseline","Train linear regression","Compare a tree-based model","Evaluate MAE and inspect residuals"],"skills":"Topics 9–12","out":"A reproducible notebook comparing at least three approaches with metrics and limitations."}},{"name":"Classification Models","goal":"Build classifiers and choose metrics based on the cost of different mistakes.","icon":"target","project":{"t":"Support Ticket Priority Classifier","ic":"messages-square","brief":"Build an educational classifier for a labelled dataset and investigate false positives and false negatives.","steps":["Choose a public labelled dataset","Train a DummyClassifier baseline","Train logistic regression and a tree ensemble","Compare precision, recall and F1","Inspect errors and test a decision threshold"],"skills":"Topics 13–16","out":"A classification report, confusion matrix and short error-analysis document."}},{"name":"Unsupervised Learning & Evaluation","goal":"Explore unlabelled data and evaluate models with reliable validation practices.","icon":"network","project":{"t":"Customer Pattern Exploration","ic":"users","brief":"Use anonymized or synthetic data to explore clusters without treating them as objective truths about people.","steps":["Prepare and scale numerical features","Run K-Means with more than one cluster count","Visualize and describe the groups","Use PCA for a compact view","Document uncertainty and limitations"],"skills":"Topics 17–20","out":"A notebook with clustering experiments, plots and cautious interpretations."}},{"name":"ML for AI Engineering","goal":"Choose models sensibly, understand neural networks and integrate a trained model into reliable software.","icon":"server","project":{"t":"Production-Style ML Prediction API","ic":"code","brief":"Package a trained model behind a small API and document how it behaves in an application.","steps":["Select the strongest model from an earlier project","Save the full preprocessing and model pipeline","Create a FastAPI prediction endpoint","Validate inputs and test edge cases","Document version, metrics, limitations and monitoring"],"skills":"Topics 21–24","out":"A GitHub repository with model artifact instructions, FastAPI source, tests and a clear README."}}],"topics":[{"l":0,"i":"brain","t":"What Is Machine Learning?","c":["Rules versus learned patterns","Data and models","Training versus inference"],"p":"Understand how a model learns patterns from examples and uses them to make predictions or decisions.","s":"from sklearn.dummy import DummyRegressor\n\nmodel = DummyRegressor(strategy=\"mean\")\nmodel.fit([[1], [2], [3]], [10, 20, 30])\nprint(model.predict([[4]]))","sc":"A shop wants to estimate delivery time from distance and order size. Identify the input information and the value the model should predict.","q":"from sklearn.dummy import DummyRegressor\n\nmodel = DummyRegressor(strategy=\"mean\")\nmodel.fit([[1], [2], [3]], [10, 20, 30])\nprint(model.predict([[4]]))","o":{"text":"[20.]"},"pr":["Create a one-paragraph problem statement: what is being predicted, who uses it, and what could go wrong.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Create a one-paragraph problem statement: what is being predicted, who uses it, and what could go wrong."],"lang":"python","tb":[]},{"l":0,"i":"table","t":"Features and Labels","c":["Feature matrix X","Target y","Rows as examples","Avoiding target leakage"],"p":"Separate the information a model receives from the answer it is trained to predict.","s":"import pandas as pd\n\ndata = pd.DataFrame({\"distance_km\": [2, 5, 8], \"minutes\": [12, 25, 40]})\nX = data[[\"distance_km\"]]\ny = data[\"minutes\"]\nprint(X.shape, y.shape)","sc":"Given a dataset with customer_age, monthly_spend and churned, decide which column is the target for predicting churn.","q":"import pandas as pd\n\ndata = pd.DataFrame({\"distance_km\": [2, 5, 8], \"minutes\": [12, 25, 40]})\nX = data[[\"distance_km\"]]\ny = data[\"minutes\"]\nprint(X.shape, y.shape)","o":{"text":"(3, 1) (3,)"},"pr":["Write down X and y for a small prediction problem and explain why each feature is available at prediction time.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Write down X and y for a small prediction problem and explain why each feature is available at prediction time."],"lang":"python","tb":[]},{"l":0,"i":"git-branch","t":"Types of Machine Learning","c":["Supervised learning","Unsupervised learning","Reinforcement learning","Labels and feedback"],"p":"Recognize the main learning setups and the kind of feedback each one uses.","s":"from sklearn.cluster import KMeans\n\n# No target labels are supplied here.\nmodel = KMeans(n_clusters=2, random_state=42, n_init=\"auto\")\nmodel.fit([[1, 2], [2, 1], [8, 9], [9, 8]])\nprint(model.labels_)","sc":"A folder contains photos but no category labels. Which learning setup could help group similar photos?","q":"from sklearn.cluster import KMeans\n\n# No target labels are supplied here.\nmodel = KMeans(n_clusters=2, random_state=42, n_init=\"auto\")\nmodel.fit([[1, 2], [2, 1], [8, 9], [9, 8]])\nprint(model.labels_)","o":{"text":"[1 1 0 0]"},"pr":["Create three examples from everyday software and identify the learning setup each one would use.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Create three examples from everyday software and identify the learning setup each one would use."],"lang":"python","tb":[]},{"l":0,"i":"workflow","t":"The Machine Learning Workflow","c":["Problem framing","Data collection and inspection","Baseline and training","Evaluation and iteration","Inference"],"p":"Follow the full path from a real problem to a model that can be evaluated and used.","s":"from sklearn.model_selection import train_test_split\n\nX = [[1], [2], [3], [4], [5], [6]]\ny = [2, 4, 6, 8, 10, 12]\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.33, random_state=42\n)\nprint(len(X_train), len(X_test))","sc":"A team wants to predict whether a support ticket needs urgent attention. Put the steps of the ML workflow in the correct order.","q":"from sklearn.model_selection import train_test_split\n\nX = [[1], [2], [3], [4], [5], [6]]\ny = [2, 4, 6, 8, 10, 12]\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.33, random_state=42\n)\nprint(len(X_train), len(X_test))","o":{"text":"4 2"},"pr":["Draw the workflow for one small prediction feature, including how you would test it before release.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Draw the workflow for one small prediction feature, including how you would test it before release."],"lang":"python","tb":[]},{"l":1,"i":"search","t":"Inspecting and Understanding Data","c":["Rows and columns","Data types","Missing values","Target distribution"],"p":"Learn to inspect a dataset before deciding how to clean it or which model to use.","s":"import pandas as pd\n\ndf = pd.DataFrame({\"age\": [18, 21, None], \"plan\": [\"free\", \"pro\", \"free\"]})\nprint(df.shape)\nprint(df.dtypes)\nprint(df.isna().sum())","sc":"A target column contains 99% of one class and 1% of another. Why should you notice this before training?","q":"import pandas as pd\n\ndf = pd.DataFrame({\"age\": [18, 21, None], \"plan\": [\"free\", \"pro\", \"free\"]})\nprint(df.shape)\nprint(df.dtypes)\nprint(df.isna().sum())","o":{"text":"(3, 2)\nage     float64\\nplan     object\\ndtype: object\\nage     1\\nplan    0\\ndtype: int64"},"pr":["Inspect a public dataset and write five observations about its quality and target distribution.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Inspect a public dataset and write five observations about its quality and target distribution."],"lang":"python","tb":[]},{"l":1,"i":"split","t":"Training, Validation and Test Data","c":["Training set","Validation set","Test set","Reproducible splitting"],"p":"Understand why data is split and what each split is allowed to do.","s":"from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)","sc":"You repeatedly change a model after looking at its test score. What has happened to the test set's role?","q":"from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)","o":{"text":"A held-out split is created for final evaluation."},"pr":["Explain why repeatedly tuning against the test set makes the final score less trustworthy.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Explain why repeatedly tuning against the test set makes the final score less trustworthy."],"lang":"python","tb":[]},{"l":1,"i":"broom","t":"Missing Values and Categories","c":["Missing-value strategies","Numerical imputation","One-hot encoding","ColumnTransformer"],"p":"Prepare real-world columns without silently changing what the data means.","s":"from sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder\n\nnumeric = SimpleImputer(strategy=\"median\")\ncategorical = OneHotEncoder(handle_unknown=\"ignore\")\nprint(\"Use each transformer on its matching columns\")","sc":"A new request arrives with a city value not seen during training. Why can handle_unknown='ignore' be useful?","q":"from sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder\n\nnumeric = SimpleImputer(strategy=\"median\")\ncategorical = OneHotEncoder(handle_unknown=\"ignore\")\nprint(\"Use each transformer on its matching columns\")","o":{"text":"Use a preprocessing pipeline for numeric and categorical columns."},"pr":["Build a preprocessing plan for a dataset containing age, income and city. Explain each transformation.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Build a preprocessing plan for a dataset containing age, income and city. Explain each transformation."],"lang":"python","tb":[]},{"l":1,"i":"ruler","t":"Feature Scaling and Data Leakage","c":["Standardization","Normalization","Distance-based models","Fit on training data only"],"p":"Know when scaling matters and prevent information from the test set leaking into training.","s":"from sklearn.preprocessing import StandardScaler\n\nscaler = StandardScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)","sc":"Why is fit_transform on the test set a mistake?","q":"from sklearn.preprocessing import StandardScaler\n\nscaler = StandardScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)","o":{"text":"The test set is transformed using statistics learned from training data."},"pr":["Create a small experiment showing how features with very different units can affect a distance-based model.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Create a small experiment showing how features with very different units can affect a distance-based model."],"lang":"python","tb":[]},{"l":2,"i":"baseline","t":"Build a Baseline Model","c":["DummyRegressor","DummyClassifier","Baseline metrics","Fair comparisons"],"p":"Create a simple reference prediction before spending time on complex algorithms.","s":"from sklearn.dummy import DummyRegressor\nfrom sklearn.metrics import mean_absolute_error\n\nmodel = DummyRegressor(strategy=\"mean\")\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nprint(mean_absolute_error(y_test, predictions))","sc":"A complex model scores only slightly better than a baseline. What should you consider before choosing it?","q":"from sklearn.dummy import DummyRegressor\nfrom sklearn.metrics import mean_absolute_error\n\nmodel = DummyRegressor(strategy=\"mean\")\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nprint(mean_absolute_error(y_test, predictions))","o":{"text":"Compare the model's error with a simple reference."},"pr":["Train a baseline for one dataset and record its metric before trying another algorithm.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Train a baseline for one dataset and record its metric before trying another algorithm."],"lang":"python","tb":[]},{"l":2,"i":"chart-line","t":"Linear Regression","c":["Coefficients","Intercept","Predictions","Residuals"],"p":"Understand how a simple model estimates a numerical value from input features.","s":"from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nprint(model.coef_, model.intercept_)","sc":"A coefficient is negative. What does that suggest about the model's prediction as that feature increases, holding other features constant?","q":"from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nprint(model.coef_, model.intercept_)","o":{"text":"Coefficients and intercept are learned from the training examples."},"pr":["Train LinearRegression and explain what its coefficients suggest without claiming causation.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Train LinearRegression and explain what its coefficients suggest without claiming causation."],"lang":"python","tb":[]},{"l":2,"i":"tree-deciduous","t":"Decision Trees and Random Forests","c":["Decision rules","Tree depth","Random forests","Feature importance caveats"],"p":"Learn how tree-based models split data and how ensembles combine many trees.","s":"from sklearn.ensemble import RandomForestRegressor\n\nmodel = RandomForestRegressor(n_estimators=100, random_state=42)\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nprint(predictions[:3])","sc":"Why might a very deep decision tree perform well on training data but poorly on new examples?","q":"from sklearn.ensemble import RandomForestRegressor\n\nmodel = RandomForestRegressor(n_estimators=100, random_state=42)\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nprint(predictions[:3])","o":{"text":"A forest averages predictions from many trees."},"pr":["Compare a shallow decision tree and random forest on the same split. Record score and training time.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Compare a shallow decision tree and random forest on the same split. Record score and training time."],"lang":"python","tb":[]},{"l":2,"i":"gauge","t":"Regression Metrics and Error Analysis","c":["MAE","MSE and RMSE","R-squared","Residual inspection"],"p":"Choose a regression metric and inspect what the prediction errors mean.","s":"from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\nprint(mean_absolute_error(y_test, predictions))\nprint(mean_squared_error(y_test, predictions) ** 0.5)\nprint(r2_score(y_test, predictions))","sc":"A delivery-time model has an MAE of 8 minutes. Explain that result in plain language.","q":"from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\nprint(mean_absolute_error(y_test, predictions))\nprint(mean_squared_error(y_test, predictions) ** 0.5)\nprint(r2_score(y_test, predictions))","o":{"text":"Report metrics on data the model did not train on."},"pr":["Write a short evaluation report that includes a metric, residual observations and model limitations.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Write a short evaluation report that includes a metric, residual observations and model limitations."],"lang":"python","tb":[]},{"l":3,"i":"binary","t":"Logistic Regression and Classification","c":["Binary classification","Class probabilities","Decision threshold","Multiclass overview"],"p":"Use a classifier when the goal is to predict a category rather than a number.","s":"from sklearn.linear_model import LogisticRegression\n\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X_train, y_train)\nprint(model.predict_proba(X_test[:2]))","sc":"A model returns probability 0.72 for the positive class. What additional choice is needed to turn that probability into a class label?","q":"from sklearn.linear_model import LogisticRegression\n\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X_train, y_train)\nprint(model.predict_proba(X_test[:2]))","o":{"text":"Choose and justify a decision threshold."},"pr":["Train a classifier and inspect predicted probabilities before converting them to labels.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Train a classifier and inspect predicted probabilities before converting them to labels."],"lang":"python","tb":[]},{"l":3,"i":"grid-2x2","t":"Confusion Matrix and Accuracy","c":["True positives and negatives","False positives and negatives","Accuracy","Class imbalance"],"p":"Read the types of correct and incorrect predictions instead of relying on one score.","s":"from sklearn.metrics import confusion_matrix\n\nactual = [0, 0, 0, 1, 1, 1]\npredicted = [0, 0, 1, 1, 0, 1]\nprint(confusion_matrix(actual, predicted))","sc":"In an urgent-ticket classifier, what does a false negative mean?","q":"from sklearn.metrics import confusion_matrix\n\nactual = [0, 0, 0, 1, 1, 1]\npredicted = [0, 0, 1, 1, 0, 1]\nprint(confusion_matrix(actual, predicted))","o":{"text":"Inspect which kinds of mistakes the model makes."},"pr":["Create a confusion matrix and explain each cell in the context of your chosen task.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Create a confusion matrix and explain each cell in the context of your chosen task."],"lang":"python","tb":[]},{"l":3,"i":"target","t":"Precision, Recall and F1","c":["Precision","Recall","F1-score","Task-specific trade-offs"],"p":"Choose classification metrics based on the consequences of different mistakes.","s":"from sklearn.metrics import classification_report\n\nprint(classification_report(y_test, predictions))","sc":"For a system that must catch as many urgent cases as possible, why might recall matter more than precision?","q":"from sklearn.metrics import classification_report\n\nprint(classification_report(y_test, predictions))","o":{"text":"Use classification_report to inspect per-class metrics."},"pr":["Compare two classifiers and explain which one better fits the task's error costs.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Compare two classifiers and explain which one better fits the task's error costs."],"lang":"python","tb":[]},{"l":3,"i":"sliders-horizontal","t":"Thresholds and Imbalanced Data","c":["Probability thresholds","Precision-recall trade-off","Class weights","Stratified splitting"],"p":"Understand how decision thresholds change predictions and why rare classes need careful evaluation.","s":"from sklearn.metrics import precision_score, recall_score\n\nprobabilities = [0.91, 0.62, 0.48, 0.12]\nthreshold = 0.60\npredicted = [int(value >= threshold) for value in probabilities]\nprint(predicted)","sc":"A rare but important class is missed often. Name two evaluation or training changes worth investigating.","q":"from sklearn.metrics import precision_score, recall_score\n\nprobabilities = [0.91, 0.62, 0.48, 0.12]\nthreshold = 0.60\npredicted = [int(value >= threshold) for value in probabilities]\nprint(predicted)","o":{"text":"Thresholds turn scores into class decisions."},"pr":["Experiment with two thresholds and compare precision and recall on the same validation set.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Experiment with two thresholds and compare precision and recall on the same validation set."],"lang":"python","tb":[]},{"l":4,"i":"workflow","t":"Clustering with K-Means","c":["Unsupervised learning","Centroids","Distance","Choosing k carefully"],"p":"Explore how an algorithm groups examples when no target labels are supplied.","s":"from sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\n\nX_scaled = StandardScaler().fit_transform(X)\nmodel = KMeans(n_clusters=3, random_state=42, n_init=\"auto\")\nlabels = model.fit_predict(X_scaled)\nprint(labels[:5])","sc":"Why should you avoid naming a cluster 'valuable customers' without checking the data and context?","q":"from sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\n\nX_scaled = StandardScaler().fit_transform(X)\nmodel = KMeans(n_clusters=3, random_state=42, n_init=\"auto\")\nlabels = model.fit_predict(X_scaled)\nprint(labels[:5])","o":{"text":"Cluster labels are group identifiers, not ground-truth categories."},"pr":["Run K-Means on a public dataset and describe what the groups show and do not show.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Run K-Means on a public dataset and describe what the groups show and do not show."],"lang":"python","tb":[]},{"l":4,"i":"scan-eye","t":"PCA and Anomaly Detection","c":["Dimensionality reduction","Explained variance","Anomaly scores","Human review"],"p":"Get an introduction to reducing dimensions and identifying unusual examples.","s":"from sklearn.decomposition import PCA\n\npca = PCA(n_components=2)\nX_reduced = pca.fit_transform(X_scaled)\nprint(pca.explained_variance_ratio_)","sc":"Does a point marked unusual automatically represent fraud or an error? Explain why not.","q":"from sklearn.decomposition import PCA\n\npca = PCA(n_components=2)\nX_reduced = pca.fit_transform(X_scaled)\nprint(pca.explained_variance_ratio_)","o":{"text":"PCA can help visualize high-dimensional data in fewer dimensions."},"pr":["Use PCA to create a two-dimensional view and explain how much variance the components retain.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Use PCA to create a two-dimensional view and explain how much variance the components retain."],"lang":"python","tb":[]},{"l":4,"i":"repeat","t":"Cross-Validation and Model Selection","c":["K-fold cross-validation","Stratified folds","Cross-validation scores","Hyperparameter search"],"p":"Compare candidate models using multiple splits instead of trusting one lucky split.","s":"from sklearn.model_selection import cross_val_score\nfrom sklearn.linear_model import LogisticRegression\n\nscores = cross_val_score(LogisticRegression(max_iter=1000), X, y, cv=5)\nprint(scores.mean(), scores.std())","sc":"Why should the final test set remain separate even when cross-validation is used for tuning?","q":"from sklearn.model_selection import cross_val_score\nfrom sklearn.linear_model import LogisticRegression\n\nscores = cross_val_score(LogisticRegression(max_iter=1000), X, y, cv=5)\nprint(scores.mean(), scores.std())","o":{"text":"Use cross-validation to compare candidate approaches."},"pr":["Compare two models with the same cross-validation strategy and report mean and variation.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Compare two models with the same cross-validation strategy and report mean and variation."],"lang":"python","tb":[]},{"l":4,"i":"layers","t":"Overfitting, Underfitting and Pipelines","c":["Generalization","Bias and variance intuition","Regularization","Pipeline and ColumnTransformer"],"p":"Diagnose generalization problems and make preprocessing repeatable.","s":"from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nmodel.fit(X_train, y_train)\nprint(model.score(X_test, y_test))","sc":"A scaler was fit on the entire dataset before splitting. Identify the problem and how a pipeline helps.","q":"from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nmodel.fit(X_train, y_train)\nprint(model.score(X_test, y_test))","o":{"text":"Pipelines apply the same fitted transformations during training and inference."},"pr":["Refactor an earlier experiment into a pipeline and compare its validation score.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Refactor an earlier experiment into a pipeline and compare its validation score."],"lang":"python","tb":[]},{"l":5,"i":"brain-circuit","t":"When to Choose Which Model","c":["Problem type","Baseline first","Interpretability","Latency and compute","Operational constraints"],"p":"Make model choices based on the task, data, constraints and evidence—not popularity.","s":"candidates = [\"Dummy baseline\", \"Logistic Regression\", \"Random Forest\"]\nfor candidate in candidates:\n    print(\"Evaluate:\", candidate)","sc":"A small tabular dataset is handled well by a tree model. What evidence would justify replacing it with a neural network?","q":"candidates = [\"Dummy baseline\", \"Logistic Regression\", \"Random Forest\"]\nfor candidate in candidates:\n    print(\"Evaluate:\", candidate)","o":{"text":"A model-choice decision should include task, data, metrics and operating constraints."},"pr":["Write a model-selection note comparing two approaches for one product feature.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Write a model-selection note comparing two approaches for one product feature."],"lang":"python","tb":[]},{"l":5,"i":"network","t":"Neural Networks and Deep Learning: The ML Connection","c":["Neurons and layers","Forward pass","Loss and backpropagation","When deep learning helps"],"p":"Understand where neural networks fit in the wider machine learning toolbox.","s":"import torch\nfrom torch import nn\n\nmodel = nn.Sequential(nn.Linear(4, 8), nn.ReLU(), nn.Linear(8, 1))\nprint(model)","sc":"Why is it inaccurate to say that every machine learning task needs a neural network?","q":"import torch\nfrom torch import nn\n\nmodel = nn.Sequential(nn.Linear(4, 8), nn.ReLU(), nn.Linear(8, 1))\nprint(model)","o":{"text":"Neural networks are one option among many, not a replacement for every algorithm."},"pr":["Train a small neural network and compare it with a classical baseline on the same task.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Train a small neural network and compare it with a classical baseline on the same task."],"lang":"python","tb":[]},{"l":5,"i":"server","t":"Training, Saving and Inference","c":["Training versus inference","Model persistence","Input validation","Versioned artifacts"],"p":"Separate the process that learns a model from the software that uses the trained model.","s":"import joblib\nfrom sklearn.linear_model import LogisticRegression\n\nmodel = LogisticRegression(max_iter=1000).fit(X_train, y_train)\njoblib.dump(model, \"model.joblib\")\nloaded_model = joblib.load(\"model.joblib\")\nprint(loaded_model.predict(X_test[:1]))","sc":"Why must the same preprocessing used during training also be applied during inference?","q":"import joblib\nfrom sklearn.linear_model import LogisticRegression\n\nmodel = LogisticRegression(max_iter=1000).fit(X_train, y_train)\njoblib.dump(model, \"model.joblib\")\nloaded_model = joblib.load(\"model.joblib\")\nprint(loaded_model.predict(X_test[:1]))","o":{"text":"Save and load a fitted pipeline, not just an isolated estimator."},"pr":["Save a complete pipeline and write a separate prediction script that loads it.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Save a complete pipeline and write a separate prediction script that loads it."],"lang":"python","tb":[]},{"l":5,"i":"activity","t":"Monitoring, Drift and Responsible Use","c":["Data drift","Performance monitoring","Feedback and retraining","Privacy and limitations"],"p":"Recognize that a model can become less useful after deployment.","s":"# A simple production monitoring record\nreport = {\n    \"model_version\": \"1.0\",\n    \"requests_checked\": 250,\n    \"invalid_inputs\": 3,\n    \"latency_ms_p95\": 42\n}\nprint(report)","sc":"A model's inputs begin to look different from its training data. What should the engineering team investigate?","q":"# A simple production monitoring record\nreport = {\n    \"model_version\": \"1.0\",\n    \"requests_checked\": 250,\n    \"invalid_inputs\": 3,\n    \"latency_ms_p95\": 42\n}\nprint(report)","o":{"text":"Monitoring catches changes that a one-time test cannot predict."},"pr":["Write a model card with intended use, evaluation, limitations, monitoring signals and rollback plan.","Think through the task, choose an appropriate model or evaluation method, and explain why it fits.","Write a model card with intended use, evaluation, limitations, monitoring signals and rollback plan."],"lang":"python","tb":[]}],"milestones":["Frame a machine learning problem and identify features and targets","Inspect a dataset and prepare training and test splits safely","Train regression models and interpret their errors","Build classifiers and choose suitable precision/recall trade-offs","Run clustering and explain its limitations","Use validation and pipelines to reduce leakage and overfitting","Train and compare a small neural network with a classical baseline","Package a trained model behind a tested prediction API","Explain model limitations, monitoring signals and responsible use"],"hub":"../"};
+const K="rm:"+R.slug+":";
+const LB=Object.assign({data:"Sample data",solution:"Solution",run:"Run",result:"Result",scenario:"Scenario",placeholder:"Write your answer here...",practiceNote:""},R.labels||{});
+const LV=R.levels.map((l,i)=>({n:"Level "+(i+1)+" · "+l.name,g:l.goal,cls:"",ic:l.icon}));
+const TOPICS=R.topics,PR=R.topics.map(t=>t.pr),PROJ=R.levels.map(l=>l.project),MILE=R.milestones;
+R.tables=R.tables||{};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const KW="SELECT|DISTINCT|FROM|WHERE|AND|OR|NOT|IN|IS|NULL|BETWEEN|LIKE|ORDER BY|GROUP BY|HAVING|LIMIT|OFFSET|TOP|ASC|DESC|AS|ON|JOIN|INNER|LEFT|RIGHT|FULL|CROSS|OVER|PARTITION BY|WITH|RECURSIVE|CREATE|OR REPLACE|TABLE|TEMP|VIEW|MATERIALIZED|INDEX|UNIQUE|INSERT INTO|VALUES|UPDATE|SET|DELETE|TRUNCATE|DROP|ALTER|ADD|COLUMN|PRIMARY KEY|REFERENCES|CHECK|DEFAULT|BEGIN|COMMIT|ROLLBACK|SAVEPOINT|ROLLBACK TO|EXPLAIN ANALYZE|EXPLAIN|UNION ALL|UNION|INTERSECT|EXCEPT|CASE|WHEN|THEN|ELSE|END|EXISTS|ANY|ALL|FUNCTION|PROCEDURE|RETURNS|LANGUAGE|TRIGGER|AFTER|BEFORE|FOR EACH ROW|EXECUTE|GRANT|REVOKE|ROLE|TO|LOGIN|PASSWORD|CALL|DATABASE|ISOLATION LEVEL|TRANSACTION|SET TRANSACTION|ROWS|PRECEDING|CURRENT ROW|FOR UPDATE|INCLUDE|REFRESH|FETCH FIRST|ROWS ONLY";
+const RX=new RegExp("(--.*)|('[^']*')|\\b("+KW+")\\b|\\b(COUNT|SUM|AVG|MIN|MAX|ROW_NUMBER|RANK|DENSE_RANK|NTILE|LAG|LEAD|FIRST_VALUE|ROUND|CEIL|COALESCE|NULLIF|UPPER|LOWER|TRIM|LENGTH|CONCAT|LOWER)\\b(?=\\s*\\()|\\b(INT|BIGINT|DECIMAL|NUMERIC|VARCHAR|CHAR|TEXT|DATE|TIMESTAMP|BOOLEAN)\\b","gi");
+const hlSql=s=>esc(s).replace(RX,(m,c,st,k,f,t)=>c?`<span class="cm">${c}</span>`:st?`<span class="st">${st}</span>`:k?`<span class="kw">${k}</span>`:`<span class="nm">${m}</span>`);
+const GEN={python:"def|class|return|import|from|as|if|elif|else|for|while|in|not|and|or|is|None|True|False|async|await|with|try|except|finally|raise|pass|lambda|yield|self|print",js:"const|let|var|function|return|import|from|export|default|if|else|for|while|await|async|new|class|try|catch|throw|true|false|null|undefined|typeof",bash:"curl|pip|npm|npx|git|docker|cd|echo|export|sudo|uvicorn|python|python3|mkdir|source|cat|ls|kubectl",json:"true|false|null",yaml:"true|false|null",http:"GET|POST|PUT|PATCH|DELETE|HTTP|Authorization|Bearer|Content-Type"};
+const CM={python:"#.*",bash:"#.*",yaml:"#.*",js:"\\/\\/.*",json:"(?!x)x",http:"(?!x)x"};
+const RXG={};
+function hl(s,lang){lang=lang||R.lang||"sql";if(lang==="sql")return hlSql(s);if(!GEN[lang])return esc(s);
+ const rx=RXG[lang]||(RXG[lang]=new RegExp("("+CM[lang]+")|(\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`)|\\b("+GEN[lang]+")\\b|\\b(\\d+(?:\\.\\d+)?)\\b|(@\\w+(?:\\.\\w+)*)","g"));
+ return esc(s).replace(rx,(m,c,st,k,n,d)=>c?`<span class="cm">${c}</span>`:st?`<span class="st">${st}</span>`:k?`<span class="kw">${k}</span>`:`<span class="nm">${m}</span>`)}
+const md=t=>{const w=t.c.map((c,i)=>Math.max(String(c).length,...t.r.map(r=>String(r[i]===null?"NULL":r[i]).length)));const row=r=>"| "+r.map((v,i)=>String(v===null?"NULL":v).padEnd(w[i])).join(" | ")+" |";return row(t.c)+"\n| "+w.map(n=>"-".repeat(n)).join(" | ")+" |\n"+t.r.map(row).join("\n")};
+const resTable=o=>o.text!=null?`<pre class="code mono">${esc(o.text)}</pre>`:`<div class="overflow-x-auto rounded-xl border border-slate-600"><table class="res mono"><thead><tr>${o.c.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${o.r.map(r=>`<tr>${r.map(v=>`<td>${v===null?'<span class="null">NULL</span>':esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+let done=new Set(),ms=new Set(),pj=new Set(),cur=-1;
+try{done=new Set(JSON.parse(localStorage.getItem(K+"t")||"[]"));ms=new Set(JSON.parse(localStorage.getItem(K+"m")||"[]"));pj=new Set(JSON.parse(localStorage.getItem(K+"p")||"[]"))}catch(e){}
+let savedDone=new Set(done);
+const save=()=>{try{localStorage.setItem(K+"t",JSON.stringify([...done]));localStorage.setItem(K+"m",JSON.stringify([...ms]));localStorage.setItem(K+"p",JSON.stringify([...pj]))}catch(e){return}const current=[...done],sync=window.ROADMAP_HUB_PROGRESS?.syncProgressChanges;if(sync)sync(R.slug,[...savedDone],current).catch(e=>console.warn("Progress sync failed",e));savedDone=new Set(current)};
+
+const ROAD_ACCENTS=["#e6cd76","#c8f36a","#74d7d0","#78a9ff","#b79cff","#ef91ba"];
+let layoutPts=[],roadItems=[];
+const roadSegment=pts=>{let d=`M ${pts[0].x} ${pts[0].y}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],mid=(a.y+b.y)/2;d+=` C ${a.x} ${mid} ${b.x} ${mid} ${b.x} ${b.y}`}return d};
+function updateRoadProgress(){
+ const path=document.getElementById("roadProgress");
+ if(!path)return;
+ const reached=roadItems.findIndex(item=>item.type==="topic"?!done.has(item.index):!pj.has(item.level));
+ const count=reached<0?roadItems.length:reached;
+ path.setAttribute("d",count?roadSegment(layoutPts.slice(0,count+1+(count===roadItems.length?1:0))):"");
+}
+function renderRoad(){
+ const road=document.getElementById("road"),W=road.clientWidth||1000,compact=W<720;
+ road.classList.toggle("compact",compact);
+ const center=compact?50:W/2,amp=compact?Math.min(20,W*.035):Math.min(140,W*.13);
+ const step=compact?86:100,gap=compact?150:180,labelX=compact?104:0;
+ let y=0,index=0,html="",nextFound=false,pts=[{x:center,y:10}];
+ roadItems=[];layoutPts=[];
+ LV.forEach((L,li)=>{
+  y+=gap;
+  const side=li%2===0?"left":"right",hx=compact?labelX:(side==="left"?Math.max(12,center-amp-330):Math.min(W-312,center+amp+80)),hy=y-gap+(compact?4:14);
+  const style=compact?`left:${hx}px;right:12px`:`left:${hx}px`;
+  const topics=TOPICS.map((topic,i)=>({topic,index:i,type:"topic",level:li})).filter(item=>item.topic.l===li);
+  const project={topic:PROJ[li],index:li,type:"project",level:li},items=[...topics,project];
+  const completedCount=items.filter(item=>item.type==="topic"?done.has(item.index):pj.has(item.level)).length;
+  const accent=ROAD_ACCENTS[li%ROAD_ACCENTS.length];
+  html+=`<div class="road-phase ${compact?"":side}" id="level-${li+1}" style="top:${hy}px;${style};--phase:${accent}"><div class="phase-kicker">Level ${String(li+1).padStart(2,"0")} · <span>${completedCount}/${items.length}</span></div><h2>${esc(L.n.split(" · ")[1])}</h2><p>${esc(L.g)}</p></div>`;
+  items.forEach(item=>{
+   const isProject=item.type==="project",isDone=isProject?pj.has(item.level):done.has(item.index),isNext=!nextFound&&!isDone;
+   if(isNext)nextFound=true;
+   const x=center+(index%2===0?-amp:amp),number=index+1;
+   pts.push({x,y});roadItems.push(item);
+   const lab=compact?`left:calc(${labelX-x}px + 50%);width:${W-labelX-12}px;text-align:left`:x<center?`left:auto;right:calc(100% + 18px);text-align:right`:`left:calc(100% + 18px);text-align:left`;
+   const title=item.topic.t,action=isProject?`openP(${item.level})`:`openD(${item.index})`;
+   const subtitle=isProject?"Project checkpoint":`Topic ${item.index+1}`;
+   html+=`<button type="button" class="milestone ${isProject?"project":""} ${isDone?"completed":""} ${isNext?"next":""}" onclick="${action}" style="left:${x}px;top:${y}px;--accent:${accent}" aria-label="${esc(title)}${isDone?", completed":""}"><span class="node-ring"><span>${isProject?"◆":String(number).padStart(2,"0")}</span></span><span class="node-label" style="${lab}"><strong>${esc(title)}</strong><small>${subtitle}</small></span></button>`;
+   index++;y+=step;
+  });
+ });
+ const destination={x:center,y:y+(compact?58:86)};pts.push(destination);layoutPts=pts;
+ const height=destination.y+(compact?160:190),path=roadSegment(pts);
+ road.style.height=height+"px";road.setAttribute("aria-busy","false");
+ road.innerHTML=`<svg class="road-svg" viewBox="0 0 ${W} ${height}" width="${W}" height="${height}" aria-hidden="true"><path class="road-edge" d="${path}"></path><path class="road-base" d="${path}"></path><path class="road-progress" id="roadProgress" d=""></path><path class="road-center" d="${path}"></path></svg>${html}<a class="destination ${compact?"compact":""}" href="#mile" style="left:${destination.x}px;top:${destination.y}px" aria-label="Career-ready SQL checklist"><span class="destination-core"><span>ML</span></span><span class="dest-text"><strong>ML Engineer</strong><small>Career-ready checklist</small></span></a>`;
+ updateRoadProgress();
+ document.getElementById("legend").innerHTML=[["list-checks",TOPICS.length+" topics"],["target",TOPICS.length+" challenges"],["flag",PROJ.length+" projects"]].map(([i,t])=>`<span class="chip flex items-center gap-1.5"><i data-lucide="${i}" class="w-3.5 h-3.5 accent"></i>${t}</span>`).join("");
+ const milestonePercent=MILE.length?Math.round(ms.size/MILE.length*100):0;
+ document.getElementById("mile").innerHTML=`<section class="milestone-card"><div class="milestone-head"><div class="milestone-title"><span class="milestone-icon"><i data-lucide="trophy" class="w-6 h-6"></i></span><div><div class="eyebrow">Career-ready checkpoint</div><h2>Final Milestone</h2><p>Bring your machine learning skills together. Check off each capability as you build it.</p></div></div><span class="milestone-count">${ms.size} / ${MILE.length} complete</span></div><div class="milestone-progress" role="progressbar" aria-label="Final milestone progress" aria-valuemin="0" aria-valuemax="${MILE.length}" aria-valuenow="${ms.size}"><span style="width:${milestonePercent}%"></span></div><div class="milestone-list">${MILE.map((m,i)=>`<label class="milestone-item ${ms.has(i)?"is-done":""}"><input type="checkbox" ${ms.has(i)?"checked":""} onchange="tm(${i})"><span class="milestone-number">${String(i+1).padStart(2,"0")}</span><span class="milestone-text">${m}</span><i data-lucide="check" class="milestone-check"></i></label>`).join("")}</div><div class="milestone-foot"><i data-lucide="${milestonePercent===100?"badge-check":"list-checks"}"></i><span>${milestonePercent===100?"Every milestone checked off. Keep building and sharing your work.":"Your progress is saved automatically on this device."}</span></div></section>`;
+ document.getElementById("pct").textContent=done.size+"/"+TOPICS.length;
+ document.getElementById("bar").style.width=(done.size/TOPICS.length*100)+"%";
+ lucide.createIcons();
+}
+const tm=i=>{ms.has(i)?ms.delete(i):ms.add(i);save();renderRoad()};
+const sec=(ic,t,b)=>`<section class="fade"><h3 class="sh"><i data-lucide="${ic}"></i>${t}</h3>${b}</section>`;
+const frag=h=>`<ul class="frag">${h.split(/(?<=[.!?])\s+(?=[A-Z<"\\(])/).map(x=>`<li>${x}</li>`).join("")}</ul>`;
+function openD(i){
+ cur=i;const x=TOPICS[i],L=LV[x.l],dr=document.getElementById("dr");
+ dr.className=dr.className.replace(/\bl\d\b/g,"").trim()+" "+L.cls;
+ document.getElementById("dh").innerHTML=`<span class="badge w-12 h-12 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="${x.i}" class="w-6 h-6"></i></span><div class="flex-1"><div class="eyebrow">${L.n.split(" · ")[0]} · Topic ${i+1} of ${TOPICS.length}</div><h2 id="dtitle" class="text-2xl font-bold text-white">${x.t}</h2></div><button id="dclose" onclick="closeD()" aria-label="Close" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-slate-700 text-slate-300"><i data-lucide="x"></i></button>`;
+ const tabs=(x.tb.length?`<div class="lbl">${LB.data}</div>`:"")+x.tb.map(k=>{const tb=typeof k==="string"?R.tables[k]:k;return `<div class="mb-3"><div class="text-xs text-slate-400 mb-1 mono">Table: <span class="accent">${tb.n}</span></div><pre class="code mono">${esc(md(tb))}</pre></div>`}).join("");
+ document.getElementById("db").innerHTML=
+  sec("lightbulb","Concept Primer",frag(x.p))+
+  sec("list-checks","What you'll cover",`<div class="flex flex-wrap gap-2">${x.c.map(c=>`<span class="chip">${c}</span>`).join("")}</div>`)+
+  sec("code-2","Syntax Blueprint",`<pre class="code mono">${hl(x.s,x.lang)}</pre>`)+
+  sec("briefcase","Interactive Example Case",`<div class="scn mb-4"><div class="eyebrow mb-1">${LB.scenario}</div><p class="text-slate-100">${x.sc}</p></div>${tabs}<div class="lbl mt-4">${LB.solution}</div><pre class="code mono">${hl(x.q,x.lang)}</pre><button id="run" class="mt-3 px-4 py-3 rounded-lg font-semibold text-slate-900 flex items-center gap-2 hover:brightness-110" style="background:var(--c)"><i data-lucide="play" class="w-4 h-4"></i>${LB.run}</button><div id="out" class="mt-4"></div>`)+practice(i);
+ document.getElementById("run").onclick=()=>{document.getElementById("out").innerHTML=`<div class="lbl fade">${LB.result}${x.o.r?" · "+x.o.r.length+" row"+(x.o.r.length>1?"s":""):""}</div><div class="fade">${resTable(x.o)}</div>`};
+ const d=done.has(i);
+ document.getElementById("df").innerHTML=`<button onclick="nav(-1)" ${i==0?"disabled":""} class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-700 hover:bg-slate-600 disabled:opacity-40" aria-label="Previous"><i data-lucide="arrow-left"></i></button><button onclick="toggle()" class="flex-1 py-3 rounded-lg font-semibold flex items-center justify-center gap-2 ${d?"bg-slate-700 text-slate-100":"text-slate-900"}" ${d?"":'style="background:var(--c)"'}><i data-lucide="${d?"rotate-ccw":"check-circle-2"}" class="w-4 h-4"></i>${d?"Mark as not done":"Mark complete"}</button><button onclick="nav(1)" ${i==TOPICS.length-1?"disabled":""} class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-700 hover:bg-slate-600 disabled:opacity-40" aria-label="Next"><i data-lucide="arrow-right"></i></button>`;
+ document.getElementById("db").scrollTop=0;
+ const r=document.getElementById("root");r.style.pointerEvents="auto";r.classList.add("open");document.documentElement.classList.add("drawer-open");lucide.createIcons();
+}
+function closeD(){const r=document.getElementById("root");r.classList.remove("open");setTimeout(()=>{if(!r.classList.contains("open")){r.style.pointerEvents="none";document.documentElement.classList.remove("drawer-open")}},350)}
+const nav=d=>{const n=cur+d;if(n>=0&&n<TOPICS.length)openD(n)};
+function toggle(){done.has(cur)?done.delete(cur):done.add(cur);save();renderRoad();openD(cur)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD();if(document.getElementById("root").classList.contains("open")&&!/^(TEXTAREA|INPUT)$/.test(e.target.tagName)){if(e.key==="ArrowRight")nav(1);if(e.key==="ArrowLeft")nav(-1)}});
+function practice(i){const p=PR[i];return sec("target","Practice Challenge",`<div class="rounded-xl p-4 mb-3 border border-slate-700 bg-slate-900/60"><div class="eyebrow mb-1">Your turn</div><p class="text-slate-100">${p[0]}</p></div><textarea class="code mono w-full" rows="5" placeholder="${LB.placeholder}" spellcheck="false" style="white-space:pre-wrap;resize:vertical"></textarea><div class="flex flex-wrap gap-2 mt-3"><button aria-expanded="false" onclick="tg(this,'hint')" class="px-4 py-3 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm font-semibold flex items-center gap-2"><i data-lucide="lightbulb" class="w-4 h-4"></i>Show hint</button><button aria-expanded="false" onclick="tg(this,'sol')" class="px-4 py-3 rounded-lg text-slate-900 text-sm font-semibold flex items-center gap-2 hover:brightness-110" style="background:var(--c)"><i data-lucide="eye" class="w-4 h-4"></i>Show solution</button></div><div id="hint" class="hidden mt-3 scn text-sm text-slate-100">Hint: ${p[1]}</div><pre id="sol" class="code mono hidden mt-3">${hl(p[2],TOPICS[i].lang)}</pre><p class="text-xs text-slate-400 mt-2">${LB.practiceNote}</p>`)}
+function openP(li){
+ cur=-1;const P=PROJ[li],L=LV[li],dr=document.getElementById("dr");
+ dr.className=dr.className.replace(/\bl\d\b/g,"").trim()+" "+L.cls;
+ document.getElementById("dh").innerHTML=`<span class="badge w-12 h-12 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="${P.ic}" class="w-6 h-6"></i></span><div class="flex-1"><div class="eyebrow">${L.n.split(" · ")[0]} · Mini-project</div><h2 id="dtitle" class="text-2xl font-bold text-white">${P.t}</h2></div><button id="dclose" onclick="closeD()" aria-label="Close" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-slate-700 text-slate-300"><i data-lucide="x"></i></button>`;
+ document.getElementById("db").innerHTML=sec("flag","Project Brief",`<p class="text-slate-200 leading-relaxed">${P.brief}</p>`)+sec("list-ordered","What You'll Build",`<ol class="space-y-2">${P.steps.map((x,k)=>`<li class="flex gap-3 items-start"><span class="badge w-6 h-6 rounded-full flex items-center justify-center text-xs mono shrink-0">${k+1}</span><span class="text-slate-200">${x}</span></li>`).join("")}</ol>`)+sec("wrench","Skills Used",`<span class="chip">${P.skills}</span>`)+sec("package-check","Deliverable",`<div class="scn"><p class="text-slate-100">${P.out}</p></div><p class="text-xs text-slate-400 mt-3">Tip: publish the project on GitHub. It becomes part of your portfolio.</p>`);
+ const d=pj.has(li);
+ document.getElementById("df").innerHTML=`<button onclick="tp(${li})" class="flex-1 py-3 rounded-lg font-semibold flex items-center justify-center gap-2 ${d?"bg-slate-700 text-slate-100":"text-slate-900"}" ${d?"":'style="background:var(--c)"'}><i data-lucide="${d?"rotate-ccw":"check-circle-2"}" class="w-4 h-4"></i>${d?"Mark project as not done":"Mark project complete"}</button>`;
+ document.getElementById("db").scrollTop=0;
+ const r=document.getElementById("root");r.style.pointerEvents="auto";r.classList.add("open");document.documentElement.classList.add("drawer-open");lucide.createIcons();
+}
+function tp(li){pj.has(li)?pj.delete(li):pj.add(li);save();renderRoad();openP(li)}
+if(R.hub){const b=document.getElementById("back");b.href=R.hub;b.classList.remove("hidden");b.classList.add("flex")}
+renderRoad();
+</script>
+<script>
+(() => {
+ const btn=document.getElementById("nav-toggle");
+ const menu=document.getElementById("nav-menu");
+ const iconOpen=document.getElementById("icon-open");
+ const iconClose=document.getElementById("icon-close");
+ const setOpen=open=>{
+  menu.classList.toggle("hidden",!open);
+  iconOpen.classList.toggle("hidden",open);
+  iconClose.classList.toggle("hidden",!open);
+  btn.setAttribute("aria-expanded",String(open));
+  btn.setAttribute("aria-label",open?"Close menu":"Open menu");
+ };
+
+ btn.addEventListener("click",()=>setOpen(menu.classList.contains("hidden")));
+ menu.addEventListener("click",e=>{if(e.target.closest("a"))setOpen(false)});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
+ window.matchMedia("(min-width: 1100px)").addEventListener("change",e=>{if(e.matches)setOpen(false)});
+
+ const links=document.querySelectorAll('.nav-link[href^="#"]');
+ const sections=[...links].map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
+ if("IntersectionObserver" in window&&sections.length){
+  const observer=new IntersectionObserver(entries=>{
+   const visible=entries.find(entry=>entry.isIntersecting);
+   if(!visible)return;
+   links.forEach(link=>{
+    if(link.getAttribute("href")==="#"+visible.target.id)link.setAttribute("aria-current","true");
+    else link.removeAttribute("aria-current");
+   });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  sections.forEach(section=>observer.observe(section));
+ }
+ if(window.lucide)window.lucide.createIcons();
+})();
+</script>
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);let last=null;
+ const _oD=openD,_oP=openP,_cD=closeD,_rr=renderRoad;
+ const lock=on=>document.querySelectorAll('header,main').forEach(x=>x.inert=on);
+ const wrap=f=>function(...a){
+  const was=$('root').classList.contains('open');
+  if(!was)last=document.activeElement;
+  f(...a);
+  $('dr').inert=false;lock(true);
+  if(!was){const c=$('dclose');if(c)c.focus({preventScroll:true})}
+ };
+ openD=wrap(_oD);openP=wrap(_oP);
+ closeD=function(){_cD();lock(false);$('dr').inert=true;if(last&&last.isConnected)last.focus({preventScroll:true})};
+ $('dr').inert=true;
+ window.tg=(b,id)=>{const el=$(id);el.classList.toggle('hidden');b.setAttribute('aria-expanded',String(!el.classList.contains('hidden')))};
+ renderRoad=function(){
+  _rr();
+  const topicPct=Math.round(done.size/TOPICS.length*100),milestoneTotal=TOPICS.length+PROJ.length,milestoneDone=done.size+pj.size,pct=Math.round(milestoneDone/milestoneTotal*100),bar=$('bar');
+  if(bar&&bar.parentElement){const p=bar.parentElement;p.setAttribute('role','progressbar');p.setAttribute('aria-label','Topic progress');p.setAttribute('aria-valuemin','0');p.setAttribute('aria-valuemax','100');p.setAttribute('aria-valuenow',topicPct)}
+  const nextItem=roadItems.find(item=>item.type==='topic'?!done.has(item.index):!pj.has(item.level));
+  const target=nextItem&&nextItem.type==='topic'?nextItem.index:0;
+  const label=nextItem?(done.size?'Continue: ':'Start with: ')+nextItem.topic.t:'All milestones complete. Review from the start';
+  const currentLevel=nextItem?nextItem.level:LV.length-1;
+  const cta=$('cta');
+  if(cta){cta.innerHTML='<i data-lucide="'+(milestoneDone?'play':'arrow-right')+'" class="w-4 h-4" aria-hidden="true"></i><span></span>';cta.lastElementChild.textContent=label;cta.onclick=()=>nextItem?(nextItem.type==='topic'?openD(nextItem.index):openP(nextItem.level)):openD(target)}
+  const completed=$('heroCompletedStat'),progress=$('heroProgressStat'),track=$('heroProgressTrack'),remaining=$('heroRemainingStat'),level=$('heroLevelStat');
+  if(completed)completed.textContent=String(milestoneDone);
+  if(progress)progress.textContent=pct+'%';
+  if(track){track.style.width=pct+'%';track.parentElement.setAttribute('aria-valuenow',String(pct))}
+  if(remaining)remaining.textContent=String(milestoneTotal-milestoneDone);
+  if(level)level.textContent=String(currentLevel+1).padStart(2,'0');
+  const currentLabel=$('currentLabel');
+  if(currentLabel)currentLabel.textContent=LV[currentLevel].n.split(' · ')[1];
+  const explore=$('heroExplore');
+  if(explore)explore.textContent='Explore all '+LV.length+' levels ↓';
+  const j=$('jump');
+  if(j)j.innerHTML=LV.map((L,i)=>'<a href="#level-'+(i+1)+'" aria-label="Jump to level '+(i+1)+': '+esc(L.n.split(' \u00b7 ')[1])+'" '+(i===currentLevel?'aria-current="step"':'')+'>'+String(i+1).padStart(2,'0')+'</a>').join('');
+  lucide.createIcons();
+ };
+ renderRoad();
+ let resizeTimer;
+ const scheduleRoadRender=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>renderRoad(),100)};
+ window.addEventListener('resize',scheduleRoadRender);
+ if('ResizeObserver' in window)new ResizeObserver(scheduleRoadRender).observe(document.querySelector('#road'));
+})();
+</script>
+</body>
+</html>
