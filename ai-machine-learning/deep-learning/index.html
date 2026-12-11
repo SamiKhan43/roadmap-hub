@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn deep learning by exploring layered neural networks, feature learning, CNNs, RNNs, transformers, training and model evaluation.">
+<meta name="theme-color" content="#0d0f0e">
+<title>Deep Learning | AI &amp; Machine Learning | Roadmap Hub</title>
+<link rel="icon" type="image/svg+xml" href="../../logos/favicon.svg">
+<link rel="stylesheet" href="../../assets/tailwind-hub.css">
+<link rel="stylesheet" href="../../assets/roadmap-hub-theme.css">
+<link rel="stylesheet" href="../../assets/hub-nav.css">
+<link rel="stylesheet" href="../how-ai-works/how-ai-works.css">
+<style>
+.dl-intro{max-width:790px;margin:0 0 1.5rem;color:var(--hub-muted);line-height:1.8}
+.dl-section{scroll-margin-top:6rem}.dl-section h2{margin-top:3rem}
+.dl-callout,.dl-think,.dl-lab,.dl-challenge{margin:1.1rem 0;border:1px solid var(--hub-border);border-radius:8px;background:var(--hub-surface);padding:1rem}
+.dl-callout{border-left:3px solid var(--hub-accent);border-radius:0 7px 7px 0}
+.dl-callout p,.dl-think p,.dl-lab p,.dl-challenge p{margin:.55rem 0;color:var(--hub-muted);line-height:1.7}
+.dl-think summary{color:var(--hub-accent);font-weight:650;cursor:pointer}
+.dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.dl-card{padding:1rem;border:1px solid var(--hub-border);border-radius:8px;background:var(--hub-surface)}
+.dl-card strong{display:block;margin-bottom:.35rem;color:var(--hub-text)}
+.dl-card p{margin:0;color:var(--hub-muted);font-size:.88rem;line-height:1.65}
+.dl-flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55rem;margin:1rem 0;padding:1rem;border:1px solid var(--hub-border);border-radius:8px;background:#101310}
+.dl-flow span{padding:.65rem .8rem;border:1px solid rgba(198,243,106,.25);border-radius:6px;background:rgba(198,243,106,.05);font-size:.82rem}
+.dl-flow b{color:var(--hub-accent)}
+.dl-lab{border-color:rgba(198,243,106,.28)}
+.dl-lab-controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.dl-lab button,.dl-action{padding:.55rem .8rem;border:1px solid var(--hub-border);border-radius:6px;background:#191d19;color:var(--hub-text);font-size:.82rem;font-weight:650;cursor:pointer}
+.dl-lab button[aria-pressed=true],.dl-action{border-color:var(--hub-accent);background:var(--hub-accent);color:#11150c}
+.dl-matrix-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem;margin:1rem 0}
+.dl-matrix{display:grid;grid-template-columns:repeat(3,48px);gap:5px}
+.dl-matrix span{display:grid;width:48px;height:42px;place-items:center;border:1px solid var(--hub-border);border-radius:5px;background:#0d0f0e;color:var(--hub-text);font:600 .85rem ui-monospace,monospace}
+.dl-matrix.kernel{grid-template-columns:repeat(2,48px)}
+.dl-matrix.kernel span{border-color:rgba(198,243,106,.35);color:var(--hub-accent)}
+.dl-result{min-width:150px;padding:1rem;border:1px solid var(--hub-border);border-radius:7px;background:#0d0f0e}
+.dl-result strong{display:block;color:var(--hub-accent);font-size:1.35rem}
+.dl-result small{color:var(--hub-muted)}
+.dl-output{margin-top:.6rem;color:var(--hub-muted);font-size:.86rem;line-height:1.6}
+.dl-architecture{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.dl-architecture button{text-align:left;padding:.9rem;border:1px solid var(--hub-border);border-radius:7px;background:var(--hub-surface);color:var(--hub-text);cursor:pointer}
+.dl-architecture button[aria-pressed=true]{border-color:var(--hub-accent);background:rgba(198,243,106,.06)}
+.dl-architecture strong{display:block;margin-bottom:.35rem}
+.dl-architecture span{display:block;color:var(--hub-muted);font-size:.78rem;line-height:1.5}
+.dl-detail{min-height:105px;padding:1rem;border:1px solid var(--hub-border);border-radius:7px;background:#101310;color:var(--hub-muted);line-height:1.7}
+.dl-detail strong{color:var(--hub-text)}
+.dl-quiz{margin:1rem 0;padding:1rem;border:1px solid var(--hub-border);border-radius:8px;background:var(--hub-surface)}
+.dl-quiz fieldset{margin:0 0 1rem;padding:0;border:0}
+.dl-quiz legend{margin-bottom:.6rem;color:var(--hub-text);font-weight:650}
+.dl-quiz label{display:block;margin:.4rem 0;padding:.65rem .75rem;border:1px solid var(--hub-border);border-radius:6px;color:var(--hub-muted);cursor:pointer}
+.dl-quiz label:has(input:checked){border-color:var(--hub-accent);color:var(--hub-text)}
+.dl-quiz input{margin-right:.45rem;accent-color:var(--hub-accent)}
+.dl-feedback{min-height:1.5rem;color:var(--hub-muted);font-size:.86rem}
+.dl-next{display:flex;flex-wrap:wrap;gap:.75rem;margin:2rem 0;padding:1rem;border:1px solid var(--hub-border);border-radius:8px;background:var(--hub-surface)}
+.dl-next a{color:var(--hub-accent);text-decoration:none}
+@media(max-width:650px){.dl-grid,.dl-architecture{grid-template-columns:1fr}.dl-matrix-wrap{gap:1rem}.dl-matrix{grid-template-columns:repeat(3,42px)}.dl-matrix span{width:42px;height:38px}.dl-matrix.kernel{grid-template-columns:repeat(2,42px)}}
+</style>
+</head>
+<body>
+<script src="../../assets/hub-nav.js"></script>
+<a class="skip-link" href="#lesson-content">Skip to module content</a>
+<main id="hn-main" class="lesson-shell">
+<header class="lesson-hero">
+<nav class="lesson-breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Roadmap Hub</a><span>/</span><a href="../index.html">AI &amp; Machine Learning</a><span>/</span><span aria-current="page">Deep Learning</span></nav>
+<p class="lesson-eyebrow">Module 05 · Deep Learning</p>
+<h1 class="lesson-title">How neural networks learn complex patterns</h1>
+<div class="lesson-meta"><span>Beginner to intermediate</span><span>10 learning stops</span><span>Estimated study time: 2–3 hours</span><span>No coding required</span></div>
+</header>
+<p class="dl-intro">You already know what a neuron is and how a neural network makes a prediction. Now zoom out. Deep learning uses networks with many layers to learn useful representations from data. Instead of only reading definitions, you will compare model types, experiment with a tiny image filter, make predictions and connect the ideas to modern AI.</p>
+<div class="dl-callout"><strong>Before you begin:</strong> Module 04 introduced neurons, weights, bias, activation functions, forward propagation and backpropagation. This module builds on those ideas. If those terms are still unfamiliar, revisit <a href="../neural-networks/index.html">Neural Networks</a> first.</div>
+<div class="lesson-layout">
+<aside class="lesson-toc"><details open><summary>On this page</summary><nav aria-label="Module contents">
+<a href="#deep-learning">01 · What makes learning deep?</a>
+<a href="#representations">02 · Learning representations</a>
+<a href="#pipeline">03 · The training pipeline</a>
+<a href="#cnn">04 · CNNs and image patterns</a>
+<a href="#convolution-lab">05 · Experiment with a filter</a>
+<a href="#sequence-models">06 · RNNs and sequence data</a>
+<a href="#transformers">07 · Transformers and attention</a>
+<a href="#training">08 · Training a deep model</a>
+<a href="#problems">09 · Challenges and trade-offs</a>
+<a href="#choose">10 · Choose the right model</a>
+<a href="#knowledge-check">Knowledge check</a>
+</nav></details></aside>
+<article id="lesson-content" class="lesson-content">
+<section class="dl-section" id="deep-learning">
+<h2>01. What makes learning deep?</h2>
+<p>In Module 04, you learned that a neural network has an input layer, hidden layers and an output layer. <strong>Deep learning is machine learning that uses neural networks with multiple processing layers.</strong> The word deep refers to the network's depth: the sequence of layers that transform the input.</p>
+<div class="dl-flow"><span>Input data</span><b>→</b><span>Layer 1</span><b>→</b><span>Layer 2</span><b>→</b><span>Layer 3</span><b>→</b><span>Output</span></div>
+<p>Each layer receives information from the previous layer and transforms it. During training, the network adjusts its parameters so that the full sequence of layers becomes useful for the task.</p>
+<div class="dl-grid">
+<div class="dl-card"><strong>Traditional ML example</strong><p>A developer may decide which useful features to calculate from a table, then train a model such as a decision tree or logistic regression.</p></div>
+<div class="dl-card"><strong>Deep learning example</strong><p>A deep network can learn useful features from raw or lightly processed inputs, such as pixels, audio signals or token representations.</p></div>
+</div>
+<details class="dl-think"><summary>Pause and predict: Does adding more layers automatically make a model better?</summary><p>No. More layers can help a model represent more complex patterns, but they also make training more demanding. A deeper model can perform worse if the data, architecture, training setup or task is not suitable.</p></details>
+</section>
+<section class="dl-section" id="representations">
+<h2>02. Learning representations</h2>
+<p>A key idea in deep learning is <strong>representation learning</strong>. A model gradually transforms raw input into forms that make the task easier.</p>
+<p>Imagine an image-recognition network. Early layers may respond to simple visual patterns. Later layers can combine those responses into more complex shapes and object parts. The network learns these useful representations from examples; a developer does not have to hand-write every visual rule.</p>
+<div class="dl-flow"><span>Pixel values</span><b>→</b><span>Edges and textures</span><b>→</b><span>Shapes and parts</span><b>→</b><span>Object prediction</span></div>
+<div class="dl-callout"><strong>Important:</strong> This is a simplified way to think about learned features, not a fixed rule that every network has one layer for edges, another for shapes and another for objects.</div>
+<details class="dl-think"><summary>Think it through: Why might learned features help?</summary><p>The same basic patterns can appear in many images. Learning reusable patterns can help the model combine small details into more useful information for a prediction.</p></details>
+</section>
+<section class="dl-section" id="pipeline">
+<h2>03. The deep-learning training pipeline</h2>
+<p>Deep learning does not replace the machine-learning workflow. It uses a neural-network model inside that workflow.</p>
+<div class="dl-flow"><span>Collect data</span><b>→</b><span>Prepare data</span><b>→</b><span>Choose network</span><b>→</b><span>Train</span><b>→</b><span>Evaluate</span><b>→</b><span>Use model</span></div>
+<p>During supervised training, each batch follows a familiar cycle:</p>
+<ol>
+<li><strong>Forward pass:</strong> the network produces predictions from the input batch.</li>
+<li><strong>Loss:</strong> a loss function measures how well the predictions match the target labels.</li>
+<li><strong>Backward pass:</strong> backpropagation calculates gradients for the network's parameters.</li>
+<li><strong>Optimizer step:</strong> an optimizer such as stochastic gradient descent or Adam updates the parameters.</li>
+<li><strong>Repeat:</strong> the process continues across batches and epochs.</li>
+</ol>
+<p>For unsupervised or self-supervised methods, the training target may be created from the data itself rather than supplied as a human-provided label. The exact objective changes, but neural networks can still use forward computation, a loss and gradient-based updates.</p>
+<details class="dl-think"><summary>Check the order: Does backpropagation happen before the first prediction?</summary><p>No. The network first performs a forward pass to produce an output. The loss is calculated from that output, and then backpropagation calculates gradients.</p></details>
+</section>
+<section class="dl-section" id="cnn">
+<h2>04. CNNs: learning from images</h2>
+<p>A <strong>Convolutional Neural Network (CNN)</strong> is a neural-network architecture especially useful for image-like data. It uses small filters, also called kernels, to examine local areas of an image and respond to patterns.</p>
+<p>Rather than connecting every pixel to every neuron in a large dense layer, convolutional layers reuse the same filter across different image locations. This helps detect a pattern wherever it appears in the image.</p>
+<div class="dl-grid">
+<div class="dl-card"><strong>Convolution</strong><p>A small filter moves across an image region and calculates responses from nearby pixel values.</p></div>
+<div class="dl-card"><strong>Pooling / downsampling</strong><p>Some CNNs reduce the spatial size of feature maps, making later processing more compact.</p></div>
+</div>
+<p>CNNs have been widely used for image classification, object detection and medical-image research. They are not the only way to work with images, but they are an important architecture to understand.</p>
+</section>
+<section class="dl-section" id="convolution-lab">
+<h2>05. Experiment: what does an image filter do?</h2>
+<p>This tiny example uses a 3 × 3 grid of pixel values and a 2 × 2 filter. The filter multiplies nearby values and adds the results. Try switching the filter and watch the calculation change. Real CNNs apply learned filters across much larger feature maps.</p>
+<div class="dl-lab">
+<strong>Convolution playground</strong>
+<p>Choose a filter. The values are simplified so you can focus on the operation rather than image details.</p>
+<div class="dl-lab-controls"><button type="button" data-kernel="edge" aria-pressed="true">Edge-style filter</button><button type="button" data-kernel="blur" aria-pressed="false">Average-style filter</button></div>
+<div class="dl-matrix-wrap">
+<div><small>Input pixels</small><div class="dl-matrix" aria-label="Input pixel values"><span>1</span><span>2</span><span>1</span><span>2</span><span>4</span><span>2</span><span>1</span><span>2</span><span>1</span></div></div>
+<div><small>Filter values</small><div class="dl-matrix kernel" id="kernel-grid" aria-label="Filter values"><span>1</span><span>0</span><span>0</span><span>-1</span></div></div>
+<div class="dl-result"><small>Top-left output</small><strong id="conv-result">-3</strong><small id="conv-label">1×1 + 2×0 + 2×0 + 4×(-1)</small></div>
+</div>
+<p class="dl-output" id="conv-explain" aria-live="polite">The filter multiplies each value in the top-left 2 × 2 patch by the matching filter value, then adds the products.</p>
+</div>
+<details class="dl-think"><summary>Why reuse the same filter in many places?</summary><p>A useful pattern, such as a particular edge, can appear in different parts of an image. Reusing a filter lets the network look for that pattern across the image with fewer parameters than learning a separate filter for every location.</p></details>
+</section>
+<section class="dl-section" id="sequence-models">
+<h2>06. RNNs: working with sequences</h2>
+<p>Some data has an order. Words appear in sentences, audio arrives over time, and sensor readings form a sequence. A <strong>Recurrent Neural Network (RNN)</strong> processes a sequence step by step and carries information from earlier steps in a hidden state.</p>
+<div class="dl-flow"><span>Word 1</span><b>→</b><span>RNN state</span><b>→</b><span>Word 2</span><b>→</b><span>Updated state</span><b>→</b><span>Output</span></div>
+<p>RNNs helped build systems for sequence tasks such as language modelling and time-series prediction. Basic RNNs can struggle to preserve information over long sequences. Architectures such as LSTMs and GRUs were designed to help with this issue.</p>
+<div class="dl-callout"><strong>Keep the distinction clear:</strong> A CNN is commonly associated with spatial patterns; an RNN is designed to process ordered sequences. These are useful tendencies, not exclusive restrictions.</div>
+</section>
+<section class="dl-section" id="transformers">
+<h2>07. Transformers: attention and context</h2>
+<p><strong>Transformers</strong> are neural-network architectures built around attention mechanisms. Attention lets the model weigh the relevance of different parts of the input when processing a particular token or position.</p>
+<p>For example, in a sentence, the meaning of a word can depend on other words far away. Attention gives a model a way to relate different positions in the sequence rather than only passing a single state from one step to the next.</p>
+<div class="dl-flow"><span>Tokens</span><b>→</b><span>Embeddings</span><b>→</b><span>Attention blocks</span><b>→</b><span>Predictions</span></div>
+<p>Transformers are used in language models, translation, image systems and many other areas. Large language models are often built using transformer architectures, trained on large collections of data and then adapted for useful tasks.</p>
+<details class="dl-think"><summary>Does attention mean the model understands exactly like a human?</summary><p>No. Attention is a mathematical operation that helps a model combine information. It does not prove human-like understanding, awareness or reliable reasoning.</p></details>
+</section>
+<section class="dl-section" id="training">
+<h2>08. What makes training a deep model difficult?</h2>
+<p>Deep models can have millions or billions of parameters. Training means finding parameter values that make the chosen loss smaller while still performing well on data the model has not seen.</p>
+<div class="dl-grid">
+<div class="dl-card"><strong>Data</strong><p>Models need data that is relevant, sufficiently varied and prepared carefully. Poor or biased data can produce poor results.</p></div>
+<div class="dl-card"><strong>Compute</strong><p>Large networks can require substantial processing power and memory. GPUs are often used because they handle many numerical operations efficiently.</p></div>
+<div class="dl-card"><strong>Optimization</strong><p>Learning rate, batch size, initialization and optimizer choices can affect whether training is stable and useful.</p></div>
+<div class="dl-card"><strong>Evaluation</strong><p>Training performance is not enough. Validation and test data help check whether a model generalizes to new examples.</p></div>
+</div>
+<p>Remember the data split from Machine Learning Fundamentals: training data is used to fit the model, validation data helps guide choices, and test data is reserved for a final, more independent evaluation.</p>
+</section>
+<section class="dl-section" id="problems">
+<h2>09. Challenges and trade-offs</h2>
+<ul>
+<li><strong>Overfitting:</strong> the model learns details specific to training data and performs poorly on new examples.</li>
+<li><strong>Underfitting:</strong> the model is not learning enough of the useful pattern, even on training data.</li>
+<li><strong>Data requirements:</strong> deep learning often benefits from large, representative datasets, though the amount needed depends on the task and method.</li>
+<li><strong>Compute and cost:</strong> training and running large models can require expensive hardware and energy.</li>
+<li><strong>Interpretability:</strong> it can be difficult to explain exactly why a complex model produced a particular output.</li>
+<li><strong>Bias and reliability:</strong> models can reflect weaknesses in their training data and can still make confident mistakes.</li>
+</ul>
+<div class="dl-callout"><strong>Engineering mindset:</strong> A bigger model is not automatically a better product. Accuracy, latency, cost, privacy, safety and maintainability all matter.</div>
+</section>
+<section class="dl-section" id="choose">
+<h2>10. Choose an architecture for the task</h2>
+<p>There is no single deep-learning architecture for every problem. Select a task below to see a reasonable starting point and why it might fit.</p>
+<div class="dl-architecture" role="group" aria-label="Choose a data type">
+<button type="button" data-arch="image" aria-pressed="true"><strong>Images</strong><span>Pixels and spatial patterns</span></button>
+<button type="button" data-arch="sequence" aria-pressed="false"><strong>Ordered sequence</strong><span>Time series or step-by-step data</span></button>
+<button type="button" data-arch="language" aria-pressed="false"><strong>Language</strong><span>Tokens and relationships in text</span></button>
+</div>
+<div class="dl-detail" id="arch-detail" aria-live="polite"><strong>Starting point: CNN.</strong> Convolutional networks are a classic choice for learning local visual patterns. Modern image systems may also use vision transformers or hybrid designs. Compare models on the actual task and dataset.</div>
+<details class="dl-think"><summary>Think like an engineer: What should you compare before choosing?</summary><p>Compare performance on held-out data, training and inference cost, latency, dataset size, deployment hardware, interpretability and the consequences of mistakes. Start with a baseline rather than assuming the most complex model will win.</p></details>
+</section>
+<section class="dl-section" id="knowledge-check">
+<h2>Check what you understand</h2>
+<p>Try these five questions before taking the full module test.</p>
+<form class="dl-quiz" id="dl-quiz">
+<fieldset><legend>1. What does “deep” refer to in deep learning?</legend><label><input type="radio" name="q1" value="a"> The model has access to the internet</label><label><input type="radio" name="q1" value="b"> The neural network has multiple processing layers</label><label><input type="radio" name="q1" value="c"> The dataset contains only large files</label></fieldset>
+<fieldset><legend>2. What is representation learning?</legend><label><input type="radio" name="q2" value="a"> The model learns useful features or representations from data</label><label><input type="radio" name="q2" value="b"> A developer manually labels every neuron</label><label><input type="radio" name="q2" value="c"> The model stores a copy of every input</label></fieldset>
+<fieldset><legend>3. Which architecture is especially associated with convolutional image filters?</legend><label><input type="radio" name="q3" value="a"> K-means</label><label><input type="radio" name="q3" value="b"> RNN</label><label><input type="radio" name="q3" value="c"> CNN</label></fieldset>
+<fieldset><legend>4. What is the central idea behind attention in a transformer?</legend><label><input type="radio" name="q4" value="a"> Delete all earlier tokens</label><label><input type="radio" name="q4" value="b"> Weigh information from different positions based on relevance</label><label><input type="radio" name="q4" value="c"> Replace training with hand-written rules</label></fieldset>
+<fieldset><legend>5. Why do we keep validation and test data separate from training data?</legend><label><input type="radio" name="q5" value="a"> To check how well the model works beyond the examples it learned from</label><label><input type="radio" name="q5" value="b"> To make the network have more layers</label><label><input type="radio" name="q5" value="c"> To remove the need for a loss function</label></fieldset>
+<button class="dl-action" type="submit">Check answers</button>
+<p class="dl-feedback" id="dl-feedback" aria-live="polite"></p>
+</form>
+</section>
+<div class="dl-next"><div><strong>Ready to check the full module?</strong><p>Take the 15-question Deep Learning test. You will get a score and explanations for the answers.</p><a href="../knowledge-test.html?module=deep-learning">Take the Deep Learning test →</a></div></div>
+</article>
+</div>
+</main>
+<footer class="mx-auto max-w-6xl px-4 pb-10"><nav class="editorial-footer" aria-label="Related navigation"><div class="editorial-footer__item"><span class="editorial-footer__label">Go back</span><a class="editorial-footer__link" href="../index.html">← AI &amp; Machine Learning</a></div><div class="editorial-footer__item"><span class="editorial-footer__label">Previous module</span><a class="editorial-footer__link" href="../neural-networks/index.html">Neural Networks ↗</a></div></nav></footer>
+<script>
+(function(){
+"use strict";
+var kernelSets={edge:[1,0,0,-1],blur:[.25,.25,.25,.25]};
+var active="edge";
+var kernelGrid=document.getElementById("kernel-grid");
+var result=document.getElementById("conv-result");
+var label=document.getElementById("conv-label");
+var explain=document.getElementById("conv-explain");
+function updateKernel(){
+var values=kernelSets[active];
+kernelGrid.innerHTML="";
+values.forEach(function(value){var cell=document.createElement("span");cell.textContent=String(value);kernelGrid.appendChild(cell);});
+var products=[1*values[0],2*values[1],2*values[2],4*values[3]];
+var total=products.reduce(function(sum,value){return sum+value;},0);
+result.textContent=Number(total.toFixed(2)).toString();
+label.textContent="1×"+values[0]+" + 2×"+values[1]+" + 2×"+values[2]+" + 4×"+values[3];
+explain.textContent=active==="edge"?"This filter compares the top-left value with the bottom-right value in this patch. It produces a response of -3 for this example.":"The average-style filter gives each of the four values equal weight. The result is the average of the top-left 2 × 2 patch.";
+document.querySelectorAll("[data-kernel]").forEach(function(button){button.setAttribute("aria-pressed",String(button.dataset.kernel===active));});
+}
+document.querySelectorAll("[data-kernel]").forEach(function(button){button.addEventListener("click",function(){active=button.dataset.kernel;updateKernel();});});
+var details={
+image:"<strong>Starting point: CNN.</strong> Convolutional networks are a classic choice for learning local visual patterns. Modern image systems may also use vision transformers or hybrid designs. Compare models on the actual task and dataset.",
+sequence:"<strong>Starting point: sequence model.</strong> RNNs, LSTMs and GRUs are useful concepts for ordered data. Transformers are also widely used for sequences and can model relationships across positions. Check latency and sequence length requirements.",
+language:"<strong>Starting point: Transformer.</strong> Transformers use attention to relate tokens across a text sequence and are the foundation of many modern language models. They can require substantial data and compute, so choose a model size that fits the task."
+};
+document.querySelectorAll("[data-arch]").forEach(function(button){button.addEventListener("click",function(){document.querySelectorAll("[data-arch]").forEach(function(item){item.setAttribute("aria-pressed",String(item===button));});document.getElementById("arch-detail").innerHTML=details[button.dataset.arch];});});
+document.getElementById("dl-quiz").addEventListener("submit",function(event){event.preventDefault();var answers={q1:"b",q2:"a",q3:"c",q4:"b",q5:"a"},score=0,missing=0;Object.keys(answers).forEach(function(key){var selected=document.querySelector('input[name="'+key+'"]:checked');if(!selected){missing++;}else if(selected.value===answers[key]){score++;}});var feedback=document.getElementById("dl-feedback");feedback.textContent=missing?"Answer all five questions first. You have "+missing+" unanswered.":"You got "+score+" out of 5. "+(score===5?"Excellent — you have the main ideas.":score>=3?"Good progress. Review the sections behind the questions you missed.":"Revisit the architecture and training sections, then try again.");});
+updateKernel();
+})();
+</script>
+</body>
+</html>
