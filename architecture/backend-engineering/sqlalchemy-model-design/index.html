@@ -208,7 +208,7 @@ user_id: Mapped[int] = mapped_column(
 <div><b><code>CheckConstraint</code></b><p>Enforces a database-checkable condition, such as amount greater than zero.</p></div>
 <div><b><code>ForeignKey</code></b><p>Ensures a referenced parent row exists, subject to the configured delete/update behavior.</p></div>
 <div><b><code>nullable=False</code></b><p>Prevents a required column from being NULL.</p></div>
-<div><b><code>Index</code></b></div><p>Creates a structure that can speed up selected lookup and ordering patterns, with storage and write costs.</p></div>
+<div><b><code>Index</code></b><p>Creates a structure that can speed up selected lookup and ordering patterns, with storage and write costs.</p></div>
 <div class="code-panel"><div class="code-caption"><span>TABLE-LEVEL CONSTRAINTS</span><span>Python</span></div><pre><code>from sqlalchemy import CheckConstraint, UniqueConstraint
 
 class Expense(Base):
