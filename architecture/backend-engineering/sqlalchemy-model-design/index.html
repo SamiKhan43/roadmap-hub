@@ -100,7 +100,7 @@
 <tr><td>One giant table for unrelated concepts</td><td>Null-heavy rows and unclear ownership.</td><td>Separate entities with clear relationships.</td></tr>
 </tbody></table>
 <h3>Choose cardinality before writing relationships</h3>
-<ul class="clean-list"><li><b>One-to-one:</b> one user has one profile record, and each profile belongs to one user.</li><li><b>One-to-many:</b> one user owns many expenses; each expense has one owner.</li><li><b>Many-to-many:</b> one post can have many tags, and one tag can belong to many posts.</li></ul>
+<ul class="clean-list"><li><b>One-to-one:</b> one user has one profile record, and each profile belongs to one user.</li><li><b>One-to-many:</b> one user submits many scores; each score belongs to one user.</li><li><b>Many-to-many:</b> one post can have many tags, and one tag can belong to many posts.</li></ul>
 <div class="think-box"><div><span class="think-tag">SCHEMA THINKING</span><h4>A product can have many tags, and a tag can describe many products. Why is a single product_id column inside tags not enough?</h4></div><button class="reveal-btn" data-reveal="answer-2" aria-expanded="false">Reveal the reasoning <span>＋</span></button><div class="reveal-content" id="answer-2" hidden><p>One tag can be attached to multiple products, so one product_id cannot represent all its connections. A junction table such as product_tags stores one row per product/tag pair. This turns a many-to-many relationship into two one-to-many relationships.</p></div></div>
 <label class="complete-row"><input type="checkbox" data-lesson="2"><span>I can sketch tables, keys and relationship cardinality without SQLAlchemy.</span></label>
 </section>
@@ -239,15 +239,20 @@ class User(Base):
     score_entries: Mapped[list["ScoreEntry"]] = relationship(
         back_populates="user"
     )</code></pre></div>
-<div class="code-panel"><div class="code-caption"><span>EXPENSE MODEL</span><span>Python</span></div><pre><code>from sqlalchemy import ForeignKey
+<div class="code-panel"><div class="code-caption"><span>SCORE ENTRY MODEL</span><span>Python</span></div><pre><code>from sqlalchemy import ForeignKey
 
-class Expense(Base):
-    __tablename__ = "expenses"
+class ScoreEntry(Base):
+    __tablename__ = "score_entries"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    leaderboard_id: Mapped[int] = mapped_column(ForeignKey("leaderboards.id"))
+    score: Mapped[int] = mapped_column()
 
     user: Mapped["User"] = relationship(
+        back_populates="score_entries"
+    )
+    leaderboard: Mapped["Leaderboard"] = relationship(
         back_populates="score_entries"
     )</code></pre></div>
 <p>Now the object graph can be navigated in either direction: <code>user.score_entries</code> gives the user's submitted scores, and <code>score_entry.user</code> gives the player who submitted that score. <code>back_populates</code> tells SQLAlchemy these two attributes describe the same relationship.</p>
@@ -255,13 +260,13 @@ class Expense(Base):
 <ul class="clean-list"><li>It does not create the foreign key by itself.</li><li>It does not replace database constraints.</li><li>It does not mean related objects are always loaded immediately.</li><li>It does not decide your API response shape or permission rules.</li></ul>
 <h3>Optional relationships</h3>
 <p>If a score submission is allowed to be unassigned to a leaderboard during a draft workflow, its foreign key can be nullable and its relationship annotation can express an optional object. In a normal published leaderboard, require the leaderboard:</p>
-<div class="code-panel"><div class="code-caption"><span>OPTIONAL CATEGORY</span><span>Python</span></div><pre><code>category_id: Mapped[int | None] = mapped_column(
-    ForeignKey("categories.id"),
+<div class="code-panel"><div class="code-caption"><span>OPTIONAL TEAM RELATIONSHIP</span><span>Python</span></div><pre><code>team_id: Mapped[int | None] = mapped_column(
+    ForeignKey("teams.id"),
     nullable=True
 )
 
-category: Mapped["Category | None"] = relationship(
-    back_populates="expenses"
+team: Mapped["Team | None"] = relationship(
+    back_populates="players"
 )</code></pre></div>
 <p>Match the Python typing, column nullability and business rule. If the database says the value is required, your Python model should not pretend it is optional.</p>
 <div class="think-box"><div><span class="think-tag">CHECK YOUR MODEL</span><h4>In a one-to-many User → ScoreEntry relationship, which class contains the foreign key, and which class usually contains the list of score entries?</h4></div><button class="reveal-btn" data-reveal="answer-6" aria-expanded="false">Reveal the answer <span>＋</span></button><div class="reveal-content" id="answer-6" hidden><p>The ScoreEntry table contains <code>user_id</code>, because each score submission points to one user. The User class has the collection attribute <code>score_entries</code>, because one user can submit many score objects.</p></div></div>
@@ -317,7 +322,7 @@ post_tags = Table(
     )</code></pre></div>
 <div class="callout"><b>How to choose</b><p>Use a plain many-to-many association table when the link only connects two records. Use an association object when the relationship itself needs columns, rules, history or behavior. Do not force a rich relationship into a simple secondary table.</p></div>
 <h3>Self-referential relationships</h3>
-<p>Some data relates to other rows in the same table: categories can have parent categories, comments can reply to comments, and folders can contain folders. These designs use a foreign key that points back to the same table. SQLAlchemy often needs <code>remote_side</code> to identify which side represents the parent.</p>
+<p>Some data relates to other rows in the same table: leaderboards can have parent or qualifying leaderboards, comments can reply to comments, and folders can contain folders. These designs use a foreign key that points back to the same table. SQLAlchemy often needs <code>remote_side</code> to identify which side represents the parent.</p>
 <div class="code-panel"><div class="code-caption"><span>SELF-REFERENTIAL CATEGORY</span><span>Python</span></div><pre><code>class Category(Base):
     __tablename__ = "categories"
 
@@ -343,10 +348,11 @@ post_tags = Table(
 <p>If the application frequently asks “show the highest scores for this leaderboard”, a composite index on <code>(leaderboard_id, score)</code> may help. For a player's recent submissions, an index on <code>(user_id, created_at)</code> may also be useful. Confirm with real query plans and representative data; index usefulness depends on selectivity, ordering, database behavior and workload.</p>
 <div class="code-panel"><div class="code-caption"><span>COMPOSITE INDEX</span><span>Python</span></div><pre><code>from sqlalchemy import Index
 
-class Expense(Base):
-    __tablename__ = "expenses"
+class ScoreEntry(Base):
+    __tablename__ = "score_entries"
     __table_args__ = (
-        Index("ix_expenses_user_created", "user_id", "created_at"),
+        Index("ix_score_entries_leaderboard_score", "leaderboard_id", "score"),
+        Index("ix_score_entries_user_created", "user_id", "created_at"),
     )</code></pre></div>
 <h3>ORM cascades and database ON DELETE are different</h3>
 <p>SQLAlchemy relationship cascades control how ORM operations on one object affect related objects in a Session. Database <code>ON DELETE</code> rules control what the database does when a referenced row is deleted. They are related but not interchangeable.</p>
@@ -356,7 +362,7 @@ class Expense(Base):
 <div><b><code>ondelete="SET NULL"</code></b><p>Database behavior: deleting a referenced row sets the foreign key to NULL. The column must allow NULL.</p></div>
 <div><b><code>ondelete="RESTRICT"</code> / <code>NO ACTION</code></b><p>Prevent or reject deletion while dependent rows still reference the parent, according to database semantics.</p></div>
 </div>
-<p>Before choosing a cascade, ask: Does the child have an independent meaning? Should deleting a user delete their expenses? Should an order survive if a product is removed from the catalog? For important business records, soft deletion or restricted deletion may be more appropriate than automatic cascading.</p>
+<p>Before choosing a cascade, ask: Does the child have an independent meaning? Should deleting a user delete their score submissions? Should an order survive if a product is removed from the catalog? For important business records, soft deletion or restricted deletion may be more appropriate than automatic cascading.</p>
 <h3>Created and updated timestamps</h3>
 <p>Many tables need to record when a row was created and last changed. Be clear about whether the application or database owns these values. A database default can create the initial timestamp; <code>onupdate</code> can provide a SQLAlchemy-side update expression. If every write path must update the timestamp, consider a database-managed strategy.</p>
 <div class="code-panel"><div class="code-caption"><span>TIMESTAMP COLUMNS</span><span>Python</span></div><pre><code>from datetime import datetime
@@ -411,7 +417,7 @@ class TimestampMixin:
     )
 
 class ScoreEntry(TimestampMixin, Base):
-    __tablename__ = "expenses"
+    __tablename__ = "score_entries"
     id: Mapped[int] = mapped_column(primary_key=True)</code></pre></div>
 <h3>Composite primary keys</h3>
 <p>A row does not always need a single-column ID. A junction table can use the pair of foreign keys as its primary key. Composite keys are useful when the combination itself defines identity. They can make references and application code more complex, so choose them intentionally.</p>
@@ -446,7 +452,7 @@ class ScoreEntry(TimestampMixin, Base):
   services/
 alembic/
   versions/</code></pre></div>
-<p>Each model module should import the shared Base. Import model modules in a central models package so Alembic's metadata sees all mapped tables. Avoid circular imports by using forward references such as <code>"Expense"</code> in relationship annotations and keeping dependencies deliberate.</p>
+<p>Each model module should import the shared Base. Import model modules in a central models package so Alembic's metadata sees all mapped tables. Avoid circular imports by using forward references such as <code>"ScoreEntry"</code> in relationship annotations and keeping dependencies deliberate.</p>
 <h3>Models versus schemas versus migrations</h3>
 <div class="concept-grid">
 <div class="concept-card"><span class="mini-label">ORM MODEL</span><h3>Database mapping</h3><p>Defines tables, columns, constraints and object relationships.</p></div>
