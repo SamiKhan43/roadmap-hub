@@ -56,19 +56,19 @@
 <h1>Design models.<br><em>Design the data.</em></h1>
 <p class="hero-lede">A good ORM model is not just a Python class with a few columns. It is the Python representation of a carefully designed relational schema. Learn to move from application requirements to tables, constraints and relationships—and then express that design with modern SQLAlchemy 2.0.</p>
 <div class="hero-meta"><span>10 guided lessons</span><span>·</span><span>1 application schema project</span><span>·</span><span>Beginner → advanced</span></div>
-<div class="hero-question"><span class="question-mark">?</span><div><b>Start with a design question</b><p>You're building an expense tracker. A user can create many expenses, assign each expense to a category, and edit or delete their own records. What should the database look like before you write a single Python class?</p></div></div>
+<div class="hero-question"><span class="question-mark">?</span><div><b>Start with a design question</b><p>You're building a leaderboard platform. Users can submit scores to different leaderboards, view rankings, and see their best results. What should the database look like before you write a single Python class?</p></div></div>
 <div class="callout"><b>Version rule</b><p>This module teaches SQLAlchemy's 2.0-style typed Declarative ORM: <code>DeclarativeBase</code>, <code>Mapped</code>, <code>mapped_column()</code>, <code>relationship()</code> and modern <code>select()</code> patterns. Examples target SQLAlchemy 2.0.x and PostgreSQL unless stated otherwise.</p></div>
 </section>
 
 <section class="lesson-section" id="lesson-1">
 <div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">LESSON ONE · THINK BEFORE YOU MAP</p><h2>A model starts with a real-world concept</h2></div></div>
-<p class="story-lead">Imagine a user tells you: “I want to track my spending.” It is tempting to open a Python file and start writing <code>class Expense</code>. But the class name is not the design. First, discover what the application needs to remember and what rules must always remain true.</p>
-<p>A database model represents a concept the application needs to store. An entity is a thing with its own identity and lifecycle. In an expense tracker, users, expenses and categories are likely entities. A monthly summary is probably calculated from expenses, not necessarily stored as a separate entity.</p>
+<p class="story-lead">Imagine a user tells you: “I want players to compete for the highest score.” It is tempting to open a Python file and start writing <code>class ScoreEntry</code>. But the class name is not the design. First, discover what the application needs to remember and what rules must always remain true.</p>
+<p>A database model represents a concept the application needs to store. An entity is a thing with its own identity and lifecycle. In a leaderboard app, users, leaderboards and score submissions are likely entities. A player's rank is usually calculated from scores, not stored as a permanent column.</p>
 <div class="concept-grid">
-<div class="concept-card"><span class="mini-label">ENTITY</span><h3>Expense</h3><p>A record with its own identity: amount, title, date, owner and category.</p></div>
-<div class="concept-card"><span class="mini-label">ATTRIBUTE</span><h3>Amount</h3><p>A fact about an expense. It becomes a column with an appropriate type and rules.</p></div>
-<div class="concept-card"><span class="mini-label">RELATIONSHIP</span><h3>Owner</h3><p>An expense belongs to a user. That connection must be represented in the schema.</p></div>
-<div class="concept-card"><span class="mini-label">BUSINESS RULE</span><h3>Positive amount</h3><p>The application may require an expense amount greater than zero. Decide where to enforce it.</p></div>
+<div class="concept-card"><span class="mini-label">ENTITY</span><h3>ScoreEntry</h3><p>A submitted result with its own identity: score value, player, leaderboard and submission time.</p></div>
+<div class="concept-card"><span class="mini-label">ATTRIBUTE</span><h3>Score value</h3><p>A fact about a score submission. It becomes a numeric column with appropriate type and rules.</p></div>
+<div class="concept-card"><span class="mini-label">RELATIONSHIP</span><h3>Player</h3><p>A score submission belongs to a user. That connection must be represented in the schema.</p></div>
+<div class="concept-card"><span class="mini-label">BUSINESS RULE</span><h3>Valid score</h3><p>The application may require a score to be zero or greater. Decide which score rules the database should enforce.</p></div>
 </div>
 <h3>Turn a feature description into questions</h3>
 <div class="schema-list">
@@ -79,7 +79,7 @@
 <div><b>Access patterns</b><p>Will the app often search by user, date, status or category?</p></div>
 </div>
 <div class="callout"><b>Design principle</b><p>Do not create a table for every noun in a product description. Create tables for data that needs an identity, independent storage, relationships or a meaningful lifecycle. Some values are columns; some are calculated; some belong in separate tables.</p></div>
-<div class="think-box"><div><span class="think-tag">DESIGN DECISION</span><h4>Your app displays a user's total spending this month. Should you immediately create a MonthlyTotal table?</h4></div><button class="reveal-btn" data-reveal="answer-1" aria-expanded="false">Reveal the reasoning <span>＋</span></button><div class="reveal-content" id="answer-1" hidden><p>Not automatically. If the total can be calculated from expense rows, it may be better to calculate it with a query. Storing a second copy introduces a consistency problem: every expense creation, edit and deletion must also update the summary. Store derived values only when there is a clear performance or product reason and a strategy to keep them correct.</p></div></div>
+<div class="think-box"><div><span class="think-tag">DESIGN DECISION</span><h4>Your app displays the current rank of each player. Should you immediately create a permanent Rank column?</h4></div><button class="reveal-btn" data-reveal="answer-1" aria-expanded="false">Reveal the reasoning <span>＋</span></button><div class="reveal-content" id="answer-1" hidden><p>Not automatically. A rank can be calculated by ordering score submissions. A stored rank becomes stale whenever someone submits a new score or a score is removed. Calculate ranking from current scores unless you have a deliberate snapshot or caching strategy.</p></div></div>
 <label class="complete-row"><input type="checkbox" data-lesson="1"><span>I can turn a feature description into entities, attributes, relationships and rules.</span></label>
 </section>
 
@@ -87,15 +87,15 @@
 <div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">LESSON TWO · RELATIONAL THINKING</p><h2>Design the tables before the ORM classes</h2></div></div>
 <p class="story-lead">SQLAlchemy does not remove the need to understand relational databases. It maps Python objects to relational structures. If the table design is confused, a beautifully written ORM class will still represent a confused database.</p>
 <p>Start with a simple relational design. Each table stores one kind of thing. Each row is one record. Each column stores one attribute. A primary key identifies a row, and a foreign key connects a row to another table.</p>
-<div class="model-map" aria-label="One user can own many expenses">
-<div class="model-box"><b>users</b><code>id · email · password_hash</code></div><div class="model-link">1 ──────── many<br>users.id = expenses.user_id</div><div class="model-box"><b>expenses</b><code>id · title · amount · user_id</code></div>
+<div class="model-map" aria-label="One user can submit many scores">
+<div class="model-box"><b>users</b><code>id · email · password_hash</code></div><div class="model-link">1 ──────── many<br>users.id = score_entries.user_id</div><div class="model-box"><b>score_entries</b><code>id · score · user_id · leaderboard_id</code></div>
 </div>
 <h3>One table, one main responsibility</h3>
-<p>If you put user email, username and password into every expense row, you repeat the same user information many times. If the user changes their email, many rows must be updated. Repetition creates update anomalies and inconsistent data.</p>
+<p>If you put player email and username into every score row, you repeat the same user information many times. If the user changes their email, many rows must be updated. Repetition creates update anomalies and inconsistent data.</p>
 <p>Normalization is the process of organizing data to reduce unnecessary duplication and dependency problems. You do not need to memorize every normal form before designing a small app, but you should understand the practical idea: store a fact in one appropriate place, then reference it where needed.</p>
 <table class="data-table"><thead><tr><th>Design smell</th><th>Why it hurts</th><th>Better direction</th></tr></thead><tbody>
 <tr><td>Comma-separated category IDs</td><td>Hard to validate, join and index correctly.</td><td>Use a foreign key or a junction table.</td></tr>
-<tr><td>Repeated user email on every expense</td><td>Copies can become inconsistent.</td><td>Store user details in users; reference user ID.</td></tr>
+<tr><td>Repeated player details on every score</td><td>Copies can become inconsistent.</td><td>Store user details in users; reference user ID.</td></tr>
 <tr><td>One column per possible item</td><td>Schema changes whenever the list grows.</td><td>Represent repeating items as rows in another table.</td></tr>
 <tr><td>One giant table for unrelated concepts</td><td>Null-heavy rows and unclear ownership.</td><td>Separate entities with clear relationships.</td></tr>
 </tbody></table>
@@ -194,7 +194,7 @@ description: Mapped[str | None] = mapped_column(
 <h3>Primary keys identify records</h3>
 <p>A primary key uniquely identifies each row. A common choice is an integer or UUID identifier. Choose based on your system's needs; neither is automatically best for every application. A primary key should be stable and should not represent a changeable business attribute such as an email address.</p>
 <h3>Foreign keys protect references</h3>
-<p>If every expense must belong to an existing user, the database should enforce that relationship. The foreign key belongs on the many-side: <code>expenses.user_id</code> references <code>users.id</code>.</p>
+<p>If every score submission must belong to an existing user, the database should enforce that relationship. The foreign key belongs on the many-side: <code>score_entries.user_id</code> references <code>users.id</code>.</p>
 <div class="code-panel"><div class="code-caption"><span>FOREIGN KEY</span><span>Python</span></div><pre><code>from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -211,11 +211,11 @@ user_id: Mapped[int] = mapped_column(
 <div><b><code>Index</code></b><p>Creates a structure that can speed up selected lookup and ordering patterns, with storage and write costs.</p></div>
 <div class="code-panel"><div class="code-caption"><span>TABLE-LEVEL CONSTRAINTS</span><span>Python</span></div><pre><code>from sqlalchemy import CheckConstraint, UniqueConstraint
 
-class Expense(Base):
-    __tablename__ = "expenses"
+class ScoreEntry(Base):
+    __tablename__ = "score_entries"
     __table_args__ = (
-        CheckConstraint("amount > 0", name="ck_expenses_amount_positive"),
-        UniqueConstraint("user_id", "external_ref", name="uq_expenses_user_external_ref"),
+        CheckConstraint("score >= 0", name="ck_score_entries_score_nonnegative"),
+        UniqueConstraint("user_id", "submission_ref", name="uq_score_entries_user_submission_ref"),
     )
 
     # mapped columns are defined here</code></pre></div>
@@ -236,7 +236,7 @@ class User(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
-    expenses: Mapped[list["Expense"]] = relationship(
+    score_entries: Mapped[list["ScoreEntry"]] = relationship(
         back_populates="user"
     )</code></pre></div>
 <div class="code-panel"><div class="code-caption"><span>EXPENSE MODEL</span><span>Python</span></div><pre><code>from sqlalchemy import ForeignKey
@@ -248,13 +248,13 @@ class Expense(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
 
     user: Mapped["User"] = relationship(
-        back_populates="expenses"
+        back_populates="score_entries"
     )</code></pre></div>
-<p>Now the object graph can be navigated in either direction: <code>user.expenses</code> gives the user's expense collection, and <code>expense.user</code> gives the owning user. <code>back_populates</code> tells SQLAlchemy these two attributes describe the same relationship.</p>
+<p>Now the object graph can be navigated in either direction: <code>user.score_entries</code> gives the user's submitted scores, and <code>score_entry.user</code> gives the player who submitted that score. <code>back_populates</code> tells SQLAlchemy these two attributes describe the same relationship.</p>
 <h3>What relationship() does not do</h3>
 <ul class="clean-list"><li>It does not create the foreign key by itself.</li><li>It does not replace database constraints.</li><li>It does not mean related objects are always loaded immediately.</li><li>It does not decide your API response shape or permission rules.</li></ul>
 <h3>Optional relationships</h3>
-<p>If an expense is allowed to have no category, the foreign key can be nullable and the relationship annotation can express an optional object:</p>
+<p>If a score submission is allowed to be unassigned to a leaderboard during a draft workflow, its foreign key can be nullable and its relationship annotation can express an optional object. In a normal published leaderboard, require the leaderboard:</p>
 <div class="code-panel"><div class="code-caption"><span>OPTIONAL CATEGORY</span><span>Python</span></div><pre><code>category_id: Mapped[int | None] = mapped_column(
     ForeignKey("categories.id"),
     nullable=True
@@ -264,7 +264,7 @@ category: Mapped["Category | None"] = relationship(
     back_populates="expenses"
 )</code></pre></div>
 <p>Match the Python typing, column nullability and business rule. If the database says the value is required, your Python model should not pretend it is optional.</p>
-<div class="think-box"><div><span class="think-tag">CHECK YOUR MODEL</span><h4>In a one-to-many User → Expense relationship, which class contains the foreign key, and which class usually contains the list of expenses?</h4></div><button class="reveal-btn" data-reveal="answer-6" aria-expanded="false">Reveal the answer <span>＋</span></button><div class="reveal-content" id="answer-6" hidden><p>The Expense table contains <code>user_id</code>, because each expense points to one user. The User class has the collection attribute <code>expenses</code>, because one user can be related to many expense objects.</p></div></div>
+<div class="think-box"><div><span class="think-tag">CHECK YOUR MODEL</span><h4>In a one-to-many User → ScoreEntry relationship, which class contains the foreign key, and which class usually contains the list of score entries?</h4></div><button class="reveal-btn" data-reveal="answer-6" aria-expanded="false">Reveal the answer <span>＋</span></button><div class="reveal-content" id="answer-6" hidden><p>The ScoreEntry table contains <code>user_id</code>, because each score submission points to one user. The User class has the collection attribute <code>score_entries</code>, because one user can submit many score objects.</p></div></div>
 <label class="complete-row"><input type="checkbox" data-lesson="6"><span>I can explain the difference between ForeignKey and relationship().</span></label>
 </section>
 
@@ -340,7 +340,7 @@ post_tags = Table(
 <div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">LESSON EIGHT · PRODUCTION DECISIONS</p><h2>Indexes, cascades, deletion and timestamps</h2></div></div>
 <h3>Indexes follow query patterns</h3>
 <p>An index helps the database find rows without scanning every row in a table. But indexes take disk space and add work to inserts, updates and deletes. Do not index every column automatically. Start from the queries your application actually performs.</p>
-<p>If the application frequently asks “show this user's newest expenses”, a composite index on <code>(user_id, created_at)</code> may help. Confirm with real query plans and representative data; index usefulness depends on selectivity, ordering, database behavior and workload.</p>
+<p>If the application frequently asks “show the highest scores for this leaderboard”, a composite index on <code>(leaderboard_id, score)</code> may help. For a player's recent submissions, an index on <code>(user_id, created_at)</code> may also be useful. Confirm with real query plans and representative data; index usefulness depends on selectivity, ordering, database behavior and workload.</p>
 <div class="code-panel"><div class="code-caption"><span>COMPOSITE INDEX</span><span>Python</span></div><pre><code>from sqlalchemy import Index
 
 class Expense(Base):
@@ -410,7 +410,7 @@ class TimestampMixin:
         onupdate=func.now()
     )
 
-class Expense(TimestampMixin, Base):
+class ScoreEntry(TimestampMixin, Base):
     __tablename__ = "expenses"
     id: Mapped[int] = mapped_column(primary_key=True)</code></pre></div>
 <h3>Composite primary keys</h3>
@@ -439,7 +439,7 @@ class Expense(TimestampMixin, Base):
   models/
     __init__.py
     user.py
-    expense.py
+    score_entry.py
     category.py
   schemas/
   routers/
@@ -457,7 +457,7 @@ alembic/
 <p>Do not expose ORM models directly as your public API contract by default. A database model may contain password hashes, internal flags and relationships that should not be returned. Use explicit request and response schemas.</p>
 <h3>Use Alembic for schema changes</h3>
 <p>Once a database has real data, changing model code does not safely change the existing tables. Alembic records schema migrations. The normal workflow is to update model definitions, generate a candidate migration, inspect and edit it, test it against a database, and apply it in a controlled deployment.</p>
-<div class="code-panel"><div class="code-caption"><span>COMMON ALEMBIC WORKFLOW</span><span>Terminal</span></div><pre><code>alembic revision --autogenerate -m "add expense category"
+<div class="code-panel"><div class="code-caption"><span>COMMON ALEMBIC WORKFLOW</span><span>Terminal</span></div><pre><code>alembic revision --autogenerate -m "create leaderboard score entries"
 alembic upgrade head</code></pre></div>
 <p>Autogenerate compares metadata with the current database and proposes operations. It is not a guarantee that the migration is correct. Review generated SQL and handle data migrations, renames, constraints and destructive changes carefully.</p>
 <h3>Test the model design</h3>
@@ -467,19 +467,19 @@ alembic upgrade head</code></pre></div>
 </section>
 
 <section class="project-section" id="project">
-<p class="eyebrow">PUT THE DESIGN PROCESS TO WORK</p><h2>Project · Design an expense tracker schema</h2>
+<p class="eyebrow">PUT THE DESIGN PROCESS TO WORK</p><h2>Project · Design a leaderboard schema</h2>
 <p class="project-intro">You are not being asked to copy a finished set of models. Start from requirements, make the decisions, draw the schema, and then implement it with SQLAlchemy 2.0.</p>
-<div class="project-brief"><span class="project-label">THE PRODUCT</span><h3>A multi-user expense tracker</h3><p>Users can register, create categories, record expenses, edit their own expenses, filter them by date and category, and view monthly spending summaries. Categories may be personal to a user. Each expense must have one owner and may optionally have a category.</p></div>
+<div class="project-brief"><span class="project-label">THE PRODUCT</span><h3>A multi-user leaderboard platform</h3><p>Users can register, create or join leaderboards, submit scores, view the highest-ranking players, and inspect score history. A leaderboard has many score submissions. Each score belongs to one user and one leaderboard. A player may submit multiple attempts, and the app can show either the latest attempt or the player's best score. Leaderboards may have different scoring directions or rules.</p></div>
 <div class="project-tasks">
 <div><span>01</span><section><b>Extract the entities</b><p>Decide which concepts deserve tables. Explain why a monthly summary is stored or calculated.</p></section></div>
-<div><span>02</span><section><b>Design the columns</b><p>Choose each column's type, nullability, default, primary key and any unique rules. Use Decimal-compatible money storage.</p></section></div>
-<div><span>03</span><section><b>Draw the relationships</b><p>Show cardinality and foreign-key placement. Decide whether category deletion should be restricted, set NULL or handled another way.</p></section></div>
-<div><span>04</span><section><b>Add integrity rules</b><p>Enforce positive amounts, unique user email and valid ownership references. Consider whether category names must be unique per user.</p></section></div>
-<div><span>05</span><section><b>Plan query patterns</b><p>List the queries the app will run most often. Propose indexes only where they support those access patterns.</p></section></div>
-<div><span>06</span><section><b>Implement SQLAlchemy 2.0 models</b><p>Use one shared DeclarativeBase, typed Mapped attributes, mapped_column, ForeignKey and back_populates.</p></section></div>
+<div><span>02</span><section><b>Design the columns</b><p>Choose each column's type, nullability, default, primary key and unique rules. Decide whether scores need Integer or BigInteger, and whether equal scores are allowed.</p></section></div>
+<div><span>03</span><section><b>Draw the relationships</b><p>Show cardinality and foreign-key placement. Decide what happens to score history if a leaderboard or player is deleted.</p></section></div>
+<div><span>04</span><section><b>Add integrity rules</b><p>Enforce valid score ranges, unique user email and valid user/leaderboard references. Consider whether leaderboard names must be unique per owner.</p></section></div>
+<div><span>05</span><section><b>Plan query patterns</b><p>List the queries the app will run most often: top scores for a leaderboard, a player's best score, recent attempts, and leaderboard participants. Propose indexes for those access patterns.</p></section></div>
+<div><span>06</span><section><b>Implement SQLAlchemy 2.0 models</b><p>Use one shared DeclarativeBase, typed Mapped attributes, mapped_column, ForeignKey and back_populates to map User, Leaderboard and ScoreEntry.</p></section></div>
 <div><span>07</span><section><b>Write and test a migration</b><p>Create an Alembic migration, review it, apply it to PostgreSQL and test constraints with valid and invalid records.</p></section></div>
 </div>
-<div class="project-deliverable"><b>Acceptance criteria</b><p>Your design is ready when you can explain why every table exists, why every relationship points in that direction, why each important constraint belongs in the database, and how your indexes support real queries. Your code should use modern SQLAlchemy 2.0 typed Declarative mappings—not copied legacy patterns.</p></div>
+<div class="project-deliverable"><b>Acceptance criteria</b><p>Your design is ready when you can explain why User, Leaderboard and ScoreEntry are separate entities, how a score submission connects a player to a leaderboard, how best score and rank are calculated, why constraints belong in the database, and how indexes support ranking queries. Your code should use modern SQLAlchemy 2.0 typed Declarative mappings—not copied legacy patterns.</p></div>
 </section>
 
 <section class="recap-section" id="recap">
