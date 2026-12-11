@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn neural networks by experimenting with artificial neurons, weights, bias, activation functions and connected layers.">
+<meta name="theme-color" content="#0d0f0e">
+<title>Neural Networks | AI &amp; Machine Learning | Roadmap Hub</title>
+<link rel="icon" type="image/svg+xml" href="../../logos/favicon.svg">
+<link rel="stylesheet" href="../../assets/tailwind-hub.css">
+<link rel="stylesheet" href="../../assets/roadmap-hub-theme.css">
+<link rel="stylesheet" href="../../assets/hub-nav.css">
+<link rel="stylesheet" href="../how-ai-works/how-ai-works.css">
+<style>
+.nn-intro{max-width:790px;margin:0 0 1.4rem;color:var(--hub-muted);line-height:1.8}
+.nn-outcomes,.nn-steps,.nn-grid{display:grid;gap:.8rem}
+.nn-outcomes{grid-template-columns:repeat(3,minmax(0,1fr));margin:1.4rem 0 2rem}
+.nn-outcome,.nn-card{border:1px solid var(--hub-border);border-radius:8px;background:var(--hub-surface);padding:1rem}
+.nn-outcome strong,.nn-card strong{display:block;color:var(--hub-text);margin-bottom:.35rem}
+.nn-outcome span,.nn-card p{color:var(--hub-muted);font-size:.86rem;line-height:1.65}
+.nn-content section{scroll-margin-top:6rem}\n.nn-content .ml-next{display:flex;flex-wrap:wrap;gap:.75rem;margin:2rem 0;padding:1rem;border:1px solid var(--hub-border);border-radius:8px;background:var(--hub-surface)}\n.nn-content .ml-next a{color:var(--hub-accent);text-decoration:none}\n.nn-content .nn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nn-content h2{margin-top:3rem}
+.nn-kicker{display:block;margin-bottom:.55rem;color:var(--hub-accent);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.nn-callout{margin:1.1rem 0;border-left:3px solid var(--hub-accent);background:var(--hub-surface);padding:.85rem 1rem;color:#cbd1c5}
+.nn-question{margin:1rem 0;border:1px solid var(--hub-border);border-radius:8px;background:var(--hub-surface);padding:1rem}
+.nn-question summary{color:var(--hub-text);font-weight:650;cursor:pointer}
+.nn-question p{margin:.75rem 0 .1rem}
+.nn-diagram{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55rem;margin:1.2rem 0;padding:1rem;border:1px solid var(--hub-border);border-radius:8px;background:#101310}
+.nn-node{min-width:85px;padding:.7rem .8rem;border:1px solid rgba(198,243,106,.25);border-radius:7px;background:rgba(198,243,106,.06);color:var(--hub-text);font-size:.82rem;text-align:center}
+.nn-arrow{color:var(--hub-accent);font-weight:700}
+.nn-playground{margin:1.3rem 0;padding:1.1rem;border:1px solid rgba(198,243,106,.25);border-radius:9px;background:linear-gradient(135deg,rgba(198,243,106,.045),transparent 65%),var(--hub-surface)}
+.nn-playground h3{margin:.1rem 0 .35rem}
+.nn-playground>p{margin:.3rem 0 1rem;color:var(--hub-muted);font-size:.88rem}
+.nn-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.nn-control{padding:.8rem;border:1px solid var(--hub-border);border-radius:7px;background:#101310}
+.nn-control label{display:flex;justify-content:space-between;gap:.5rem;color:var(--hub-text);font-size:.82rem;font-weight:600}
+.nn-control output{color:var(--hub-accent);font-variant-numeric:tabular-nums}
+.nn-control input{width:100%;margin:.8rem 0 .1rem;accent-color:var(--hub-accent)}
+.nn-result{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.9rem}
+.nn-result>div{padding:.9rem;border:1px solid var(--hub-border);border-radius:7px;background:#0d0f0e}
+.nn-result span{display:block;color:var(--hub-muted);font-size:.75rem}
+.nn-result strong{display:block;margin-top:.25rem;color:var(--hub-accent);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.nn-formula{margin:.8rem 0 0;padding:.75rem;border-radius:6px;background:#090b09;color:#d8dfd1;font-family:ui-monospace,monospace;font-size:.82rem;overflow-wrap:anywhere}
+.nn-quiz{margin:1.2rem 0;padding:1rem;border:1px solid var(--hub-border);border-radius:8px;background:var(--hub-surface)}
+.nn-quiz fieldset{margin:0 0 1rem;padding:0;border:0}
+.nn-quiz legend{margin-bottom:.65rem;color:var(--hub-text);font-weight:650}
+.nn-quiz label{display:block;margin:.4rem 0;padding:.65rem .75rem;border:1px solid var(--hub-border);border-radius:6px;color:var(--hub-muted);cursor:pointer}
+.nn-quiz label:has(input:checked){border-color:var(--hub-accent);color:var(--hub-text)}
+.nn-quiz input{margin-right:.45rem;accent-color:var(--hub-accent)}
+.nn-quiz button,.nn-action{border:1px solid var(--hub-accent);border-radius:6px;background:var(--hub-accent);padding:.6rem .85rem;color:#11150c;font-size:.82rem;font-weight:700;cursor:pointer}
+.nn-feedback{min-height:1.5rem;margin:.65rem 0 0;color:var(--hub-muted);font-size:.86rem}
+.nn-project{margin:1.2rem 0;padding:1.1rem;border:1px solid var(--hub-border);border-radius:8px;background:var(--hub-surface)}
+.nn-project li{margin:.35rem 0}
+.nn-resource-list{display:grid;gap:.65rem;margin:1rem 0}
+.nn-resource{display:block;padding:.85rem 1rem;border:1px solid var(--hub-border);border-radius:7px;background:var(--hub-surface);text-decoration:none}
+.nn-resource strong{display:block;color:var(--hub-text)}
+.nn-resource span{display:block;margin-top:.2rem;color:var(--hub-muted);font-size:.8rem}
+.nn-complete{display:flex;align-items:center;gap:.65rem;margin:1.3rem 0;padding:1rem;border:1px solid var(--hub-border);border-radius:8px;background:var(--hub-surface);color:var(--hub-muted);font-size:.85rem}
+.nn-complete input{width:1.1rem;height:1.1rem;accent-color:var(--hub-accent)}
+.nn-content .nn-summary{margin-top:2.5rem;padding:1.1rem;border:1px solid rgba(198,243,106,.2);border-radius:8px;background:rgba(198,243,106,.045)}
+.nn-summary h2{margin:0 0 .6rem;padding:0;border:0}
+.nn-summary h2:before{display:none}
+@media(max-width:650px){.nn-outcomes,.nn-content .nn-grid{grid-template-columns:1fr}.nn-controls,.nn-result{grid-template-columns:1fr}.nn-playground{padding:.85rem}.nn-diagram{gap:.35rem}.nn-node{min-width:70px;padding:.6rem .45rem;font-size:.75rem}}
+</style>
+</head>
+<body>
+<script src="../../assets/hub-nav.js"></script>
+<a class="skip-link" href="#lesson-content">Skip to module content</a>
+<main id="hn-main" class="lesson-shell">
+<header class="lesson-hero">
+<nav class="lesson-breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Roadmap Hub</a><span>/</span><a href="../index.html">AI &amp; Machine Learning</a><span>/</span><span aria-current="page">Neural Networks</span></nav>
+<p class="lesson-eyebrow">Module 04 · Neural Networks</p>
+<h1 class="lesson-title">How machines learn connected patterns</h1>
+<div class="lesson-meta"><span>Beginner</span><span>10 learning stops</span><span>Estimated study time: 2–3 hours</span><span>Interactive · No setup required</span></div>
+</header>
+<p class="nn-intro">You already know that machine-learning models learn patterns from examples. Now let's open one of those models and look inside. A neural network is made of connected units that pass numbers forward. During training, the network adjusts the strength of those connections so its output becomes more useful. We'll build that understanding from one tiny artificial neuron, then connect many of them.</p>
+<div class="nn-outcomes" aria-label="What you will learn">
+<div class="nn-outcome"><strong>See the parts</strong><span>Inputs, weights, bias, neurons and layers.</span></div>
+<div class="nn-outcome"><strong>Experiment</strong><span>Change numbers and watch a neuron respond.</span></div>
+<div class="nn-outcome"><strong>Explain learning</strong><span>Understand predictions, loss and parameter updates.</span></div>
+</div>
+<div class="lesson-layout">
+<aside class="lesson-toc"><details open><summary>Learning stops</summary><nav aria-label="Module contents">
+<a href="#big-picture">01 · Start with the big picture</a>
+<a href="#artificial-neuron">02 · Meet an artificial neuron</a>
+<a href="#playground">03 · Experiment with a neuron</a>
+<a href="#weights-bias">04 · Weights and bias</a>
+<a href="#activation">05 · Activation functions</a>
+<a href="#layers">06 · Why layers are connected</a>
+<a href="#forward-pass">07 · Follow a prediction</a>
+<a href="#learning">08 · How a network improves</a>
+<a href="#limits">09 · What networks can and cannot do</a>
+<a href="#build">10 · Build and explain a tiny network</a>
+<a href="#check">Knowledge check</a>
+</nav></details></aside>
+<article id="lesson-content" class="lesson-content nn-content">
+<section id="big-picture">
+<span class="nn-kicker">Stop 01 · The big picture</span>
+<h2>First, what problem are we solving?</h2>
+<p>Imagine you want a computer to recognise whether a picture contains a cat. Writing a rule for every possible cat would be difficult. Cats can look different, appear in different lighting and be photographed from many angles.</p>
+<p>Instead, you can show a learning system many examples. It adjusts its internal numbers until it becomes better at producing the right answer. A neural network is one way to build that learning system.</p>
+<p>It is inspired loosely by the idea of connected neurons in a brain, but an artificial neural network is a mathematical and computational system. Its units do not think or understand like people.</p>
+<div class="nn-diagram" aria-label="Simplified neural network flow"><div class="nn-node">Input data<br><small>pixels or numbers</small></div><span class="nn-arrow" aria-hidden="true">→</span><div class="nn-node">Neural network<br><small>connected layers</small></div><span class="nn-arrow" aria-hidden="true">→</span><div class="nn-node">Output<br><small>prediction</small></div></div>
+<details class="nn-question"><summary>Pause and predict: Does a neural network store a hand-written rule for every cat photo?</summary><p>No. It adjusts numerical parameters using examples. Those learned parameters help it respond to new pictures, although it can still make mistakes.</p></details>
+</section>
+<section id="artificial-neuron">
+<span class="nn-kicker">Stop 02 · One small building block</span>
+<h2>Meet an artificial neuron</h2>
+<p>Start with a single artificial neuron. It receives input numbers, gives each input a weight, adds a bias, and sends the result through an activation function.</p>
+<p>Let's use a simple example. Imagine a model estimating how suitable a day is for a picnic. It receives two simplified inputs:</p>
+<ul><li><strong>Sunshine score:</strong> 0 means no sunshine, 1 means lots of sunshine.</li><li><strong>Rain score:</strong> 0 means no rain, 1 means heavy rain.</li></ul>
+<p>The neuron combines those inputs. Sunshine might increase the score, while rain might decrease it. The weights control how strongly each input affects the result.</p>
+<div class="nn-callout"><strong>Important:</strong> These scores and numbers are made-up teaching values, not a real weather model. We are using them to understand the calculation.</div>
+<h3>The calculation has three stages</h3>
+<ol><li>Multiply each input by its weight.</li><li>Add the results and the bias.</li><li>Pass the total through an activation function.</li></ol>
+<div class="nn-diagram"><div class="nn-node">Input × weight</div><span class="nn-arrow">+</span><div class="nn-node">Bias</div><span class="nn-arrow">→</span><div class="nn-node">Activation</div><span class="nn-arrow">→</span><div class="nn-node">Output</div></div>
+</section>
+<section id="playground">
+<span class="nn-kicker">Stop 03 · Your turn</span>
+<h2>Experiment with a neuron</h2>
+<p>Move the sliders. You are changing the inputs, connection strengths and bias. Watch how the neuron's output changes. Try to predict the result before moving a slider.</p>
+<div class="nn-playground">
+<h3>One-neuron playground</h3>
+<p>Picnic suitability demonstration · All values are illustrative.</p>
+<div class="nn-controls">
+<div class="nn-control"><label for="nn-sun">Sunshine input <output id="nn-sun-value">0.8</output></label><input id="nn-sun" type="range" min="0" max="1" step="0.1" value="0.8"></div>
+<div class="nn-control"><label for="nn-rain">Rain input <output id="nn-rain-value">0.6</output></label><input id="nn-rain" type="range" min="0" max="1" step="0.1" value="0.6"></div>
+<div class="nn-control"><label for="nn-sun-weight">Sunshine weight <output id="nn-sun-weight-value">0.8</output></label><input id="nn-sun-weight" type="range" min="-1" max="1" step="0.1" value="0.8"></div>
+<div class="nn-control"><label for="nn-rain-weight">Rain weight <output id="nn-rain-weight-value">-0.9</output></label><input id="nn-rain-weight" type="range" min="-1" max="1" step="0.1" value="-0.9"></div>
+<div class="nn-control"><label for="nn-bias">Bias <output id="nn-bias-value">0.1</output></label><input id="nn-bias" type="range" min="-1" max="1" step="0.1" value="0.1"></div>
+</div>
+<div class="nn-result"><div><span>Weighted sum before activation</span><strong id="nn-sum">0.00</strong></div><div><span>Neuron output (ReLU)</span><strong id="nn-output">0.00</strong></div></div>
+<div class="nn-formula" id="nn-formula" aria-live="polite">sum = (0.8 × 0.8) + (0.6 × -0.9) + 0.1 = 0.18</div>
+<p id="nn-explanation" class="nn-feedback" aria-live="polite">The neuron combines both inputs, then applies ReLU.</p>
+</div>
+<details class="nn-question"><summary>Try this: What happens if you make the rain weight more negative?</summary><p>The rain input has a stronger negative effect on the weighted sum. If the other values stay the same, increasing rain will reduce the neuron's output more strongly.</p></details>
+</section>
+<section id="weights-bias">
+<span class="nn-kicker">Stop 04 · The adjustable numbers</span>
+<h2>Weights and bias: what does the network learn?</h2>
+<p>A <strong>weight</strong> controls how strongly an input influences a neuron. A positive weight pushes the weighted sum upward when its input is positive. A negative weight pushes it downward. A weight close to zero gives that input less influence.</p>
+<p><strong>Bias</strong> is an extra number added to the weighted sum. It lets a neuron shift its response instead of being forced to behave as if the output boundary always starts at zero.</p>
+<div class="nn-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="nn-card"><strong>Weight = importance and direction</strong><p>Think of it as a volume control for one input. The sign tells the direction; the size tells how strong the influence is.</p></div>
+<div class="nn-card"><strong>Bias = adjustable offset</strong><p>Think of it as a starting adjustment added after the inputs have been combined.</p></div>
+</div>
+<p>During training, the learning algorithm adjusts weights and biases. These values are called <strong>parameters</strong>. They are not normally chosen by hand one by one for a useful large network.</p>
+<details class="nn-question"><summary>Check your understanding: If a weight changes from 0.2 to 0.9, what changes?</summary><p>That input has a stronger positive influence on the weighted sum, assuming the input itself stays the same.</p></details>
+</section>
+<section id="activation">
+<span class="nn-kicker">Stop 05 · Add a useful transformation</span>
+<h2>Why does a neuron need an activation function?</h2>
+<p>After calculating the weighted sum, a neuron applies an <strong>activation function</strong>. This transforms the value before passing it onward.</p>
+<p>One important reason is that activation functions allow a network to model non-linear relationships. Without non-linear activations, stacking many ordinary linear layers would still behave like one linear transformation. That would limit the patterns the network could represent.</p>
+<h3>Three activation functions to recognise</h3>
+<ul><li><strong>ReLU:</strong> returns zero for negative inputs and keeps positive inputs. It is commonly used in hidden layers.</li><li><strong>Sigmoid:</strong> maps a value into a range between 0 and 1. It can be useful for a binary-classification output, depending on the model design.</li><li><strong>Tanh:</strong> maps a value into a range between -1 and 1.</li></ul>
+<div class="nn-callout"><strong>In our playground:</strong> ReLU means Rectified Linear Unit. If the weighted sum is negative, the output becomes 0. If it is positive, the output stays the same.</div>
+<details class="nn-question"><summary>Predict: If the weighted sum is -2, what does ReLU output?</summary><p>Zero. ReLU replaces negative values with zero.</p></details>
+</section>
+<section id="layers">
+<span class="nn-kicker">Stop 06 · Connect many neurons</span>
+<h2>From one neuron to layers</h2>
+<p>A neural network connects many neurons. They are commonly organised into layers:</p>
+<ul><li><strong>Input layer:</strong> receives the features or numbers describing the example.</li><li><strong>Hidden layers:</strong> transform information using weights, biases and activation functions.</li><li><strong>Output layer:</strong> produces the final values used for a prediction.</li></ul>
+<div class="nn-diagram" aria-label="Network with input, hidden and output layers"><div class="nn-node">Input layer<br><small>2 features</small></div><span class="nn-arrow">→</span><div class="nn-node">Hidden layer<br><small>learned patterns</small></div><span class="nn-arrow">→</span><div class="nn-node">Output layer<br><small>prediction</small></div></div>
+<p>In a real network, each neuron in one layer may connect to several neurons in the next layer. Each connection has its own weight. The network can learn combinations of features that are more useful than looking at each input separately.</p>
+<h3>Why call them hidden layers?</h3>
+<p>They sit between the input and output. Their values are internal steps in the model's computation; they are not usually the final answer shown to a user.</p>
+<p>A network with multiple layers can build increasingly complex representations. This is the basic idea behind deep learning, which we will explore in the next module.</p>
+<details class="nn-question"><summary>Think: If a network has 1 input layer, 3 hidden layers and 1 output layer, how many hidden layers does it have?</summary><p>Three. The input and output layers are not counted as hidden layers.</p></details>
+</section>
+<section id="forward-pass">
+<span class="nn-kicker">Stop 07 · Make a prediction</span>
+<h2>Follow one prediction through a network</h2>
+<p>When a trained network receives an example and calculates its output, that calculation is called a <strong>forward pass</strong> (or forward propagation).</p>
+<ol><li>The input features enter the input layer.</li><li>Each neuron calculates a weighted sum and applies its activation function.</li><li>Those outputs become inputs for the next layer.</li><li>The process continues until the output layer produces a prediction.</li></ol>
+<p>For an image classifier, the final output might be scores for “cat”, “dog” and “bird”. The application can interpret those scores and choose a predicted category.</p>
+<div class="nn-callout"><strong>Remember the direction:</strong> A forward pass moves from input towards output. It is how the network makes a prediction; it is not the process that updates its weights.</div>
+</section>
+<section id="learning">
+<span class="nn-kicker">Stop 08 · How it gets better</span>
+<h2>How does a neural network learn?</h2>
+<p>A network begins with parameter values that may produce poor predictions. Training gives it examples and adjusts those parameters to reduce a measure of error.</p>
+<div class="nn-diagram"><div class="nn-node">Input example</div><span class="nn-arrow">→</span><div class="nn-node">Forward pass</div><span class="nn-arrow">→</span><div class="nn-node">Prediction</div><span class="nn-arrow">→</span><div class="nn-node">Compare with target</div></div>
+<p>The difference between a prediction and the desired target is measured by a <strong>loss function</strong>. Loss turns model performance on an example or batch into a number that the training process can try to reduce.</p>
+<p>An optimisation method such as <strong>gradient descent</strong> uses information about how the loss changes when parameters change. It adjusts weights and biases in a direction expected to reduce the loss. <strong>Backpropagation</strong> is the method used to calculate gradients through the network, working backwards from the output.</p>
+<p>Training repeats this process across many examples. It does not guarantee that every prediction becomes correct. The goal is to learn parameters that work well on new examples, not simply memorise the training set.</p>
+<details class="nn-question"><summary>Put it together: Which comes first, a prediction or the comparison with the correct target?</summary><p>The network first makes a prediction in the forward pass. Then the loss function compares that prediction with the target.</p></details>
+</section>
+<section id="limits">
+<span class="nn-kicker">Stop 09 · Think like an engineer</span>
+<h2>What neural networks can and cannot do</h2>
+<p>Neural networks are useful when patterns are complex, especially in images, audio, language and large collections of data. But they are not automatically the best tool for every problem.</p>
+<div class="nn-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="nn-card"><strong>Useful when…</strong><p>There are many examples, complex patterns and enough computing resources to train and run the model.</p></div>
+<div class="nn-card"><strong>Be careful when…</strong><p>Data is limited, results must be easy to explain, mistakes are costly or a simpler method already works well.</p></div>
+</div>
+<p>A neural network can learn patterns that do not generalise. It can be affected by poor-quality or unrepresentative data, and its predictions can be confidently wrong. Engineers evaluate it on unseen data, monitor its behaviour and consider the impact of mistakes.</p>
+<details class="nn-question"><summary>Engineering choice: Should you always use a neural network for a small spreadsheet with 200 rows?</summary><p>No. A simpler method may be easier to train, evaluate and explain. Choose a model based on the problem and evidence, not because it sounds advanced.</p></details>
+</section>
+<section id="build">
+<span class="nn-kicker">Stop 10 · Make the ideas your own</span>
+<h2>Build and explain a tiny neural network</h2>
+<p>Before writing code, sketch a network for a simple task: predict whether a student is likely to pass based on two made-up input features, such as practice completion and attendance. This is a learning exercise, not a real student assessment tool.</p>
+<div class="nn-project">
+<strong>Your mini design challenge</strong>
+<ol><li>Choose two numerical inputs and explain what each one represents.</li><li>Draw an input layer, one hidden layer with two neurons, and one output layer.</li><li>Label at least three connections with example weights.</li><li>Explain what the bias does in one of your neurons.</li><li>Describe what the forward pass does.</li><li>Explain how a loss function and parameter updates help the model learn.</li></ol>
+<p><strong>Acceptance check:</strong> You should be able to explain every arrow and number in your drawing. If a weight, bias or layer is just a word you memorised, revisit the earlier stops and experiment again.</p>
+</div>
+<h3>Learn from a visual explanation</h3>
+<div class="nn-resource-list">
+<a class="nn-resource" href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank" rel="noopener noreferrer"><strong>But what is a neural network? — 3Blue1Brown</strong><span>Watch the visual explanation of neurons, layers and network computation.</span></a>
+<a class="nn-resource" href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener noreferrer"><strong>3Blue1Brown · Neural Networks</strong><span>Visual lessons that build intuition for how networks work.</span></a>
+<a class="nn-resource" href="https://developers.google.com/machine-learning/crash-course/neural-networks" target="_blank" rel="noopener noreferrer"><strong>Google · Neural Networks</strong><span>Continue with a structured technical explanation and examples.</span></a>
+</div>
+</section>
+<section id="check">
+<span class="nn-kicker">Check what you understand</span>
+<h2>Knowledge check</h2>
+<p>Answer these questions before revealing the explanations. Focus on why the answer is correct.</p>
+<form class="nn-quiz" id="nn-quiz">
+<fieldset><legend>1. What does a weight control in an artificial neuron?</legend>
+<label><input type="radio" name="q1" value="a"> The number of layers in the network</label>
+<label><input type="radio" name="q1" value="b"> How strongly an input influences the weighted sum</label>
+<label><input type="radio" name="q1" value="c"> The amount of training data</label></fieldset>
+<fieldset><legend>2. What is the role of a bias?</legend>
+<label><input type="radio" name="q2" value="a"> It adds an adjustable offset to the weighted sum</label>
+<label><input type="radio" name="q2" value="b"> It stores the correct answer for every input</label>
+<label><input type="radio" name="q2" value="c"> It converts images into pixels</label></fieldset>
+<fieldset><legend>3. What does an activation function help a network do?</legend>
+<label><input type="radio" name="q3" value="a"> Remove the need for data</label>
+<label><input type="radio" name="q3" value="b"> Guarantee every prediction is correct</label>
+<label><input type="radio" name="q3" value="c"> Introduce non-linear transformations</label></fieldset>
+<fieldset><legend>4. What happens during a forward pass?</legend>
+<label><input type="radio" name="q4" value="a"> The network moves from inputs through layers to produce an output</label>
+<label><input type="radio" name="q4" value="b"> The network deletes its weights</label>
+<label><input type="radio" name="q4" value="c"> The model compares itself with a human brain</label></fieldset>
+<fieldset><legend>5. What is backpropagation used for during training?</legend>
+<label><input type="radio" name="q5" value="a"> Collecting new training examples</label>
+<label><input type="radio" name="q5" value="b"> Calculating gradients used to update parameters</label>
+<label><input type="radio" name="q5" value="c"> Choosing the name of the output layer</label></fieldset>
+<button type="submit">Check my answers</button>
+<p class="nn-feedback" id="nn-quiz-feedback" role="status" aria-live="polite"></p>
+</form>
+<div class="nn-summary"><h2>What you should now be able to explain</h2><ul><li>A neuron combines inputs using weights and a bias, then applies an activation function.</li><li>Neural networks connect neurons into input, hidden and output layers.</li><li>A forward pass carries information through the network to make a prediction.</li><li>Training uses a loss function, gradients and parameter updates to improve the model.</li><li>Neural networks are powerful tools, but they still need evaluation and good engineering judgement.</li></ul></div>
+<label class="nn-complete"><input type="checkbox" id="nn-complete"> I've completed this module and can explain the mini network in my own words.</label>
+<div class="ml-next"><div><strong>Ready for the next step?</strong><p>Deep Learning builds on neural networks and explores deeper architectures, training techniques and practical model development.</p><a href="../index.html">Return to the AI &amp; Machine Learning library →</a></div></div>
+</section>
+</article>
+</div>
+</main>
+<footer class="mx-auto max-w-6xl px-4 pb-10"><nav class="editorial-footer" aria-label="Related navigation"><div class="editorial-footer__item"><span class="editorial-footer__label">Go back</span><a class="editorial-footer__link" href="../index.html">← AI &amp; Machine Learning</a></div><div class="editorial-footer__item"><span class="editorial-footer__label">Explore more</span><a class="editorial-footer__link" href="../../architecture/index.html">Architecture Library ↗</a></div></nav></footer>
+<script>
+(function(){
+  "use strict";
+  var ids=["nn-sun","nn-rain","nn-sun-weight","nn-rain-weight","nn-bias"];
+  var names=["sun","rain","sun-weight","rain-weight","bias"];
+  var els=ids.map(function(id){return document.getElementById(id);});
+  function updateNeuron(){
+    var v=els.map(function(el){return Number(el.value);});
+    els.forEach(function(el,i){document.getElementById(ids[i]+"-value").textContent=v[i].toFixed(1);});
+    var sum=v[0]*v[2]+v[1]*v[3]+v[4];
+    var output=Math.max(0,sum);
+    document.getElementById("nn-sum").textContent=sum.toFixed(2);
+    document.getElementById("nn-output").textContent=output.toFixed(2);
+    document.getElementById("nn-formula").textContent="sum = ("+v[0].toFixed(1)+" × "+v[2].toFixed(1)+") + ("+v[1].toFixed(1)+" × "+v[3].toFixed(1)+") + "+v[4].toFixed(1)+" = "+sum.toFixed(2);
+    document.getElementById("nn-explanation").textContent=sum<0?"The weighted sum is negative, so ReLU changes the output to zero.":sum===0?"The weighted sum is zero, so the ReLU output is also zero.":"The weighted sum is positive, so ReLU lets this value pass through unchanged.";
+  }
+  els.forEach(function(el){el.addEventListener("input",updateNeuron);});
+  updateNeuron();
+  var quiz=document.getElementById("nn-quiz");
+  quiz.addEventListener("submit",function(event){
+    event.preventDefault();
+    var answers={q1:"b",q2:"a",q3:"c",q4:"a",q5:"b"};
+    var score=0,missing=0;
+    Object.keys(answers).forEach(function(key){
+      var selected=quiz.querySelector('input[name="'+key+'"]:checked');
+      if(!selected){missing++;}else if(selected.value===answers[key]){score++;}
+    });
+    var feedback=document.getElementById("nn-quiz-feedback");
+    if(missing){feedback.textContent="Answer all five questions first. You have "+missing+" unanswered.";}
+    else{feedback.textContent="You got "+score+" out of 5 correct. "+(score===5?"Excellent — you understand the core ideas.":score>=3?"Good progress. Review the explanations for any ideas you missed.":"Revisit the neuron playground and the learning section, then try again.");}
+  });
+  var completed=document.getElementById("nn-complete");
+  var key="roadmap-hub-ai-neural-networks-complete";
+  try{completed.checked=localStorage.getItem(key)==="true";completed.addEventListener("change",function(){localStorage.setItem(key,String(completed.checked));});}catch(error){}
+})();
+</script>
+</body>
+</html>
