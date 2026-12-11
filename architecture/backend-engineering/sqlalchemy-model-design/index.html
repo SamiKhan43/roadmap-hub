@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn to design production-minded SQLAlchemy 2.0 ORM models, from relational thinking and columns to relationships, constraints, advanced mappings and migrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/loading.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<script src="../../../assets/loading.js"></script>
+<link rel="icon" type="image/svg+xml" href="../../../logos/favicon.svg">
+<link rel="stylesheet" href="../../architecture.css">
+<link rel="stylesheet" href="../backend-fundamentals/phase1.css">
+<link rel="stylesheet" href="../../../assets/hub-nav.css">
+<title>SQLAlchemy 2.0 ORM &amp; Model Design | Roadmap Hub</title>
+<style>
+.model-map{display:grid;grid-template-columns:1fr auto 1fr;gap:.7rem;align-items:center;margin:1.2rem 0;padding:1rem;border:1px solid var(--learn-line);border-radius:5px;background:#ffffff03}
+.model-box{padding:.8rem;border:1px solid #465342;border-radius:4px;background:#111612}.model-box b{display:block;color:var(--learn-accent);font-size:.78rem}.model-box code{display:block;color:#b9c6b2;font-size:.7rem;margin-top:.4rem;white-space:normal}.model-link{color:#a9bf8e;text-align:center;font-size:.68rem}
+.data-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.76rem}.data-table th,.data-table td{padding:.65rem;text-align:left;border:1px solid var(--learn-line)}.data-table th{color:var(--learn-accent);background:#c6f36a09}.data-table td{color:#c2ccbe}
+.code-panel pre{tab-size:4}
+.lesson-section code,.callout code,.think-box code{color:#d9e9c8;background:#20291f;padding:.1rem .25rem;border-radius:3px}
+.warning-callout{border-left-color:#d8b66b;background:#d8b66b0b}
+.schema-list{display:grid;gap:.55rem;margin:1rem 0}.schema-list>div{padding:.75rem;border:1px solid var(--learn-line);border-radius:4px}.schema-list b{font-size:.8rem}.schema-list p{margin:.2rem 0 0;color:var(--learn-muted);font-size:.77rem;line-height:1.65}
+@media(max-width:720px){.model-map{grid-template-columns:1fr}.model-link{padding:.2rem}}
+</style>
+</head>
+<body>
+<script src="../../../assets/hub-nav.js"></script>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="docs-header"><div class="docs-header-inner">
+<a class="docs-brand" href="../../../index.html" aria-label="Roadmap Hub home"><img src="../../../logos/mascot-dark.svg" alt="Roadmap Hub"></a>
+<div class="docs-breadcrumb"><a href="../../index.html">Architecture</a><span>/</span><a href="../index.html">Backend Engineering</a><span>/</span><span aria-current="page">SQLAlchemy Model Design</span></div>
+</div></header>
+<div class="learn-layout">
+<aside class="learn-sidebar">
+<div class="sidebar-label">YOUR JOURNEY</div>
+<a class="side-link active" href="#start">Start here</a>
+<a class="side-link" href="#lesson-1">01 · Think in data</a>
+<a class="side-link" href="#lesson-2">02 · Relational design</a>
+<a class="side-link" href="#lesson-3">03 · SQLAlchemy 2.0 mapping</a>
+<a class="side-link" href="#lesson-4">04 · Columns and types</a>
+<a class="side-link" href="#lesson-5">05 · Keys and constraints</a>
+<a class="side-link" href="#lesson-6">06 · Relationships</a>
+<a class="side-link" href="#lesson-7">07 · Relationship patterns</a>
+<a class="side-link" href="#lesson-8">08 · Production design</a>
+<a class="side-link" href="#lesson-9">09 · Advanced mappings</a>
+<a class="side-link" href="#lesson-10">10 · Migrations and testing</a>
+<a class="side-link" href="#project">Build a real schema</a>
+<a class="side-link" href="#recap">Knowledge check</a>
+<div class="sidebar-progress"><span>YOUR PROGRESS</span><strong id="progress-count">0 / 10 lessons</strong><div class="progress-track"><i id="progress-fill"></i></div></div>
+</aside>
+
+<main id="main-content" class="learn-main">
+<section class="learn-hero" id="start">
+<p class="eyebrow">BACKEND ENGINEERING · DATABASES · SQLALCHEMY 2.0</p>
+<h1>Design models.<br><em>Design the data.</em></h1>
+<p class="hero-lede">A good ORM model is not just a Python class with a few columns. It is the Python representation of a carefully designed relational schema. Learn to move from application requirements to tables, constraints and relationships—and then express that design with modern SQLAlchemy 2.0.</p>
+<div class="hero-meta"><span>10 guided lessons</span><span>·</span><span>1 application schema project</span><span>·</span><span>Beginner → advanced</span></div>
+<div class="hero-question"><span class="question-mark">?</span><div><b>Start with a design question</b><p>You're building an expense tracker. A user can create many expenses, assign each expense to a category, and edit or delete their own records. What should the database look like before you write a single Python class?</p></div></div>
+<div class="callout"><b>Version rule</b><p>This module teaches SQLAlchemy's 2.0-style typed Declarative ORM: <code>DeclarativeBase</code>, <code>Mapped</code>, <code>mapped_column()</code>, <code>relationship()</code> and modern <code>select()</code> patterns. Examples target SQLAlchemy 2.0.x and PostgreSQL unless stated otherwise.</p></div>
+</section>
+
+<section class="lesson-section" id="lesson-1">
+<div class="lesson-heading"><span class="lesson-number">01</span><div><p class="eyebrow">LESSON ONE · THINK BEFORE YOU MAP</p><h2>A model starts with a real-world concept</h2></div></div>
+<p class="story-lead">Imagine a user tells you: “I want to track my spending.” It is tempting to open a Python file and start writing <code>class Expense</code>. But the class name is not the design. First, discover what the application needs to remember and what rules must always remain true.</p>
+<p>A database model represents a concept the application needs to store. An entity is a thing with its own identity and lifecycle. In an expense tracker, users, expenses and categories are likely entities. A monthly summary is probably calculated from expenses, not necessarily stored as a separate entity.</p>
+<div class="concept-grid">
+<div class="concept-card"><span class="mini-label">ENTITY</span><h3>Expense</h3><p>A record with its own identity: amount, title, date, owner and category.</p></div>
+<div class="concept-card"><span class="mini-label">ATTRIBUTE</span><h3>Amount</h3><p>A fact about an expense. It becomes a column with an appropriate type and rules.</p></div>
+<div class="concept-card"><span class="mini-label">RELATIONSHIP</span><h3>Owner</h3><p>An expense belongs to a user. That connection must be represented in the schema.</p></div>
+<div class="concept-card"><span class="mini-label">BUSINESS RULE</span><h3>Positive amount</h3><p>The application may require an expense amount greater than zero. Decide where to enforce it.</p></div>
+</div>
+<h3>Turn a feature description into questions</h3>
+<div class="schema-list">
+<div><b>Identity</b><p>What makes one record distinguishable from every other record?</p></div>
+<div><b>Ownership</b><p>Who owns this record? Can it exist without its owner?</p></div>
+<div><b>Lifecycle</b><p>Can it be edited, archived or deleted? What happens to related records?</p></div>
+<div><b>Integrity</b><p>Which values are required, unique, positive or restricted to a known set?</p></div>
+<div><b>Access patterns</b><p>Will the app often search by user, date, status or category?</p></div>
+</div>
+<div class="callout"><b>Design principle</b><p>Do not create a table for every noun in a product description. Create tables for data that needs an identity, independent storage, relationships or a meaningful lifecycle. Some values are columns; some are calculated; some belong in separate tables.</p></div>
+<div class="think-box"><div><span class="think-tag">DESIGN DECISION</span><h4>Your app displays a user's total spending this month. Should you immediately create a MonthlyTotal table?</h4></div><button class="reveal-btn" data-reveal="answer-1" aria-expanded="false">Reveal the reasoning <span>＋</span></button><div class="reveal-content" id="answer-1" hidden><p>Not automatically. If the total can be calculated from expense rows, it may be better to calculate it with a query. Storing a second copy introduces a consistency problem: every expense creation, edit and deletion must also update the summary. Store derived values only when there is a clear performance or product reason and a strategy to keep them correct.</p></div></div>
+<label class="complete-row"><input type="checkbox" data-lesson="1"><span>I can turn a feature description into entities, attributes, relationships and rules.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-2">
+<div class="lesson-heading"><span class="lesson-number">02</span><div><p class="eyebrow">LESSON TWO · RELATIONAL THINKING</p><h2>Design the tables before the ORM classes</h2></div></div>
+<p class="story-lead">SQLAlchemy does not remove the need to understand relational databases. It maps Python objects to relational structures. If the table design is confused, a beautifully written ORM class will still represent a confused database.</p>
+<p>Start with a simple relational design. Each table stores one kind of thing. Each row is one record. Each column stores one attribute. A primary key identifies a row, and a foreign key connects a row to another table.</p>
+<div class="model-map" aria-label="One user can own many expenses">
+<div class="model-box"><b>users</b><code>id · email · password_hash</code></div><div class="model-link">1 ──────── many<br>users.id = expenses.user_id</div><div class="model-box"><b>expenses</b><code>id · title · amount · user_id</code></div>
+</div>
+<h3>One table, one main responsibility</h3>
+<p>If you put user email, username and password into every expense row, you repeat the same user information many times. If the user changes their email, many rows must be updated. Repetition creates update anomalies and inconsistent data.</p>
+<p>Normalization is the process of organizing data to reduce unnecessary duplication and dependency problems. You do not need to memorize every normal form before designing a small app, but you should understand the practical idea: store a fact in one appropriate place, then reference it where needed.</p>
+<table class="data-table"><thead><tr><th>Design smell</th><th>Why it hurts</th><th>Better direction</th></tr></thead><tbody>
+<tr><td>Comma-separated category IDs</td><td>Hard to validate, join and index correctly.</td><td>Use a foreign key or a junction table.</td></tr>
+<tr><td>Repeated user email on every expense</td><td>Copies can become inconsistent.</td><td>Store user details in users; reference user ID.</td></tr>
+<tr><td>One column per possible item</td><td>Schema changes whenever the list grows.</td><td>Represent repeating items as rows in another table.</td></tr>
+<tr><td>One giant table for unrelated concepts</td><td>Null-heavy rows and unclear ownership.</td><td>Separate entities with clear relationships.</td></tr>
+</tbody></table>
+<h3>Choose cardinality before writing relationships</h3>
+<ul class="clean-list"><li><b>One-to-one:</b> one user has one profile record, and each profile belongs to one user.</li><li><b>One-to-many:</b> one user owns many expenses; each expense has one owner.</li><li><b>Many-to-many:</b> one post can have many tags, and one tag can belong to many posts.</li></ul>
+<div class="think-box"><div><span class="think-tag">SCHEMA THINKING</span><h4>A product can have many tags, and a tag can describe many products. Why is a single product_id column inside tags not enough?</h4></div><button class="reveal-btn" data-reveal="answer-2" aria-expanded="false">Reveal the reasoning <span>＋</span></button><div class="reveal-content" id="answer-2" hidden><p>One tag can be attached to multiple products, so one product_id cannot represent all its connections. A junction table such as product_tags stores one row per product/tag pair. This turns a many-to-many relationship into two one-to-many relationships.</p></div></div>
+<label class="complete-row"><input type="checkbox" data-lesson="2"><span>I can sketch tables, keys and relationship cardinality without SQLAlchemy.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-3">
+<div class="lesson-heading"><span class="lesson-number">03</span><div><p class="eyebrow">LESSON THREE · MODERN DECLARATIVE MAPPING</p><h2>How SQLAlchemy 2.0 turns classes into tables</h2></div></div>
+<p class="story-lead">Now that the relational design makes sense, SQLAlchemy can express it. A mapped class connects a Python class to a database table. Its mapped attributes describe columns and relationships. The Declarative system collects this information into table metadata and ORM mapping configuration.</p>
+<p>The modern typed pattern begins with <code>DeclarativeBase</code>. Every model inherits from your shared base class. Use <code>Mapped[Type]</code> to annotate mapped attributes and <code>mapped_column()</code> to configure a column.</p>
+<div class="code-panel"><div class="code-caption"><span>MODERN SQLALCHEMY 2.0 · base.py</span><span>Python</span></div><pre><code>from sqlalchemy.orm import DeclarativeBase
+
+class Base(DeclarativeBase):
+    pass</code></pre></div>
+<p>Now define a first model. SQLAlchemy can infer common SQL types from Python annotations: <code>int</code> maps to an integer type, <code>str</code> to a string type, and <code>datetime</code> to a datetime type. Explicit types are useful when you need a specific length, precision or database type.</p>
+<div class="code-panel"><div class="code-caption"><span>USER MODEL · models/user.py</span><span>Python</span></div><pre><code>from sqlalchemy import String
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.database.base import Base
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(
+        String(255),
+        unique=True,
+        index=True
+    )
+    password_hash: Mapped[str] = mapped_column(String(255))</code></pre></div>
+<p><code>__tablename__</code> gives the database table its name. <code>Mapped[int]</code> says this is an ORM-mapped attribute with an integer Python value. <code>mapped_column()</code> configures the actual database column. <code>primary_key=True</code> marks the identifier column as the primary key.</p>
+<h3>What SQLAlchemy builds for you</h3>
+<div class="concept-grid">
+<div class="concept-card"><span class="mini-label">PYTHON SIDE</span><h3>User class</h3><p>You create objects, read attributes and connect objects through relationships.</p></div>
+<div class="concept-card"><span class="mini-label">DATABASE SIDE</span><h3>users table</h3><p>SQLAlchemy builds Table metadata describing columns, types, keys and constraints.</p></div>
+</div>
+<div class="callout warning-callout"><b>Important distinction</b><p>Defining a model class does not automatically create or update a production database table. Models describe schema metadata. Schema changes should be managed with migrations, normally Alembic. <code>Base.metadata.create_all()</code> is useful for simple experiments and tests, not as a production migration strategy.</p></div>
+<h3>Modern style versus older examples</h3>
+<table class="data-table"><thead><tr><th>Prefer in new 2.0 code</th><th>Older style you may encounter</th></tr></thead><tbody>
+<tr><td><code>class Base(DeclarativeBase)</code></td><td><code>declarative_base()</code></td></tr>
+<tr><td><code>Mapped[int]</code></td><td>Unannotated mapped attributes</td></tr>
+<tr><td><code>mapped_column()</code></td><td><code>Column()</code> inside Declarative classes</td></tr>
+<tr><td><code>select(User)</code> with Session</td><td><code>session.query(User)</code></td></tr>
+</tbody></table>
+<p>The older APIs may still appear in existing code and some remain supported, but this course uses the modern typed Declarative approach for new ORM mappings.</p>
+<label class="complete-row"><input type="checkbox" data-lesson="3"><span>I understand Base, Mapped, mapped_column and the class-to-table mapping.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-4">
+<div class="lesson-heading"><span class="lesson-number">04</span><div><p class="eyebrow">LESSON FOUR · COLUMN DESIGN</p><h2>Choose types, nullability and defaults deliberately</h2></div></div>
+<p class="story-lead">A column's type is part of your data contract. Choosing a type is not just about what Python value you happen to have today. It is about what values the database should store accurately and what operations you need to perform on them.</p>
+<h3>Common types you will use</h3>
+<table class="data-table"><thead><tr><th>SQLAlchemy type</th><th>Typical use</th><th>Design note</th></tr></thead><tbody>
+<tr><td><code>Integer</code>, <code>BigInteger</code></td><td>IDs, counts</td><td>Use BigInteger when the expected range requires it.</td></tr>
+<tr><td><code>String(n)</code></td><td>Email, name, status code</td><td>Choose a sensible maximum length.</td></tr>
+<tr><td><code>Text</code></td><td>Long descriptions, content</td><td>For text without a small fixed limit.</td></tr>
+<tr><td><code>Boolean</code></td><td>is_active, is_verified</td><td>Use for true/false facts.</td></tr>
+<tr><td><code>Date</code>, <code>DateTime</code></td><td>Calendar date, timestamp</td><td>Decide timezone behavior consistently.</td></tr>
+<tr><td><code>Numeric(precision, scale)</code></td><td>Money and exact decimals</td><td>Avoid float for money calculations.</td></tr>
+<tr><td><code>JSON</code></td><td>Flexible structured metadata</td><td>Do not use it to avoid designing relational data.</td></tr>
+<tr><td><code>Enum</code></td><td>Small controlled set of values</td><td>Plan how values evolve and are migrated.</td></tr>
+</tbody></table>
+<h3>Money: why Numeric instead of Float?</h3>
+<p>Binary floating-point cannot represent every decimal fraction exactly. For amounts that must be exact, use <code>Numeric</code> and Python's <code>Decimal</code>. Decide the precision and scale based on the currency and business rules.</p>
+<div class="code-panel"><div class="code-caption"><span>EXACT DECIMAL AMOUNT</span><span>Python</span></div><pre><code>from decimal import Decimal
+
+from sqlalchemy import Numeric
+from sqlalchemy.orm import Mapped, mapped_column
+
+amount: Mapped[Decimal] = mapped_column(
+    Numeric(12, 2)
+)</code></pre></div>
+<h3>Nullable versus required</h3>
+<p>In typed Declarative mappings, <code>Mapped[str]</code> normally implies a non-nullable column, while <code>Mapped[str | None]</code> normally implies nullable. You can also state <code>nullable=False</code> or <code>nullable=True</code> explicitly when it improves clarity.</p>
+<div class="code-panel"><div class="code-caption"><span>REQUIRED AND OPTIONAL DATA</span><span>Python</span></div><pre><code>name: Mapped[str] = mapped_column(String(100))
+description: Mapped[str | None] = mapped_column(
+    Text,
+    nullable=True
+)</code></pre></div>
+<h3>Defaults are not all the same</h3>
+<div class="schema-list">
+<div><b>Python-side default: <code>default=</code></b><p>SQLAlchemy applies the default when it constructs an INSERT and no value was supplied.</p></div>
+<div><b>Database-side default: <code>server_default=</code></b><p>The database supplies the value when an INSERT omits the column. This also protects writes made outside your ORM application.</p></div>
+<div><b>Generated value: <code>Identity</code> or database expression</b><p>The database generates values according to its own rules, such as an identity primary key or timestamp expression.</p></div>
+</div>
+<div class="callout"><b>Think about the source of truth</b><p>If every client writing to the database must receive the same default, a database-side default may be appropriate. If a value is an application-level convenience, a Python default may be enough. Defaults do not replace validation or constraints.</p></div>
+<label class="complete-row"><input type="checkbox" data-lesson="4"><span>I can choose appropriate types, nullability and default behavior.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-5">
+<div class="lesson-heading"><span class="lesson-number">05</span><div><p class="eyebrow">LESSON FIVE · DATABASE INTEGRITY</p><h2>Primary keys, foreign keys and constraints</h2></div></div>
+<p class="story-lead">A backend request can contain a bug. A script can bypass your API. Two requests can arrive at the same time. Important data rules should not depend only on every Python function behaving perfectly. The database should enforce the rules it can enforce.</p>
+<h3>Primary keys identify records</h3>
+<p>A primary key uniquely identifies each row. A common choice is an integer or UUID identifier. Choose based on your system's needs; neither is automatically best for every application. A primary key should be stable and should not represent a changeable business attribute such as an email address.</p>
+<h3>Foreign keys protect references</h3>
+<p>If every expense must belong to an existing user, the database should enforce that relationship. The foreign key belongs on the many-side: <code>expenses.user_id</code> references <code>users.id</code>.</p>
+<div class="code-panel"><div class="code-caption"><span>FOREIGN KEY</span><span>Python</span></div><pre><code>from sqlalchemy import ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column
+
+user_id: Mapped[int] = mapped_column(
+    ForeignKey("users.id"),
+    nullable=False
+)</code></pre></div>
+<h3>Constraints express rules at the database level</h3>
+<div class="schema-list">
+<div><b><code>unique=True</code> / <code>UniqueConstraint</code></b><p>Prevents duplicate values or duplicate combinations, such as one membership per user and organization.</p></div>
+<div><b><code>CheckConstraint</code></b><p>Enforces a database-checkable condition, such as amount greater than zero.</p></div>
+<div><b><code>ForeignKey</code></b><p>Ensures a referenced parent row exists, subject to the configured delete/update behavior.</p></div>
+<div><b><code>nullable=False</code></b><p>Prevents a required column from being NULL.</p></div>
+<div><b><code>Index</code></b></div><p>Creates a structure that can speed up selected lookup and ordering patterns, with storage and write costs.</p></div>
+<div class="code-panel"><div class="code-caption"><span>TABLE-LEVEL CONSTRAINTS</span><span>Python</span></div><pre><code>from sqlalchemy import CheckConstraint, UniqueConstraint
+
+class Expense(Base):
+    __tablename__ = "expenses"
+    __table_args__ = (
+        CheckConstraint("amount > 0", name="ck_expenses_amount_positive"),
+        UniqueConstraint("user_id", "external_ref", name="uq_expenses_user_external_ref"),
+    )
+
+    # mapped columns are defined here</code></pre></div>
+<p>Use a table-level constraint when a rule involves multiple columns or deserves an explicit name. Naming constraints consistently makes migrations and database error diagnosis easier.</p>
+<div class="callout warning-callout"><b>Validation is not the same as integrity</b><p>Validate input in your API to return helpful messages. Also enforce durable invariants in the database where possible. API validation improves the user experience; database constraints protect the stored data from every write path.</p></div>
+<div class="think-box"><div><span class="think-tag">DESIGN DECISION</span><h4>Two requests try to register the same email at nearly the same time. Is checking “email not found” in Python enough?</h4></div><button class="reveal-btn" data-reveal="answer-5" aria-expanded="false">Reveal the reasoning <span>＋</span></button><div class="reveal-content" id="answer-5" hidden><p>No. Both requests can check before either inserts. A database unique constraint is the final protection against duplicates. Your application should catch the resulting integrity error and translate it into a useful response.</p></div></div>
+<label class="complete-row"><input type="checkbox" data-lesson="5"><span>I know when to use primary keys, foreign keys, unique and check constraints.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-6">
+<div class="lesson-heading"><span class="lesson-number">06</span><div><p class="eyebrow">LESSON SIX · CONNECT PYTHON OBJECTS</p><h2>Understand relationship() and back_populates</h2></div></div>
+<p class="story-lead">A foreign key is a database-level link. A SQLAlchemy relationship is an ORM-level connection that lets you navigate between Python objects. They work together, but they are not the same thing.</p>
+<p>For a one-to-many relationship, the foreign key is stored on the many-side. The ORM relationship is normally declared on both classes using <code>relationship()</code> and <code>back_populates</code>.</p>
+<div class="code-panel"><div class="code-caption"><span>USER MODEL</span><span>Python</span></div><pre><code>from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    expenses: Mapped[list["Expense"]] = relationship(
+        back_populates="user"
+    )</code></pre></div>
+<div class="code-panel"><div class="code-caption"><span>EXPENSE MODEL</span><span>Python</span></div><pre><code>from sqlalchemy import ForeignKey
+
+class Expense(Base):
+    __tablename__ = "expenses"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+
+    user: Mapped["User"] = relationship(
+        back_populates="expenses"
+    )</code></pre></div>
+<p>Now the object graph can be navigated in either direction: <code>user.expenses</code> gives the user's expense collection, and <code>expense.user</code> gives the owning user. <code>back_populates</code> tells SQLAlchemy these two attributes describe the same relationship.</p>
+<h3>What relationship() does not do</h3>
+<ul class="clean-list"><li>It does not create the foreign key by itself.</li><li>It does not replace database constraints.</li><li>It does not mean related objects are always loaded immediately.</li><li>It does not decide your API response shape or permission rules.</li></ul>
+<h3>Optional relationships</h3>
+<p>If an expense is allowed to have no category, the foreign key can be nullable and the relationship annotation can express an optional object:</p>
+<div class="code-panel"><div class="code-caption"><span>OPTIONAL CATEGORY</span><span>Python</span></div><pre><code>category_id: Mapped[int | None] = mapped_column(
+    ForeignKey("categories.id"),
+    nullable=True
+)
+
+category: Mapped["Category | None"] = relationship(
+    back_populates="expenses"
+)</code></pre></div>
+<p>Match the Python typing, column nullability and business rule. If the database says the value is required, your Python model should not pretend it is optional.</p>
+<div class="think-box"><div><span class="think-tag">CHECK YOUR MODEL</span><h4>In a one-to-many User → Expense relationship, which class contains the foreign key, and which class usually contains the list of expenses?</h4></div><button class="reveal-btn" data-reveal="answer-6" aria-expanded="false">Reveal the answer <span>＋</span></button><div class="reveal-content" id="answer-6" hidden><p>The Expense table contains <code>user_id</code>, because each expense points to one user. The User class has the collection attribute <code>expenses</code>, because one user can be related to many expense objects.</p></div></div>
+<label class="complete-row"><input type="checkbox" data-lesson="6"><span>I can explain the difference between ForeignKey and relationship().</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-7">
+<div class="lesson-heading"><span class="lesson-number">07</span><div><p class="eyebrow">LESSON SEVEN · RELATIONSHIP PATTERNS</p><h2>One-to-one, many-to-many and association objects</h2></div></div>
+<h3>One-to-one</h3>
+<p>Example: a user has one settings record. A one-to-one ORM relationship can be expressed with scalar <code>Mapped</code> annotations on both sides. But the database still needs a unique constraint on the foreign key; otherwise multiple settings rows could point to the same user.</p>
+<div class="code-panel"><div class="code-caption"><span>ONE-TO-ONE SHAPE</span><span>Python</span></div><pre><code>class User(Base):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    settings: Mapped["UserSettings"] = relationship(
+        back_populates="user"
+    )
+
+class UserSettings(Base):
+    __tablename__ = "user_settings"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id"),
+        unique=True
+    )
+    user: Mapped["User"] = relationship(
+        back_populates="settings"
+    )</code></pre></div>
+<h3>Many-to-many with a secondary table</h3>
+<p>Example: posts and tags. A post can have many tags, and a tag can be attached to many posts. A junction table stores the pairs. When the link has no additional data, SQLAlchemy can use a <code>secondary</code> table.</p>
+<div class="code-panel"><div class="code-caption"><span>ASSOCIATION TABLE</span><span>Python</span></div><pre><code>from sqlalchemy import Column, ForeignKey, Table
+
+post_tags = Table(
+    "post_tags",
+    Base.metadata,
+    Column("post_id", ForeignKey("posts.id"), primary_key=True),
+    Column("tag_id", ForeignKey("tags.id"), primary_key=True),
+)</code></pre></div>
+<p>The two foreign keys together form a composite primary key. This prevents the same post/tag pair from being inserted more than once.</p>
+<h3>Association object: when the link has its own data</h3>
+<p>Now imagine a student enrolls in a course. The connection itself has an enrollment date, status and final grade. That is not just a bare link. It is an entity with its own attributes and lifecycle, so model it as an association object such as <code>Enrollment</code>.</p>
+<div class="code-panel"><div class="code-caption"><span>ASSOCIATION OBJECT SHAPE</span><span>Python</span></div><pre><code>class Enrollment(Base):
+    __tablename__ = "enrollments"
+
+    student_id: Mapped[int] = mapped_column(
+        ForeignKey("students.id"), primary_key=True
+    )
+    course_id: Mapped[int] = mapped_column(
+        ForeignKey("courses.id"), primary_key=True
+    )
+    status: Mapped[str] = mapped_column(String(30))
+    enrolled_at: Mapped[datetime] = mapped_column(
+        server_default=func.now()
+    )</code></pre></div>
+<div class="callout"><b>How to choose</b><p>Use a plain many-to-many association table when the link only connects two records. Use an association object when the relationship itself needs columns, rules, history or behavior. Do not force a rich relationship into a simple secondary table.</p></div>
+<h3>Self-referential relationships</h3>
+<p>Some data relates to other rows in the same table: categories can have parent categories, comments can reply to comments, and folders can contain folders. These designs use a foreign key that points back to the same table. SQLAlchemy often needs <code>remote_side</code> to identify which side represents the parent.</p>
+<div class="code-panel"><div class="code-caption"><span>SELF-REFERENTIAL CATEGORY</span><span>Python</span></div><pre><code>class Category(Base):
+    __tablename__ = "categories"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    parent_id: Mapped[int | None] = mapped_column(
+        ForeignKey("categories.id")
+    )
+
+    parent: Mapped["Category | None"] = relationship(
+        remote_side="Category.id",
+        back_populates="children"
+    )
+    children: Mapped[list["Category"]] = relationship(
+        back_populates="parent"
+    )</code></pre></div>
+<label class="complete-row"><input type="checkbox" data-lesson="7"><span>I can choose between one-to-one, many-to-many, association objects and self-references.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-8">
+<div class="lesson-heading"><span class="lesson-number">08</span><div><p class="eyebrow">LESSON EIGHT · PRODUCTION DECISIONS</p><h2>Indexes, cascades, deletion and timestamps</h2></div></div>
+<h3>Indexes follow query patterns</h3>
+<p>An index helps the database find rows without scanning every row in a table. But indexes take disk space and add work to inserts, updates and deletes. Do not index every column automatically. Start from the queries your application actually performs.</p>
+<p>If the application frequently asks “show this user's newest expenses”, a composite index on <code>(user_id, created_at)</code> may help. Confirm with real query plans and representative data; index usefulness depends on selectivity, ordering, database behavior and workload.</p>
+<div class="code-panel"><div class="code-caption"><span>COMPOSITE INDEX</span><span>Python</span></div><pre><code>from sqlalchemy import Index
+
+class Expense(Base):
+    __tablename__ = "expenses"
+    __table_args__ = (
+        Index("ix_expenses_user_created", "user_id", "created_at"),
+    )</code></pre></div>
+<h3>ORM cascades and database ON DELETE are different</h3>
+<p>SQLAlchemy relationship cascades control how ORM operations on one object affect related objects in a Session. Database <code>ON DELETE</code> rules control what the database does when a referenced row is deleted. They are related but not interchangeable.</p>
+<div class="schema-list">
+<div><b><code>cascade="all, delete-orphan"</code></b><p>ORM behavior: when a child is removed from its owning parent's collection, it can be marked for deletion. Use only when the child truly cannot exist independently.</p></div>
+<div><b><code>ondelete="CASCADE"</code></b><p>Database behavior: deleting a parent row can cause the database to delete referencing rows. This is a schema-level decision.</p></div>
+<div><b><code>ondelete="SET NULL"</code></b><p>Database behavior: deleting a referenced row sets the foreign key to NULL. The column must allow NULL.</p></div>
+<div><b><code>ondelete="RESTRICT"</code> / <code>NO ACTION</code></b><p>Prevent or reject deletion while dependent rows still reference the parent, according to database semantics.</p></div>
+</div>
+<p>Before choosing a cascade, ask: Does the child have an independent meaning? Should deleting a user delete their expenses? Should an order survive if a product is removed from the catalog? For important business records, soft deletion or restricted deletion may be more appropriate than automatic cascading.</p>
+<h3>Created and updated timestamps</h3>
+<p>Many tables need to record when a row was created and last changed. Be clear about whether the application or database owns these values. A database default can create the initial timestamp; <code>onupdate</code> can provide a SQLAlchemy-side update expression. If every write path must update the timestamp, consider a database-managed strategy.</p>
+<div class="code-panel"><div class="code-caption"><span>TIMESTAMP COLUMNS</span><span>Python</span></div><pre><code>from datetime import datetime
+from sqlalchemy import DateTime, func
+from sqlalchemy.orm import Mapped, mapped_column
+
+created_at: Mapped[datetime] = mapped_column(
+    DateTime(timezone=True),
+    server_default=func.now()
+)
+updated_at: Mapped[datetime] = mapped_column(
+    DateTime(timezone=True),
+    server_default=func.now(),
+    onupdate=func.now()
+)</code></pre></div>
+<p>For PostgreSQL applications, timezone-aware timestamps are generally a sound default for moments in time. Store a consistent instant and convert to the user's display timezone at the application boundary.</p>
+<div class="think-box"><div><span class="think-tag">PRODUCTION DESIGN</span><h4>A user deletes their account. Should every order, payment record and audit event be deleted automatically?</h4></div><button class="reveal-btn" data-reveal="answer-8" aria-expanded="false">Reveal the reasoning <span>＋</span></button><div class="reveal-content" id="answer-8" hidden><p>Not necessarily. Orders and audit records may need to remain for operational, legal or accounting reasons. Some personal fields may need anonymization, while some dependent data may be deleted. Deletion policy is a product and data-retention decision, not merely a cascade setting.</p></div></div>
+<label class="complete-row"><input type="checkbox" data-lesson="8"><span>I can reason about indexes, deletion behavior and timestamp ownership.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-9">
+<div class="lesson-heading"><span class="lesson-number">09</span><div><p class="eyebrow">LESSON NINE · ADVANCED MAPPING</p><h2>Enums, mixins, composite keys and inheritance</h2></div></div>
+<h3>Enum or string for status?</h3>
+<p>A status field might be <code>pending</code>, <code>paid</code> or <code>cancelled</code>. A Python Enum can give application code a controlled set of values. SQLAlchemy can map Python enums, but the database representation and migration strategy need thought. Adding or renaming values can require a schema migration depending on the database type and mapping configuration.</p>
+<div class="code-panel"><div class="code-caption"><span>PYTHON ENUM</span><span>Python</span></div><pre><code>import enum
+from sqlalchemy import Enum
+
+class OrderStatus(enum.Enum):
+    pending = "pending"
+    paid = "paid"
+    cancelled = "cancelled"
+
+status: Mapped[OrderStatus] = mapped_column(
+    Enum(OrderStatus, name="order_status"),
+    default=OrderStatus.pending
+)</code></pre></div>
+<h3>Mixins for shared columns</h3>
+<p>If many models share created_at and updated_at, a mixin can keep the declarations consistent. A mixin is a reusable Python class pattern; it does not mean every model should inherit from a large universal base full of unrelated fields.</p>
+<div class="code-panel"><div class="code-caption"><span>TIMESTAMP MIXIN</span><span>Python</span></div><pre><code>from datetime import datetime
+from sqlalchemy import DateTime, func
+from sqlalchemy.orm import Mapped, mapped_column
+
+class TimestampMixin:
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now()
+    )
+
+class Expense(TimestampMixin, Base):
+    __tablename__ = "expenses"
+    id: Mapped[int] = mapped_column(primary_key=True)</code></pre></div>
+<h3>Composite primary keys</h3>
+<p>A row does not always need a single-column ID. A junction table can use the pair of foreign keys as its primary key. Composite keys are useful when the combination itself defines identity. They can make references and application code more complex, so choose them intentionally.</p>
+<h3>Inheritance mapping</h3>
+<p>SQLAlchemy supports mapping class hierarchies to relational tables. Common strategies include single-table inheritance, joined-table inheritance and concrete-table inheritance. These are advanced tools for a genuine polymorphic domain model—not a default way to organize every group of similar tables.</p>
+<div class="schema-list">
+<div><b>Single-table inheritance</b><p>One table stores the whole hierarchy, with a discriminator column indicating the subtype. Simple reads, but subtype-specific columns may be NULL for other types.</p></div>
+<div><b>Joined-table inheritance</b><p>A base table stores shared data and each subtype has a table linked by a primary-key/foreign-key relationship. More normalized, but queries can require joins.</p></div>
+<div><b>Concrete-table inheritance</b><p>Each concrete class has its own table containing its fields. Can duplicate common columns and complicate polymorphic queries.</p></div>
+</div>
+<h3>JSON: flexible data, not a replacement for schema design</h3>
+<p>JSON columns are useful for optional metadata or provider-specific payloads whose shape legitimately varies. Use relational columns and tables for data you need to join, constrain, filter or aggregate regularly. PostgreSQL offers JSON and JSONB types with different storage and indexing characteristics.</p>
+<div class="callout warning-callout"><b>Advanced does not mean more complicated</b><p>Do not introduce inheritance, custom types, mixins or JSON simply because SQLAlchemy supports them. Choose the simplest schema that expresses the domain correctly and supports the queries the application needs.</p></div>
+<label class="complete-row"><input type="checkbox" data-lesson="9"><span>I understand when advanced mapping features are useful and when to avoid them.</span></label>
+</section>
+
+<section class="lesson-section" id="lesson-10">
+<div class="lesson-heading"><span class="lesson-number">10</span><div><p class="eyebrow">LESSON TEN · SAFE SCHEMA EVOLUTION</p><h2>Organize models, migrate and test them</h2></div></div>
+<h3>Keep model organization understandable</h3>
+<p>For a growing FastAPI application, keep the shared Base and database setup separate from domain models. One possible structure:</p>
+<div class="code-panel"><div class="code-caption"><span>EXAMPLE PROJECT STRUCTURE</span><span>Directory</span></div><pre><code>app/
+  database/
+    base.py
+    session.py
+  models/
+    __init__.py
+    user.py
+    expense.py
+    category.py
+  schemas/
+  routers/
+  services/
+alembic/
+  versions/</code></pre></div>
+<p>Each model module should import the shared Base. Import model modules in a central models package so Alembic's metadata sees all mapped tables. Avoid circular imports by using forward references such as <code>"Expense"</code> in relationship annotations and keeping dependencies deliberate.</p>
+<h3>Models versus schemas versus migrations</h3>
+<div class="concept-grid">
+<div class="concept-card"><span class="mini-label">ORM MODEL</span><h3>Database mapping</h3><p>Defines tables, columns, constraints and object relationships.</p></div>
+<div class="concept-card"><span class="mini-label">API SCHEMA</span><h3>Request/response shape</h3><p>Defines what clients may send and what the API returns. Often built with Pydantic.</p></div>
+<div class="concept-card"><span class="mini-label">MIGRATION</span><h3>Schema history</h3><p>Describes how the database changes from one schema version to another.</p></div>
+<div class="concept-card"><span class="mini-label">SERVICE LOGIC</span><h3>Business behavior</h3><p>Coordinates rules and operations using the models and database session.</p></div>
+</div>
+<p>Do not expose ORM models directly as your public API contract by default. A database model may contain password hashes, internal flags and relationships that should not be returned. Use explicit request and response schemas.</p>
+<h3>Use Alembic for schema changes</h3>
+<p>Once a database has real data, changing model code does not safely change the existing tables. Alembic records schema migrations. The normal workflow is to update model definitions, generate a candidate migration, inspect and edit it, test it against a database, and apply it in a controlled deployment.</p>
+<div class="code-panel"><div class="code-caption"><span>COMMON ALEMBIC WORKFLOW</span><span>Terminal</span></div><pre><code>alembic revision --autogenerate -m "add expense category"
+alembic upgrade head</code></pre></div>
+<p>Autogenerate compares metadata with the current database and proposes operations. It is not a guarantee that the migration is correct. Review generated SQL and handle data migrations, renames, constraints and destructive changes carefully.</p>
+<h3>Test the model design</h3>
+<ul class="clean-list"><li>Can a row be created with valid required data?</li><li>Does the database reject duplicate unique values?</li><li>Does a foreign key reject a reference to a missing parent?</li><li>Do check constraints reject invalid values?</li><li>Do relationship navigation and deletion rules behave as intended?</li><li>Can migrations upgrade a clean database and a database with representative existing data?</li></ul>
+<div class="callout"><b>Important testing habit</b><p>Use the same database engine as production for tests involving database-specific types, constraints, JSON behavior, cascades or SQL semantics. SQLite is useful for many fast tests, but it is not a perfect substitute for PostgreSQL.</p></div>
+<label class="complete-row"><input type="checkbox" data-lesson="10"><span>I can organize models, understand migrations and test schema behavior.</span></label>
+</section>
+
+<section class="project-section" id="project">
+<p class="eyebrow">PUT THE DESIGN PROCESS TO WORK</p><h2>Project · Design an expense tracker schema</h2>
+<p class="project-intro">You are not being asked to copy a finished set of models. Start from requirements, make the decisions, draw the schema, and then implement it with SQLAlchemy 2.0.</p>
+<div class="project-brief"><span class="project-label">THE PRODUCT</span><h3>A multi-user expense tracker</h3><p>Users can register, create categories, record expenses, edit their own expenses, filter them by date and category, and view monthly spending summaries. Categories may be personal to a user. Each expense must have one owner and may optionally have a category.</p></div>
+<div class="project-tasks">
+<div><span>01</span><section><b>Extract the entities</b><p>Decide which concepts deserve tables. Explain why a monthly summary is stored or calculated.</p></section></div>
+<div><span>02</span><section><b>Design the columns</b><p>Choose each column's type, nullability, default, primary key and any unique rules. Use Decimal-compatible money storage.</p></section></div>
+<div><span>03</span><section><b>Draw the relationships</b><p>Show cardinality and foreign-key placement. Decide whether category deletion should be restricted, set NULL or handled another way.</p></section></div>
+<div><span>04</span><section><b>Add integrity rules</b><p>Enforce positive amounts, unique user email and valid ownership references. Consider whether category names must be unique per user.</p></section></div>
+<div><span>05</span><section><b>Plan query patterns</b><p>List the queries the app will run most often. Propose indexes only where they support those access patterns.</p></section></div>
+<div><span>06</span><section><b>Implement SQLAlchemy 2.0 models</b><p>Use one shared DeclarativeBase, typed Mapped attributes, mapped_column, ForeignKey and back_populates.</p></section></div>
+<div><span>07</span><section><b>Write and test a migration</b><p>Create an Alembic migration, review it, apply it to PostgreSQL and test constraints with valid and invalid records.</p></section></div>
+</div>
+<div class="project-deliverable"><b>Acceptance criteria</b><p>Your design is ready when you can explain why every table exists, why every relationship points in that direction, why each important constraint belongs in the database, and how your indexes support real queries. Your code should use modern SQLAlchemy 2.0 typed Declarative mappings—not copied legacy patterns.</p></div>
+</section>
+
+<section class="recap-section" id="recap">
+<p class="eyebrow">BEFORE YOU MOVE ON</p><h2>Can you explain the design, not just the syntax?</h2>
+<p>Try to answer these without looking at the lesson. Explain your reasoning with an example from your own project.</p>
+<ul class="recap-list">
+<li>How do you identify entities from application requirements?</li>
+<li>Why should you sketch relational tables before writing ORM classes?</li>
+<li>What does DeclarativeBase provide, and what do Mapped and mapped_column describe?</li>
+<li>When should a column be nullable, and how do Python defaults differ from server defaults?</li>
+<li>What is the difference between a primary key, foreign key, unique constraint and check constraint?</li>
+<li>How are ForeignKey and relationship() different?</li>
+<li>When should you use a secondary many-to-many table versus an association object?</li>
+<li>How do ORM cascades differ from database ON DELETE behavior?</li>
+<li>How should indexes be chosen, and what are their costs?</li>
+<li>Why do production applications use migrations instead of relying on create_all()?</li>
+</ul>
+<div class="next-step"><span class="mini-label">OFFICIAL REFERENCE · SQLALCHEMY 2.0</span><h3>Keep the documentation close</h3><p>Use the official documentation to check exact API behavior and explore topics in more depth. This module is a guided design path, not a replacement for the reference.</p>
+<div class="resource-row">
+<a href="https://docs.sqlalchemy.org/en/20/orm/quickstart.html" target="_blank" rel="noopener">ORM Quick Start ↗</a>
+<a href="https://docs.sqlalchemy.org/en/20/orm/declarative_tables.html" target="_blank" rel="noopener">Declarative Tables ↗</a>
+<a href="https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html" target="_blank" rel="noopener">Relationship Patterns ↗</a>
+<a href="https://docs.sqlalchemy.org/en/20/orm/cascades.html" target="_blank" rel="noopener">Cascades ↗</a>
+<a href="https://alembic.sqlalchemy.org/en/latest/" target="_blank" rel="noopener">Alembic ↗</a>
+</div>
+</div>
+</section>
+<footer class="learn-footer"><a href="../index.html">← Backend Engineering track</a><span>Roadmap Hub · Design the data before mapping the classes.</span></footer>
+</main>
+<aside class="learn-rail">
+<div class="rail-card"><span class="mini-label">THE BIG IDEA</span><p>SQLAlchemy maps your Python model to a relational schema. It cannot make a poor data design good.</p></div>
+<div class="rail-card"><span class="mini-label">DESIGN ORDER</span><p>Requirements → entities → tables → keys → constraints → relationships → ORM mappings → migrations.</p></div>
+<div class="rail-card"><span class="mini-label">VERSION STANDARD</span><p>Use SQLAlchemy 2.0 typed Declarative mapping: DeclarativeBase, Mapped, mapped_column and relationship.</p></div>
+</aside>
+</div>
+<script>
+document.querySelectorAll("[data-reveal]").forEach(button=>button.addEventListener("click",()=>{const panel=document.getElementById(button.dataset.reveal);const opening=panel.hidden;panel.hidden=!opening;button.setAttribute("aria-expanded",String(opening));button.querySelector("span").textContent=opening?"－":"＋"}));
+const checks=[...document.querySelectorAll("[data-lesson]")];
+const key="roadmap-sqlalchemy-model-design-progress";
+try{const saved=JSON.parse(localStorage.getItem(key)||"{}");checks.forEach(box=>box.checked=!!saved[box.dataset.lesson])}catch{}
+function updateProgress(){const done=checks.filter(box=>box.checked).length;document.getElementById("progress-count").textContent=done+" / "+checks.length+" lessons";document.getElementById("progress-fill").style.width=(done/checks.length*100)+"%";const state={};checks.forEach(box=>state[box.dataset.lesson]=box.checked);try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+checks.forEach(box=>box.addEventListener("change",updateProgress));updateProgress();
+const sections=[...document.querySelectorAll(".lesson-section")];const links=[...document.querySelectorAll(".side-link")];const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id))}})},{rootMargin:"-20% 0px -70% 0px"});sections.forEach(section=>observer.observe(section));
+</script>
+</body></html>
